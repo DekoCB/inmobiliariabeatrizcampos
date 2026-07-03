@@ -1,0 +1,82 @@
+{
+    "85_Apata 1_2025-08-09_recordatorio": {
+        "cliente_id": 85,
+        "proyecto": "Apata 1",
+        "fecha_vencimiento": "2025-08-09",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687508
+    },
+    "282_Apata 2_2025-08-10_recordatorio": {
+        "cliente_id": 282,
+        "proyecto": "Apata 2",
+        "fecha_vencimiento": "2025-08-10",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687512
+    },
+    "285_Apata 2_2025-08-10_recordatorio": {
+        "cliente_id": 285,
+        "proyecto": "Apata 2",
+        "fecha_vencimiento": "2025-08-10",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687516
+    },
+    "286_Apata 2_2025-08-10_recordatorio": {
+        "cliente_id": 286,
+        "proyecto": "Apata 2",
+        "fecha_vencimiento": "2025-08-10",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687519
+    },
+    "289_Apata 2_2025-08-10_recordatorio": {
+        "cliente_id": 289,
+        "proyecto": "Apata 2",
+        "fecha_vencimiento": "2025-08-10",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687523
+    },
+    "299_Apata 2_2025-08-14_recordatorio": {
+        "cliente_id": 299,
+        "proyecto": "Apata 2",
+        "fecha_vencimiento": "2025-08-14",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687526
+    },
+    "300_Apata 2_2025-08-14_recordatorio": {
+        "cliente_id": 300,
+        "proyecto": "Apata 2",
+        "fecha_vencimiento": "2025-08-14",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687530
+    },
+    "265_Apata 2_2025-08-15_recordatorio": {
+        "cliente_id": 265,
+        "proyecto": "Apata 2",
+        "fecha_vencimiento": "2025-08-15",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687534
+    },
+    "60_Guindales_2025-08-14_recordatorio": {
+        "cliente_id": 60,
+        "proyecto": "Guindales",
+        "fecha_vencimiento": "2025-08-14",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687538
+    },
+    "266_Pilcomayo_2025-08-15_recordatorio": {
+        "cliente_id": 266,
+        "proyecto": "Pilcomayo",
+        "fecha_vencimiento": "2025-08-15",
+        "tipo": "recordatorio",
+        "fecha_envio": "2025-08-08",
+        "timestamp": 1754687541
+    }
+}

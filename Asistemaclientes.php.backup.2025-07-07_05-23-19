@@ -1,0 +1,3985 @@
+<?php
+// Al inicio del archivo PHP, antes de cualquier salida
+error_reporting(E_ALL);
+ini_set('display_errors', 0); // No mostrar errores en pantalla
+ini_set('log_errors', 1);     // Registrar errores en log
+
+// Capturar errores fatales
+register_shutdown_function(function() {
+    $error = error_get_last();
+    if ($error && $error['type'] === E_ERROR) {
+        header('Content-Type: application/json');
+        echo json_encode([
+            'success' => false,
+            'mensaje' => 'Error interno del servidor'
+        ]);
+    }
+});
+// Configuración de los proyectos y sus bases de datos
+$proyectos = [
+ 'pedregal' => [
+        'nombre' => 'Proyecto Pedregal',
+        'servidor' => 'localhost',
+        'usuario' => 'u188616411_pedregal_leon',
+        'password' => 'Pedr3gal',
+        'bd' => 'u188616411_pedregal'
+    ],
+        'Apata 1' => [
+        'nombre' => 'Proyecto Apata 1',
+        'servidor' => 'localhost',
+        'usuario' => 'u188616411_apata1',
+        'password' => 'Apata1_Leon',
+        'bd' => 'u188616411_apata1'
+    ],
+        'Apata 2' => [
+        'nombre' => 'Proyecto Apata 2',
+        'servidor' => 'localhost',
+        'usuario' => 'u188616411_apata2',
+        'password' => 'Apata2_Leon',
+        'bd' => 'u188616411_apata2'
+    ],
+        'Guindales' => [
+        'nombre' => 'Proyecto Guindales',
+        'servidor' => 'localhost',
+        'usuario' => 'u188616411_leon',
+        'password' => 'Le0n2025',
+        'bd' => 'u188616411_leon_sistema'
+    ],
+        'Orcotuna' => [
+        'nombre' => 'Proyecto Orcotuna',
+        'servidor' => 'localhost',
+        'usuario' => 'u188616411_encan_orcotuna',
+        'password' => 'encanto#1412Orco',
+        'bd' => 'u188616411_encan_orcotuna'
+    ],
+        'Pilcomayo' => [
+        'nombre' => 'Proyecto Pilcomayo',
+        'servidor' => 'localhost',
+        'usuario' => 'u188616411_pilcomayo',
+        'password' => 'P1lC0m4yo_L30n',
+        'bd' => 'u188616411_pilcomayo'
+    ],
+            'Sicaya' => [
+        'nombre' => 'Proyecto Sicaya',
+        'servidor' => 'localhost',
+        'usuario' => 'u188616411_sicaya',
+        'password' => 'Sicaya_Leon29',
+        'bd' => 'u188616411_sicaya'
+    ],
+    // Continúa con los demás proyectos...
+];
+
+// Variables de sesión y control
+session_start();
+$cliente_logueado = null;
+$proyecto_actual = null;
+$mensaje = "";
+$error = "";
+$mostrar_dashboard = false;
+
+// FECHA LÍMITE PARA CUOTAS HISTÓRICAS - Las cuotas hasta esta fecha se consideran pagadas
+define('FECHA_LIMITE_HISTORICO', '2025-06-05');
+
+// Función para conectar a una base de datos específica
+// Función mejorada para conectar a BD
+function conectarBD($config) {
+    try {
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+        
+        $conn = new mysqli($config['servidor'], $config['usuario'], $config['password'], $config['bd']);
+        $conn->set_charset("utf8");
+        
+        // Test de conexión
+        if ($conn->ping()) {
+            error_log("Conexión exitosa a BD: " . $config['bd']);
+            return $conn;
+        } else {
+            error_log("Fallo en ping a BD: " . $config['bd']);
+            return null;
+        }
+        
+    } catch (Exception $e) {
+        error_log("Error de conexión BD " . $config['bd'] . ": " . $e->getMessage());
+        return null;
+    }
+}
+
+// Función para obtener conexión del proyecto actual
+function obtenerConexionActual($proyectos) {
+    // Verificar sesión
+    if (!isset($_SESSION['proyecto_actual'])) {
+        error_log("No hay proyecto actual en sesión");
+        return null;
+    }
+    
+    $proyecto_key = $_SESSION['proyecto_actual'];
+    error_log("Intentando conectar a proyecto: " . $proyecto_key);
+    
+    if (!isset($proyectos[$proyecto_key])) {
+        error_log("Proyecto no encontrado en configuración: " . $proyecto_key);
+        return null;
+    }
+    
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    
+    if (!$conn) {
+        error_log("Fallo al conectar a proyecto: " . $proyecto_key);
+        // Debug adicional
+        error_log("Config proyecto: " . json_encode($config));
+    }
+    
+    return $conn;
+}
+
+
+// FUNCIÓN MODIFICADA: Obtener estado real de cuota considerando fecha histórica
+function obtenerEstadoRealCuota($fecha_vencimiento, $estado_original) {
+    if ($fecha_vencimiento <= FECHA_LIMITE_HISTORICO) {
+        return 'pagado'; // Todas las cuotas hasta la fecha límite se consideran pagadas
+    }
+    return $estado_original; // Después de la fecha límite, usar el estado real
+}
+
+// FUNCIÓN MODIFICADA: Obtener notificaciones de vencimientos próximos
+function obtenerNotificacionesVencimiento($cliente_dni, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $notificaciones = [];
+    
+    if ($conn) {
+        // FIX: Assign constant to variable to avoid reference error
+        $fecha_limite = FECHA_LIMITE_HISTORICO;
+        
+        $stmt = $conn->prepare("
+            SELECT fecha_vencimiento, numero_cuota, monto, 
+                   DATEDIFF(fecha_vencimiento, CURDATE()) as dias_restantes,
+                   estado
+            FROM cronograma_pagos 
+            WHERE cliente_dni = ? 
+            AND fecha_vencimiento > ?
+            AND estado = 'pendiente'
+            AND fecha_vencimiento BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 7 DAY)
+            ORDER BY fecha_vencimiento ASC
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("ss", $cliente_dni, $fecha_limite);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            while ($notif = $resultado->fetch_assoc()) {
+                $notif['urgencia'] = $notif['dias_restantes'] <= 1 ? 'critica' : 
+                                    ($notif['dias_restantes'] <= 3 ? 'alta' : 'media');
+                $notificaciones[] = $notif;
+            }
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    return $notificaciones;
+}
+// FUNCIÓN MODIFICADA: Calcular simulación de pagos adelantados
+function simularPagoAdelantado($cliente_dni, $proyecto_key, $proyectos, $monto_adelanto) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $simulacion = ['cronograma_actual' => [], 'cronograma_simulado' => [], 'ahorro' => 0];
+    
+    if ($conn && $monto_adelanto > 0) {
+        // FIX: Assign constant to variable
+        $fecha_limite = FECHA_LIMITE_HISTORICO;
+        
+        // Obtener cronograma actual pendiente (solo después de la fecha histórica)
+        $stmt = $conn->prepare("
+            SELECT numero_cuota, fecha_vencimiento, monto, estado 
+            FROM cronograma_pagos 
+            WHERE cliente_dni = ? 
+            AND fecha_vencimiento > ?
+            AND estado = 'pendiente'
+            ORDER BY numero_cuota ASC
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("ss", $cliente_dni, $fecha_limite);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            $cronograma_actual = [];
+            $total_pendiente = 0;
+            
+            while ($cuota = $resultado->fetch_assoc()) {
+                $cronograma_actual[] = $cuota;
+                $total_pendiente += $cuota['monto'];
+            }
+            $stmt->close();
+            
+            // Simular aplicación del adelanto
+            $monto_restante = $monto_adelanto;
+            $cronograma_simulado = [];
+            $cuotas_eliminadas = 0;
+            
+            foreach ($cronograma_actual as $cuota) {
+                if ($monto_restante >= $cuota['monto']) {
+                    $monto_restante -= $cuota['monto'];
+                    $cuotas_eliminadas++;
+                } else {
+                    if ($monto_restante > 0) {
+                        $cuota['monto'] -= $monto_restante;
+                        $monto_restante = 0;
+                    }
+                    $cronograma_simulado[] = $cuota;
+                }
+            }
+            
+            $simulacion['cronograma_actual'] = $cronograma_actual;
+            $simulacion['cronograma_simulado'] = $cronograma_simulado;
+            $simulacion['cuotas_eliminadas'] = $cuotas_eliminadas;
+            $simulacion['ahorro'] = count($cronograma_actual) - count($cronograma_simulado);
+            $simulacion['nuevo_total'] = array_sum(array_column($cronograma_simulado, 'monto'));
+        }
+        $conn->close();
+    }
+    
+    return $simulacion;
+}
+
+// Función para buscar cliente por DNI en todos los proyectos
+function buscarClientePorDNI($dni, $proyectos) {
+    $clientes_encontrados = [];
+    
+    foreach ($proyectos as $key => $config) {
+        $conn = conectarBD($config);
+        if ($conn) {
+            $stmt = $conn->prepare("SELECT * FROM clientes WHERE dni = ?");
+            if ($stmt) {
+                $stmt->bind_param("s", $dni);
+                $stmt->execute();
+                $resultado = $stmt->get_result();
+                
+                while ($cliente = $resultado->fetch_assoc()) {
+                    $cliente['proyecto'] = $config['nombre'];
+                    $cliente['proyecto_key'] = $key;
+                    $clientes_encontrados[] = $cliente;
+                }
+                $stmt->close();
+            }
+            $conn->close();
+        }
+    }
+    
+    return $clientes_encontrados;
+}
+
+// Función para obtener historial de pagos
+function obtenerHistorialPagos($cliente_id, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $historial = [];
+    
+    if ($conn) {
+        $stmt = $conn->prepare("
+            SELECT fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, 
+                   es_pago_inicial, es_reserva, fecha_registro 
+            FROM pagos 
+            WHERE cliente_lote_id = ? 
+            ORDER BY fecha_pago DESC
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("i", $cliente_id);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            while ($pago = $resultado->fetch_assoc()) {
+                $historial[] = $pago;
+            }
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    return $historial;
+}
+
+// FUNCIÓN MODIFICADA: Obtener próxima fecha de pago
+function obtenerProximaFechaPago($cliente_dni, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $proximoPago = null;
+    
+    if ($conn) {
+        // FIX: Assign constant to variable
+        $fecha_limite = FECHA_LIMITE_HISTORICO;
+        
+        $stmt = $conn->prepare("
+            SELECT fecha_vencimiento, numero_cuota, monto,
+                   DATEDIFF(fecha_vencimiento, CURDATE()) as dias_restantes
+            FROM cronograma_pagos 
+            WHERE cliente_dni = ? 
+            AND fecha_vencimiento > ?
+            AND estado = 'pendiente' 
+            AND fecha_vencimiento >= CURDATE()
+            ORDER BY fecha_vencimiento ASC 
+            LIMIT 1
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("ss", $cliente_dni, $fecha_limite);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            $proximoPago = $resultado->fetch_assoc();
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    return $proximoPago;
+}
+
+// FUNCIÓN MODIFICADA: Obtener resumen financiero
+function obtenerResumenFinanciero($cliente_dni, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $resumen = [
+        'precio_total' => 0,
+        'total_pagado' => 0,
+        'precio_restante' => 0,
+        'porcentaje_pagado' => 0,
+        'numero_pagos_realizados' => 0,
+        'ultimo_pago' => null,
+        'proximo_vencimiento' => null,
+        'pagos_vencidos' => 0,
+        'total_interes_generado' => 0,
+        'ahorro_por_adelantos' => 0,
+        'cuotas_historicas_pagadas' => 0
+    ];
+    
+    if ($conn) {
+        // Obtener datos básicos del cliente
+        $stmt = $conn->prepare("SELECT precio_lote, total_pagado, precio_restante FROM clientes WHERE dni = ? LIMIT 1");
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            if ($cliente = $resultado->fetch_assoc()) {
+                $resumen['precio_total'] = $cliente['precio_lote'];
+                $resumen['total_pagado'] = $cliente['total_pagado'];
+                $resumen['precio_restante'] = $cliente['precio_restante'];
+                $resumen['porcentaje_pagado'] = ($cliente['precio_lote'] > 0) ? 
+                    round(($cliente['total_pagado'] / $cliente['precio_lote']) * 100, 2) : 0;
+            }
+            $stmt->close();
+        }
+        
+        // FIX: Assign constant to variable
+        $fecha_limite = FECHA_LIMITE_HISTORICO;
+        
+        // Contar cuotas históricas que se consideran pagadas
+        $stmt = $conn->prepare("
+            SELECT COUNT(*) as cuotas_historicas, SUM(monto) as monto_historico
+            FROM cronograma_pagos 
+            WHERE cliente_dni = ? 
+            AND fecha_vencimiento <= ?
+        ");
+        if ($stmt) {
+            $stmt->bind_param("ss", $cliente_dni, $fecha_limite);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            if ($row = $resultado->fetch_assoc()) {
+                $resumen['cuotas_historicas_pagadas'] = $row['cuotas_historicas'];
+                $resumen['monto_historico'] = $row['monto_historico'];
+            }
+            $stmt->close();
+        }
+        
+        // Obtener número de pagos realizados
+        $stmt = $conn->prepare("SELECT COUNT(*) as total_pagos FROM pagos WHERE cliente_dni = ?");
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            if ($row = $resultado->fetch_assoc()) {
+                $resumen['numero_pagos_realizados'] = $row['total_pagos'];
+            }
+            $stmt->close();
+        }
+        
+        // Obtener último pago
+        $stmt = $conn->prepare("
+            SELECT fecha_pago, monto, estado 
+            FROM pagos 
+            WHERE cliente_dni = ? 
+            ORDER BY fecha_pago DESC 
+            LIMIT 1
+        ");
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            if ($pago = $resultado->fetch_assoc()) {
+                $resumen['ultimo_pago'] = $pago;
+            }
+            $stmt->close();
+        }
+        
+        // Obtener próximo vencimiento
+        $proximo = obtenerProximaFechaPago($cliente_dni, $proyecto_key, $proyectos);
+        $resumen['proximo_vencimiento'] = $proximo;
+        
+        // Contar pagos vencidos SOLO después de la fecha histórica
+        $stmt = $conn->prepare("
+            SELECT COUNT(*) as pagos_vencidos 
+            FROM cronograma_pagos 
+            WHERE cliente_dni = ? 
+            AND fecha_vencimiento > ?
+            AND estado = 'pendiente' 
+            AND fecha_vencimiento < CURDATE()
+        ");
+        if ($stmt) {
+            $stmt->bind_param("ss", $cliente_dni, $fecha_limite);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            if ($row = $resultado->fetch_assoc()) {
+                $resumen['pagos_vencidos'] = $row['pagos_vencidos'];
+            }
+            $stmt->close();
+        }
+        
+        $conn->close();
+    }
+    
+    return $resumen;
+}
+
+
+// FUNCIÓN MODIFICADA: Obtener historial de pagos con detalles
+function obtenerHistorialPagosDetallado($cliente_dni, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $historial = [];
+    
+    if ($conn) {
+        $stmt = $conn->prepare("
+            SELECT p.fecha_pago, p.monto, p.estado, p.notas, p.es_pago_inicial, p.es_reserva,
+                   p.fecha_registro, cp.numero_cuota, cp.fecha_vencimiento,
+                   DATEDIFF(p.fecha_pago, cp.fecha_vencimiento) as dias_diferencia
+            FROM pagos p
+            LEFT JOIN cronograma_pagos cp ON p.cliente_dni = cp.cliente_dni 
+                AND cp.fecha_vencimiento <= p.fecha_pago 
+                AND cp.estado = 'pagado'
+            WHERE p.cliente_dni = ?
+            ORDER BY p.fecha_pago DESC
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            while ($pago = $resultado->fetch_assoc()) {
+                // Determinar si el pago fue puntual, tardío o adelantado
+                if ($pago['dias_diferencia'] !== null) {
+                    if ($pago['dias_diferencia'] <= 0) {
+                        $pago['tipo_pago'] = 'puntual';
+                    } else {
+                        $pago['tipo_pago'] = 'tardio';
+                    }
+                } else {
+                    $pago['tipo_pago'] = 'adelantado';
+                }
+                
+                $historial[] = $pago;
+            }
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    return $historial;
+}
+
+// FUNCIÓN MODIFICADA: Calcular proyección de pagos
+function calcularProyeccionPagos($cliente_dni, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $proyeccion = [
+        'cuotas_restantes' => 0,
+        'monto_total_restante' => 0,
+        'fecha_finalizacion_estimada' => null,
+        'cronograma_restante' => []
+    ];
+    
+    if ($conn) {
+        // FIX: Assign constant to variable
+        $fecha_limite = FECHA_LIMITE_HISTORICO;
+        
+        $stmt = $conn->prepare("
+            SELECT fecha_vencimiento, numero_cuota, monto, estado 
+            FROM cronograma_pagos 
+            WHERE cliente_dni = ? 
+            AND fecha_vencimiento > ?
+            AND estado = 'pendiente'
+            ORDER BY numero_cuota ASC
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("ss", $cliente_dni, $fecha_limite);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            $cuotas_restantes = [];
+            $total_restante = 0;
+            
+            while ($cuota = $resultado->fetch_assoc()) {
+                $cuotas_restantes[] = $cuota;
+                $total_restante += $cuota['monto'];
+            }
+            
+            $proyeccion['cuotas_restantes'] = count($cuotas_restantes);
+            $proyeccion['monto_total_restante'] = $total_restante;
+            $proyeccion['cronograma_restante'] = $cuotas_restantes;
+            
+            // Calcular fecha de finalización estimada
+            if (!empty($cuotas_restantes)) {
+                $ultima_cuota = end($cuotas_restantes);
+                $proyeccion['fecha_finalizacion_estimada'] = $ultima_cuota['fecha_vencimiento'];
+            }
+            
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    return $proyeccion;
+}
+
+// FUNCIÓN MODIFICADA: Generar reporte de cliente
+function generarReporteCliente($cliente_dni, $proyecto_key, $proyectos) {
+    $reporte = [
+        'datos_cliente' => [],
+        'resumen_financiero' => [],
+        'historial_pagos' => [],
+        'proyeccion_pagos' => [],
+        'notificaciones' => [],
+        'recomendaciones' => [],
+        'fecha_corte_historico' => FECHA_LIMITE_HISTORICO
+    ];
+    
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    
+    if ($conn) {
+        // Obtener datos del cliente
+        $stmt = $conn->prepare("SELECT * FROM clientes WHERE dni = ? LIMIT 1");
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            if ($cliente = $resultado->fetch_assoc()) {
+                $reporte['datos_cliente'] = $cliente;
+            }
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    // Obtener datos financieros
+    $reporte['resumen_financiero'] = obtenerResumenFinanciero($cliente_dni, $proyecto_key, $proyectos);
+    $reporte['historial_pagos'] = obtenerHistorialPagosDetallado($cliente_dni, $proyecto_key, $proyectos);
+    $reporte['proyeccion_pagos'] = calcularProyeccionPagos($cliente_dni, $proyecto_key, $proyectos);
+    $reporte['notificaciones'] = obtenerNotificacionesVencimiento($cliente_dni, $proyecto_key, $proyectos);
+    
+    // Generar recomendaciones basadas en el historial
+    $reporte['recomendaciones'] = generarRecomendaciones($reporte);
+    
+    return $reporte;
+}
+
+// FUNCIÓN MODIFICADA: Generar recomendaciones personalizadas
+function generarRecomendaciones($reporte_cliente) {
+    $recomendaciones = [];
+    
+    $resumen = $reporte_cliente['resumen_financiero'];
+    $historial = $reporte_cliente['historial_pagos'];
+    $proyeccion = $reporte_cliente['proyeccion_pagos'];
+    
+    // Información sobre cuotas históricas
+    if (isset($resumen['cuotas_historicas_pagadas']) && $resumen['cuotas_historicas_pagadas'] > 0) {
+        $recomendaciones[] = [
+            'tipo' => 'info',
+            'titulo' => 'Cuotas históricas regularizadas',
+            'descripcion' => 'Se han considerado como pagadas ' . $resumen['cuotas_historicas_pagadas'] . ' cuotas anteriores a ' . date('d/m/Y', strtotime(FECHA_LIMITE_HISTORICO)) . '.',
+            'accion' => 'A partir de esta fecha, el estado de las cuotas refleja la situación real.'
+        ];
+    }
+    
+    // Recomendación por buen historial de pagos
+    if (count($historial) >= 3) {
+        $pagos_puntuales = 0;
+        foreach ($historial as $pago) {
+            if ($pago['tipo_pago'] == 'puntual') {
+                $pagos_puntuales++;
+            }
+        }
+        
+        $porcentaje_puntualidad = ($pagos_puntuales / count($historial)) * 100;
+        
+        if ($porcentaje_puntualidad >= 80) {
+            $recomendaciones[] = [
+                'tipo' => 'descuento',
+                'titulo' => '¡Excelente historial de pagos!',
+                'descripcion' => 'Tienes un ' . round($porcentaje_puntualidad, 1) . '% de puntualidad. Podrías ser elegible para descuentos especiales.',
+                'accion' => 'Consulta con nuestro equipo comercial sobre beneficios por buen pagador.'
+            ];
+        }
+    }
+    
+    // Recomendación de pago adelantado
+    if ($resumen['precio_restante'] > 0 && $proyeccion['cuotas_restantes'] > 6) {
+        $ahorro_estimado = $proyeccion['cuotas_restantes'] * 0.05; // 5% de ahorro estimado
+        $recomendaciones[] = [
+            'tipo' => 'ahorro',
+            'titulo' => 'Oportunidad de ahorro',
+            'descripcion' => 'Tienes ' . $proyeccion['cuotas_restantes'] . ' cuotas pendientes. Un pago adelantado podría ahorrarte hasta S/. ' . number_format($ahorro_estimado, 2),
+            'accion' => 'Simula un pago adelantado para ver tu ahorro exacto.'
+        ];
+    }
+    
+    // Alerta por pagos vencidos (solo después de la fecha histórica)
+    if ($resumen['pagos_vencidos'] > 0) {
+        $recomendaciones[] = [
+            'tipo' => 'alerta',
+            'titulo' => 'Tienes pagos vencidos',
+            'descripcion' => 'Tienes ' . $resumen['pagos_vencidos'] . ' pago(s) vencido(s) posteriores a ' . date('d/m/Y', strtotime(FECHA_LIMITE_HISTORICO)) . '. Es importante ponerte al día.',
+            'accion' => 'Contacta con nuestro equipo de cobranzas para establecer un plan de pagos.'
+        ];
+    }
+    
+    return $recomendaciones;
+}
+
+// FUNCIÓN MODIFICADA: Obtener estadísticas de pago del cliente
+function obtenerEstadisticasPago($cliente_dni, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $estadisticas = [
+        'promedio_mensual' => 0,
+        'pago_mas_alto' => 0,
+        'pago_mas_bajo' => 0,
+        'meses_activos' => 0,
+        'tendencia_pagos' => 'estable'
+    ];
+    
+    if ($conn) {
+        $stmt = $conn->prepare("
+            SELECT monto, fecha_pago,
+                   AVG(monto) as promedio,
+                   MAX(monto) as maximo,
+                   MIN(monto) as minimo,
+                   COUNT(DISTINCT DATE_FORMAT(fecha_pago, '%Y-%m')) as meses_activos
+            FROM pagos 
+            WHERE cliente_dni = ? AND es_pago_inicial = 0 AND es_reserva = 0
+            GROUP BY cliente_dni
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            if ($row = $resultado->fetch_assoc()) {
+                $estadisticas['promedio_mensual'] = round($row['promedio'], 2);
+                $estadisticas['pago_mas_alto'] = $row['maximo'];
+                $estadisticas['pago_mas_bajo'] = $row['minimo'];
+                $estadisticas['meses_activos'] = $row['meses_activos'];
+            }
+            $stmt->close();
+        }
+        
+        // Calcular tendencia de pagos (últimos 3 vs anteriores 3)
+        $stmt = $conn->prepare("
+            SELECT monto, fecha_pago 
+            FROM pagos 
+            WHERE cliente_dni = ? AND es_pago_inicial = 0 AND es_reserva = 0
+            ORDER BY fecha_pago DESC 
+            LIMIT 6
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            $pagos_recientes = [];
+            while ($pago = $resultado->fetch_assoc()) {
+                $pagos_recientes[] = $pago['monto'];
+            }
+            
+            if (count($pagos_recientes) >= 6) {
+                $promedio_recientes = array_sum(array_slice($pagos_recientes, 0, 3)) / 3;
+                $promedio_anteriores = array_sum(array_slice($pagos_recientes, 3, 3)) / 3;
+                
+                if ($promedio_recientes > $promedio_anteriores * 1.1) {
+                    $estadisticas['tendencia_pagos'] = 'creciente';
+                } elseif ($promedio_recientes < $promedio_anteriores * 0.9) {
+                    $estadisticas['tendencia_pagos'] = 'decreciente';
+                }
+            }
+            $stmt->close();
+        }
+        
+        $conn->close();
+    }
+    
+    return $estadisticas;
+}
+
+// Procesar solicitud de información específica
+if (isset($_POST['obtener_info_cliente']) && isset($_SESSION['cliente_logueado'])) {
+    $tipo_info = $_POST['tipo_info'];
+    $cliente_dni = $_SESSION['cliente_logueado']['dni'];
+    $proyecto_key = $_SESSION['proyecto_actual'];
+    
+    $respuesta = [];
+    
+    switch ($tipo_info) {
+        case 'resumen_financiero':
+            $respuesta = obtenerResumenFinanciero($cliente_dni, $proyecto_key, $proyectos);
+            break;
+            
+        case 'historial_pagos':
+            $respuesta = obtenerHistorialPagosDetallado($cliente_dni, $proyecto_key, $proyectos);
+            break;
+            
+        case 'proyeccion_pagos':
+            $respuesta = calcularProyeccionPagos($cliente_dni, $proyecto_key, $proyectos);
+            break;
+            
+        case 'estadisticas':
+            $respuesta = obtenerEstadisticasPago($cliente_dni, $proyecto_key, $proyectos);
+            break;
+            
+        case 'reporte_completo':
+            $respuesta = generarReporteCliente($cliente_dni, $proyecto_key, $proyectos);
+            break;
+    }
+    
+    header('Content-Type: application/json');
+    echo json_encode($respuesta);
+    exit;
+}
+// 8. FUNCIÓN PARA GENERAR CERTIFICADO DE PAGOS
+function generarCertificadoPagos($cliente_dni, $proyecto_key, $proyectos) {
+    $resumen = obtenerResumenFinanciero($cliente_dni, $proyecto_key, $proyectos);
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    
+    $certificado = [
+        'fecha_emision' => date('Y-m-d'),
+        'cliente_datos' => [],
+        'resumen_pagos' => $resumen,
+        'estado_cuenta' => '',
+        'observaciones' => []
+    ];
+    
+    if ($conn) {
+        // Obtener datos del cliente
+        $stmt = $conn->prepare("SELECT * FROM clientes WHERE dni = ? LIMIT 1");
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            if ($cliente = $resultado->fetch_assoc()) {
+                $certificado['cliente_datos'] = $cliente;
+                
+                // Determinar estado de cuenta
+                if ($cliente['estado'] == 'pagado') {
+                    $certificado['estado_cuenta'] = 'CUENTA CANCELADA';
+                } elseif ($resumen['pagos_vencidos'] > 0) {
+                    $certificado['estado_cuenta'] = 'CON PAGOS VENCIDOS';
+                } else {
+                    $certificado['estado_cuenta'] = 'AL DÍA';
+                }
+            }
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    return $certificado;
+}
+
+// 9. FUNCIÓN PARA PROCESAR SOLICITUDES DE CERTIFICADOS
+if (isset($_POST['generar_certificado']) && isset($_SESSION['cliente_logueado'])) {
+    $cliente_dni = $_SESSION['cliente_logueado']['dni'];
+    $proyecto_key = $_SESSION['proyecto_actual'];
+    
+    $certificado = generarCertificadoPagos($cliente_dni, $proyecto_key, $proyectos);
+    
+    header('Content-Type: application/json');
+    echo json_encode($certificado);
+    exit;
+}
+
+function subirComprobante($proyectos, $cliente_dni) {
+    try {
+        error_log("=== INICIO SUBIDA COMPROBANTE ===");
+        error_log("Cliente DNI: " . $cliente_dni);
+        error_log("Proyecto actual: " . ($_SESSION['proyecto_actual'] ?? 'NO DEFINIDO'));
+        
+        // Obtener conexión
+        $conexion = obtenerConexionActual($proyectos);
+        if (!$conexion) {
+            throw new Exception('No se pudo conectar a la base de datos del proyecto');
+        }
+        
+        // Validar datos requeridos
+        if (!isset($_POST['numero_cuota']) || !isset($_POST['monto']) || !isset($_POST['fecha_vencimiento'])) {
+            throw new Exception('Faltan datos requeridos');
+        }
+        
+        $numero_cuota = intval($_POST['numero_cuota']);
+        $monto = floatval($_POST['monto']);
+        $fecha_vencimiento = $_POST['fecha_vencimiento'];
+        $metodo_pago = $_POST['metodo_pago'] ?? 'yape';
+        
+        error_log("Datos - Cuota: $numero_cuota, Monto: $monto, Fecha: $fecha_vencimiento, Método: $metodo_pago");
+        
+        // Validar archivos
+        if (empty($_FILES)) {
+            throw new Exception('No se recibieron archivos');
+        }
+        
+        $archivos_subidos = [];
+        foreach ($_FILES as $key => $archivo) {
+            if (strpos($key, 'comprobante_') === 0 && $archivo['error'] === UPLOAD_ERR_OK) {
+                $archivos_subidos[] = $archivo;
+            }
+        }
+        
+        if (empty($archivos_subidos)) {
+            throw new Exception('No se recibieron archivos válidos');
+        }
+        
+        error_log("Archivos válidos recibidos: " . count($archivos_subidos));
+        
+        // Crear directorio
+        $upload_dir = 'uploads/comprobantes/' . $cliente_dni . '/';
+        if (!is_dir($upload_dir)) {
+            if (!mkdir($upload_dir, 0755, true)) {
+                throw new Exception('No se pudo crear el directorio de subida');
+            }
+        }
+        
+        // Verificar permisos
+        if (!is_writable($upload_dir)) {
+            throw new Exception('El directorio no tiene permisos de escritura');
+        }
+        
+        // Verificar tablas
+        $tablas_requeridas = ['comprobantes_pago', 'archivos_comprobantes'];
+        foreach ($tablas_requeridas as $tabla) {
+            $result = $conexion->query("SHOW TABLES LIKE '$tabla'");
+            if ($result->num_rows === 0) {
+                // Intentar crear las tablas si no existen
+                if (!crearTablasComprobantes($conexion)) {
+                    throw new Exception("La tabla '$tabla' no existe y no se pudo crear");
+                }
+            }
+        }
+        
+        // Verificar si ya existe comprobante para esta cuota
+        $stmt = $conexion->prepare("SELECT id FROM comprobantes_pago WHERE cliente_dni = ? AND numero_cuota = ?");
+        $stmt->bind_param("si", $cliente_dni, $numero_cuota);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
+        
+        if ($resultado->num_rows > 0) {
+            throw new Exception("Ya existe un comprobante para esta cuota");
+        }
+        
+        // Iniciar transacción
+        $conexion->begin_transaction();
+        
+        // Insertar comprobante
+        $sql = "INSERT INTO comprobantes_pago (cliente_dni, numero_cuota, monto, fecha_vencimiento, metodo_pago, fecha_subida, estado) VALUES (?, ?, ?, ?, ?, NOW(), 'pendiente')";
+        $stmt = $conexion->prepare($sql);
+        
+        if (!$stmt) {
+            throw new Exception('Error al preparar consulta: ' . $conexion->error);
+        }
+        
+        $stmt->bind_param("sidss", $cliente_dni, $numero_cuota, $monto, $fecha_vencimiento, $metodo_pago);
+        
+        if (!$stmt->execute()) {
+            throw new Exception('Error al insertar comprobante: ' . $stmt->error);
+        }
+        
+        $comprobante_id = $conexion->insert_id;
+        error_log("Comprobante insertado con ID: " . $comprobante_id);
+        
+        // Procesar archivos
+        $archivos_procesados = [];
+        foreach ($archivos_subidos as $archivo) {
+            $resultado = procesarArchivoComprobante($archivo, $upload_dir, $comprobante_id, $conexion);
+            if ($resultado['success']) {
+                $archivos_procesados[] = $resultado['archivo'];
+            } else {
+                throw new Exception('Error al procesar archivo: ' . $resultado['error']);
+            }
+        }
+        
+        // Confirmar transacción
+        $conexion->commit();
+        $conexion->close();
+        
+        error_log("=== COMPROBANTE PROCESADO EXITOSAMENTE ===");
+        
+        return [
+            'success' => true,
+            'mensaje' => 'Comprobante enviado exitosamente',
+            'comprobante_id' => $comprobante_id,
+            'archivos_procesados' => count($archivos_procesados)
+        ];
+        
+    } catch (Exception $e) {
+        if (isset($conexion) && $conexion) {
+            $conexion->rollback();
+            $conexion->close();
+        }
+        
+        error_log("ERROR en subirComprobante: " . $e->getMessage());
+        
+        return [
+            'success' => false,
+            'mensaje' => $e->getMessage()
+        ];
+    }
+}
+
+// Función para crear tablas si no existen
+function crearTablasComprobantes($conexion) {
+    try {
+        // Crear tabla comprobantes_pago
+        $sql_comprobantes = "CREATE TABLE IF NOT EXISTS comprobantes_pago (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            cliente_dni VARCHAR(20) NOT NULL,
+            numero_cuota INT NOT NULL,
+            monto DECIMAL(10,2) NOT NULL,
+            fecha_vencimiento DATE NOT NULL,
+            metodo_pago VARCHAR(50) NOT NULL,
+            fecha_subida TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            estado ENUM('pendiente', 'aprobado', 'rechazado') DEFAULT 'pendiente',
+            observaciones TEXT,
+            fecha_revision TIMESTAMP NULL,
+            INDEX idx_cliente_cuota (cliente_dni, numero_cuota),
+            INDEX idx_fecha_subida (fecha_subida)
+        )";
+        
+        // Crear tabla archivos_comprobantes
+        $sql_archivos = "CREATE TABLE IF NOT EXISTS archivos_comprobantes (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            comprobante_id INT NOT NULL,
+            nombre_archivo VARCHAR(255) NOT NULL,
+            nombre_original VARCHAR(255) NOT NULL,
+            tipo_archivo VARCHAR(100) NOT NULL,
+            tamaño INT NOT NULL,
+            ruta_archivo VARCHAR(500) NOT NULL,
+            fecha_subida TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (comprobante_id) REFERENCES comprobantes_pago(id) ON DELETE CASCADE
+        )";
+        
+        $conexion->query($sql_comprobantes);
+        $conexion->query($sql_archivos);
+        
+        return true;
+    } catch (Exception $e) {
+        error_log("Error creando tablas: " . $e->getMessage());
+        return false;
+    }
+}
+
+// Función para procesar archivo individual
+function procesarArchivoComprobante($archivo, $upload_dir, $comprobante_id, $conexion) {
+    try {
+        $nombre_original = $archivo['name'];
+        $tipo_archivo = $archivo['type'];
+        $tamaño = $archivo['size'];
+        $archivo_tmp = $archivo['tmp_name'];
+        
+        // Validar tipo de archivo
+        $tipos_permitidos = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
+        if (!in_array($tipo_archivo, $tipos_permitidos)) {
+            throw new Exception('Tipo de archivo no permitido: ' . $tipo_archivo);
+        }
+        
+        // Validar tamaño (5MB máximo)
+        if ($tamaño > 5 * 1024 * 1024) {
+            throw new Exception('Archivo demasiado grande: ' . $nombre_original);
+        }
+        
+        // Generar nombre único
+        $extension = pathinfo($nombre_original, PATHINFO_EXTENSION);
+        $nombre_archivo = 'comprobante_' . $comprobante_id . '_' . time() . '_' . rand(1000, 9999) . '.' . $extension;
+        $ruta_completa = $upload_dir . $nombre_archivo;
+        
+        // Mover archivo
+        if (!move_uploaded_file($archivo_tmp, $ruta_completa)) {
+            throw new Exception('Error al mover archivo: ' . $nombre_original);
+        }
+        
+        // Insertar en base de datos
+        $stmt = $conexion->prepare("INSERT INTO archivos_comprobantes (comprobante_id, nombre_archivo, nombre_original, tipo_archivo, tamaño, ruta_archivo) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param("isssis", $comprobante_id, $nombre_archivo, $nombre_original, $tipo_archivo, $tamaño, $ruta_completa);
+        
+        if (!$stmt->execute()) {
+            // Eliminar archivo si falla la inserción
+            unlink($ruta_completa);
+            throw new Exception('Error al registrar archivo en base de datos: ' . $stmt->error);
+        }
+        
+        return [
+            'success' => true,
+            'archivo' => [
+                'nombre' => $nombre_archivo,
+                'original' => $nombre_original,
+                'tipo' => $tipo_archivo,
+                'tamaño' => $tamaño,
+                'ruta' => $ruta_completa
+            ]
+        ];
+        
+    } catch (Exception $e) {
+        return [
+            'success' => false,
+            'error' => $e->getMessage()
+        ];
+    }
+}
+
+// Función para obtener historial de comprobantes
+function obtenerHistorialComprobantes($proyectos, $cliente_dni) {
+    try {
+        $conexion = obtenerConexionActual($proyectos);
+        if (!$conexion) {
+            throw new Exception('No se pudo conectar a la base de datos');
+        }
+        
+        $stmt = $conexion->prepare("
+            SELECT 
+                cp.id,
+                cp.numero_cuota,
+                cp.monto,
+                cp.fecha_vencimiento,
+                cp.fecha_subida,
+                cp.estado,
+                cp.metodo_pago,
+                cp.observaciones,
+                cp.fecha_revision,
+                COUNT(ac.id) as cantidad_archivos
+            FROM comprobantes_pago cp
+            LEFT JOIN archivos_comprobantes ac ON cp.id = ac.comprobante_id
+            WHERE cp.cliente_dni = ?
+            GROUP BY cp.id
+            ORDER BY cp.fecha_subida DESC
+        ");
+        
+        $stmt->bind_param("s", $cliente_dni);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
+        
+        $comprobantes = [];
+        while ($row = $resultado->fetch_assoc()) {
+            $comprobantes[] = $row;
+        }
+        
+        $conexion->close();
+        
+        return [
+            'success' => true,
+            'comprobantes' => $comprobantes
+        ];
+        
+    } catch (Exception $e) {
+        return [
+            'success' => false,
+            'mensaje' => $e->getMessage()
+        ];
+    }
+}
+
+// ============= MANEJO DE PETICIONES AJAX =============
+
+// Subir comprobante
+if (isset($_POST['accion']) && $_POST['accion'] === 'subir_comprobante') {
+    header('Content-Type: application/json');
+    
+    if (!isset($_SESSION['cliente_logueado']) || !isset($_SESSION['cliente_logueado']['dni'])) {
+        echo json_encode([
+            'success' => false,
+            'mensaje' => 'Sesión no válida'
+        ]);
+        exit;
+    }
+    
+    $resultado = subirComprobante($proyectos, $_SESSION['cliente_logueado']['dni']);
+    echo json_encode($resultado);
+    exit;
+}
+
+// Obtener historial
+if (isset($_POST['accion']) && $_POST['accion'] === 'obtener_historial_comprobantes') {
+    header('Content-Type: application/json');
+    
+    if (!isset($_SESSION['cliente_logueado']) || !isset($_SESSION['cliente_logueado']['dni'])) {
+        echo json_encode([
+            'success' => false,
+            'mensaje' => 'Sesión no válida'
+        ]);
+        exit;
+    }
+    
+    $resultado = obtenerHistorialComprobantes($proyectos, $_SESSION['cliente_logueado']['dni']);
+    echo json_encode($resultado);
+    exit;
+}
+
+// Test de conexión (para debugging)
+if (isset($_GET['test_conexion'])) {
+    header('Content-Type: application/json');
+    
+    $resultados = [];
+    foreach ($proyectos as $key => $config) {
+        $conn = conectarBD($config);
+        $resultados[$key] = [
+            'conectado' => $conn ? true : false,
+            'config' => $config
+        ];
+        if ($conn) {
+            $conn->close();
+        }
+    }
+    
+    echo json_encode($resultados);
+    exit;
+}
+
+// Función para obtener cronograma de pagos
+function obtenerCronogramaPagos($cliente_dni, $proyecto_key, $proyectos) {
+    $config = $proyectos[$proyecto_key];
+    $conn = conectarBD($config);
+    $cronograma = [];
+    
+    if ($conn) {
+        $stmt = $conn->prepare("
+            SELECT fecha_vencimiento, numero_cuota, monto, estado 
+            FROM cronograma_pagos 
+            WHERE cliente_dni = ? 
+            ORDER BY numero_cuota ASC
+        ");
+        
+        if ($stmt) {
+            $stmt->bind_param("s", $cliente_dni);
+            $stmt->execute();
+            $resultado = $stmt->get_result();
+            
+            while ($cuota = $resultado->fetch_assoc()) {
+                // Verificar si está vencida
+                $fecha_vencimiento = new DateTime($cuota['fecha_vencimiento']);
+                $hoy = new DateTime();
+                $cuota['vencida'] = ($cuota['estado'] == 'pendiente' && $fecha_vencimiento < $hoy);
+                $cronograma[] = $cuota;
+            }
+            $stmt->close();
+        }
+        $conn->close();
+    }
+    
+    return $cronograma;
+}
+
+// NUEVA FUNCIÓN: Marcar notificación como leída
+if (isset($_POST['marcar_notificacion_leida'])) {
+    // Aquí podrías actualizar una tabla de notificaciones_leidas
+    // Por simplicidad, usaremos sesión
+    if (!isset($_SESSION['notificaciones_leidas'])) {
+        $_SESSION['notificaciones_leidas'] = [];
+    }
+    $_SESSION['notificaciones_leidas'][] = $_POST['notificacion_id'];
+    echo json_encode(['success' => true]);
+    exit;
+}
+
+// NUEVA FUNCIÓN: Procesar simulación de adelanto
+if (isset($_POST['simular_adelanto']) && isset($_SESSION['cliente_logueado'])) {
+    $monto_simulacion = floatval($_POST['monto_adelanto']);
+    $simulacion = simularPagoAdelantado(
+        $_SESSION['cliente_logueado']['dni'], 
+        $_SESSION['proyecto_actual'], 
+        $proyectos, 
+        $monto_simulacion
+    );
+    
+    // Devolver como JSON para AJAX
+    header('Content-Type: application/json');
+    echo json_encode($simulacion);
+    exit;
+}
+
+// Procesar login del cliente
+if (isset($_POST['login_cliente'])) {
+    $dni_busqueda = trim($_POST['dni_cliente']);
+    
+    if (empty($dni_busqueda)) {
+        $error = "Por favor ingrese su DNI.";
+    } else {
+        $clientes = buscarClientePorDNI($dni_busqueda, $proyectos);
+        
+        if (empty($clientes)) {
+            $error = "No se encontró ningún cliente con el DNI: " . $dni_busqueda;
+        } else {
+            // Si hay múltiples lotes, mostrar selector
+            if (count($clientes) > 1) {
+                $_SESSION['clientes_multiples'] = $clientes;
+                $_SESSION['dni_busqueda'] = $dni_busqueda;
+            } else {
+                // Solo un lote, acceder directamente
+                $_SESSION['cliente_logueado'] = $clientes[0];
+                $_SESSION['proyecto_actual'] = $clientes[0]['proyecto_key'];
+                $mostrar_dashboard = true;
+            }
+        }
+    }
+}
+
+// Procesar selección de lote específico
+if (isset($_POST['seleccionar_lote_cliente'])) {
+    $cliente_seleccionado = intval($_POST['cliente_seleccionado']);
+    
+    if (isset($_SESSION['clientes_multiples'][$cliente_seleccionado])) {
+        $_SESSION['cliente_logueado'] = $_SESSION['clientes_multiples'][$cliente_seleccionado];
+        $_SESSION['proyecto_actual'] = $_SESSION['clientes_multiples'][$cliente_seleccionado]['proyecto_key'];
+        unset($_SESSION['clientes_multiples']);
+        $mostrar_dashboard = true;
+    }
+}
+
+// Logout
+if (isset($_GET['logout'])) {
+    session_destroy();
+    header("Location: " . $_SERVER['PHP_SELF']);
+    exit();
+}
+
+// Verificar si hay cliente logueado
+if (isset($_SESSION['cliente_logueado'])) {
+    $cliente_logueado = $_SESSION['cliente_logueado'];
+    $proyecto_actual = $_SESSION['proyecto_actual'];
+    $mostrar_dashboard = true;
+}
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Clientes - Consulta de Pagos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+ body {
+            background: 
+                        url('leoncliente.png') center/cover fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+          .login-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .status-badge {
+            font-size: 0.9em;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .status-pagado { background-color: #28a745; color: white; }
+        .status-financiado { background-color: #007bff; color: white; }
+        .status-reservado { background-color: #ffc107; color: black; }
+        .status-vencido { background-color: #dc3545; color: white; }
+        
+        .payment-card {
+            border-left: 4px solid #007bff;
+            margin-bottom: 1rem;
+        }
+        
+        .payment-card.vencido {
+            border-left-color: #dc3545;
+            background-color: #fff5f5;
+        }
+        
+        .payment-card.pagado {
+            border-left-color: #28a745;
+            background-color: #f8fff8;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+          .btn-custom {
+            border-radius: 25px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ESTILOS PARA NOTIFICACIONES */
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .notification-dropdown {
+            max-height: 400px;
+            overflow-y: auto;
+            width: 350px;
+        }
+        
+        .notification-item {
+            border-left: 4px solid #007bff;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .notification-item.urgencia-critica {
+            border-left-color: #dc3545;
+            background-color: #fff5f5;
+        }
+        
+        .notification-item.urgencia-alta {
+            border-left-color: #ffc107;
+            background-color: #fffdf5;
+        }
+        
+        .notification-item.urgencia-media {
+            border-left-color: #28a745;
+            background-color: #f8fff8;
+        }
+
+        /* ESTILOS PARA CALCULADORA */
+        .calculator-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .simulation-result {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .savings-highlight {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .range-slider {
+            width: 100%;
+            margin: 1rem 0;
+        }
+        
+        .amount-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        /* ESTILOS ADICIONALES PARA FONDO */
+       .overlay-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* DASHBOARD OCULTO INICIALMENTE */
+        .dashboard-content {
+            display: none;
+        }
+
+        /* ANIMACIONES */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ESTILOS PARA CONTENIDO ADICIONAL */
+        .resumen-financiero-detallado {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .estadisticas-pago {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cronograma-visual {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .simulador-pagos {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .recomendaciones-personalizadas {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .historial-detallado {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .dashboard-header {
+                text-align: center !important;
+            }
+             .login-card {
+                margin: 20px;
+            }
+            .notification-dropdown {
+                width: 300px;
+            }
+        }
+        .yape-button {
+    background: linear-gradient(135deg, #722F91 0%, #A855F7 100%);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.yape-button:hover {
+    background: linear-gradient(135deg, #5B1F7A 0%, #9333EA 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(114, 47, 145, 0.3);
+}
+
+.payment-modal .modal-content {
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.payment-modal .modal-header {
+    background: linear-gradient(135deg, #722F91 0%, #A855F7 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+.qr-container {
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.qr-code {
+    max-width: 200px;
+    height: auto;
+    border: 3px solid #722F91;
+    border-radius: 10px;
+}
+
+.account-info {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.account-info h6 {
+    color: #722F91;
+    margin-bottom: 10px;
+}
+
+.account-number {
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    letter-spacing: 1px;
+}
+
+.copy-button {
+    background: #722F91;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+.copy-button:hover {
+    background: #5B1F7A;
+}
+
+.upload-area {
+    border: 2px dashed #722F91;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    margin: 20px 0;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: #A855F7;
+    background: #f3f0ff;
+}
+
+.upload-icon {
+    font-size: 48px;
+    color: #722F91;
+    margin-bottom: 15px;
+}
+
+.preview-container {
+    margin-top: 15px;
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.submit-voucher {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.submit-voucher:hover {
+    background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+    transform: translateY(-2px);
+}
+/* Estilos para el botón de Yape */
+.btn-yape {
+    background: #722F9E;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-yape:hover {
+    background: #5d2577;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Estilos para el modal de Yape */
+.modal-yape .modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modal-yape .modal-header {
+    background: linear-gradient(135deg, #722F9E, #9B59B6);
+    color: white;
+    border: none;
+}
+
+.qr-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.qr-placeholder {
+    width: 250px;
+    height: 250px;
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+}
+
+.cuenta-info {
+    background: #f1f3f4;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+/* Estilos para subida de archivos */
+.file-upload-area {
+    border: 2px dashed #dee2e6;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    background: #f8f9fa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.file-upload-area:hover {
+    border-color: #722F9E;
+    background: #f0f0f0;
+}
+
+.file-upload-area.drag-over {
+    border-color: #722F9E;
+    background: #f0f0f0;
+}
+
+.uploaded-files {
+    margin-top: 15px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.file-preview {
+    max-width: 50px;
+    max-height: 50px;
+    border-radius: 5px;
+}
+
+/* Métodos de pago */
+.payment-methods {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.payment-method {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: 2px solid #dee2e6;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-method.active {
+    border-color: #722F9E;
+    background: #722F9E;
+    color: white;
+}
+
+.payment-method:hover {
+    border-color: #722F9E;
+}
+.modal-yape {
+    --bs-modal-bg: #1a1a2e;
+    --bs-modal-color: #fff;
+}
+
+.modal-yape .modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-yape .modal-header {
+    border-bottom: 1px solid #333;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px 15px 0 0;
+}
+
+.modal-yape .modal-title {
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.qr-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid #444;
+    margin-bottom: 20px;
+}
+
+.qr-display {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 20px;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.payment-method {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #444;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+.payment-method.active {
+    border-color: #722f8e;
+    background: rgba(114, 47, 142, 0.2);
+    color: #722f8e;
+}
+
+.cuenta-info {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.cuenta-info h6 {
+    color: #722f8e;
+    margin-bottom: 15px;
+}
+
+.file-upload-area {
+    border: 2px dashed #6c757d;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 15px;
+}
+
+.file-upload-area:hover {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.1);
+}
+
+.file-upload-area.drag-over {
+    border-color: #007bff;
+    background: rgba(0, 123, 255, 0.2);
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.btn-yape {
+    background: linear-gradient(45deg, #722f8e, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-yape:hover {
+    background: linear-gradient(45deg, #5a1a6b, #8b3dd9);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(114, 47, 142, 0.3);
+    color: white;
+    </style>
+</head>
+<body class="gradient-bg">
+<div class="container py-5">
+        <?php if (!$mostrar_dashboard): ?>
+            <!-- FORMULARIO DE LOGIN -->
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="login-card p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-home fa-4x text-white mb-3"></i>
+                            <h2 class="text-white mb-2">Portal de Clientes</h2>
+                            <p class="text-light">Consulte el estado de sus pagos</p>
+                        </div>
+                        
+                        <?php if ($error): ?>
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle"></i> <?= $error ?>
+                            </div>
+                        <?php endif; ?>
+                        
+                        <?php if (isset($_SESSION['clientes_multiples'])): ?>
+                            <!-- SELECTOR DE LOTES MÚLTIPLES -->
+                            <form method="post">
+                                <div class="mb-4">
+                                    <label class="form-label text-white">
+                                        <i class="fas fa-map-marker-alt"></i> 
+                                        Seleccione su lote:
+                                    </label>
+                                    <select name="cliente_seleccionado" class="form-select" required>
+                                        <option value="">-- Seleccione un lote --</option>
+                                        <?php foreach ($_SESSION['clientes_multiples'] as $index => $cliente): ?>
+                                            <option value="<?= $index ?>">
+                                                <?= $cliente['proyecto'] ?> - 
+                                                Mz. <?= $cliente['manzana'] ?> Lt. <?= $cliente['lote'] ?> 
+                                                (<?= ucfirst($cliente['estado']) ?>)
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <button type="submit" name="seleccionar_lote_cliente" class="btn btn-light btn-custom w-100">
+                                    <i class="fas fa-sign-in-alt"></i> Acceder
+                                </button>
+                            </form>
+                        <?php else: ?>
+                            <!-- FORMULARIO DE DNI -->
+                            <form method="post">
+                                <div class="mb-4">
+                                    <label for="dni_cliente" class="form-label text-white">
+                                        <i class="fas fa-id-card"></i> Número de DNI:
+                                    </label>
+                                    <input type="text" 
+                                           id="dni_cliente" 
+                                           name="dni_cliente" 
+                                           class="form-control form-control-lg" 
+                                           placeholder="Ingrese su DNI"
+                                           maxlength="8"
+                                           pattern="[0-9]{8}"
+                                           required>
+                                </div>
+                                <button type="submit" name="login_cliente" class="btn btn-light btn-custom w-100">
+                                    <i class="fas fa-search"></i> Buscar mis Pagos
+                                </button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            
+        <?php else: ?>
+            <!-- DASHBOARD DEL CLIENTE -->
+            <?php 
+            // Obtener notificaciones para el cliente logueado
+            $notificaciones = obtenerNotificacionesVencimiento($cliente_logueado['dni'], $proyecto_actual, $proyectos);
+            $total_notificaciones = count($notificaciones);
+            ?>
+            
+            <div class="dashboard-header text-center">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1><i class="fas fa-user"></i> ¡Bienvenido!</h1>
+                        <h3><?= $cliente_logueado['nombres'] . ' ' . $cliente_logueado['apellidos'] ?></h3>
+                        <p class="mb-0">
+                            <i class="fas fa-map-marker-alt"></i> 
+                            <?= $cliente_logueado['proyecto'] ?> - 
+                            Manzana <?= $cliente_logueado['manzana'] ?>, 
+                            Lote <?= $cliente_logueado['lote'] ?>
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <!-- NUEVA FUNCIONALIDAD: Campanita de notificaciones -->
+                        <div class="d-inline-block me-3">
+                            <div class="notification-bell" data-bs-toggle="dropdown">
+                                <i class="fas fa-bell fa-2x text-white"></i>
+                                <?php if ($total_notificaciones > 0): ?>
+                                    <span class="notification-badge"><?= $total_notificaciones ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <div class="dropdown-menu notification-dropdown p-3">
+                                <h6 class="dropdown-header">
+                                    <i class="fas fa-bell"></i> Próximos Vencimientos
+                                </h6>
+                                <?php if (empty($notificaciones)): ?>
+                                    <div class="text-center text-muted py-3">
+                                        <i class="fas fa-check-circle fa-2x mb-2"></i>
+                                        <p>¡No tienes pagos próximos a vencer!</p>
+                                    </div>
+                                <?php else: ?>
+                                    <?php foreach ($notificaciones as $notif): ?>
+                                        <div class="notification-item urgencia-<?= $notif['urgencia'] ?> p-2 rounded mb-2">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <strong>Cuota #<?= $notif['numero_cuota'] ?></strong>
+                                                    <br>
+                                                    <small class="text-muted">
+                                                        <?= date('d/m/Y', strtotime($notif['fecha_vencimiento'])) ?>
+                                                    </small>
+                                                    <br>
+                                                    <span class="fw-bold">S/. <?= number_format($notif['monto'], 2) ?></span>
+                                                </div>
+                                                <div class="text-end">
+                                                    <?php if ($notif['dias_restantes'] <= 1): ?>
+                                                        <span class="badge bg-danger">¡HOY!</span>
+                                                    <?php else: ?>
+                                                        <span class="badge bg-warning"><?= $notif['dias_restantes'] ?> días</span>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                    <div class="text-center mt-2">
+                                        <small class="text-muted">
+                                            <i class="fas fa-info-circle"></i> 
+                                            Contacta a tu asesor para realizar el pago
+                                        </small>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                        
+                        <a href="?logout=1" class="btn btn-outline-light btn-custom">
+                            <i class="fas fa-sign-out-alt"></i> Salir
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RESUMEN DEL CLIENTE -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="info-card p-4 text-center h-100">
+                        <i class="fas fa-dollar-sign fa-3x text-primary mb-3"></i>
+                        <h5>Precio Total</h5>
+                        <h3 class="text-primary">S/. <?= number_format($cliente_logueado['precio_lote'], 2) ?></h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="info-card p-4 text-center h-100">
+                        <i class="fas fa-credit-card fa-3x text-success mb-3"></i>
+                        <h5>Total Pagado</h5>
+                        <h3 class="text-success">S/. <?= number_format($cliente_logueado['total_pagado'] ?? 0, 2) ?></h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="info-card p-4 text-center h-100">
+                        <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                        <h5>Saldo Pendiente</h5>
+                        <h3 class="text-warning">S/. <?= number_format($cliente_logueado['precio_restante'] ?? $cliente_logueado['precio_lote'], 2) ?></h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="info-card p-4 text-center h-100">
+                        <i class="fas fa-calendar-check fa-3x mb-3"></i>
+                        <h5>Estado</h5>
+                        <span class="status-badge status-<?= $cliente_logueado['estado'] ?>">
+                            <?= ucfirst($cliente_logueado['estado']) ?>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TABS DE INFORMACIÓN -->
+            <div class="info-card p-0">
+                <ul class="nav nav-tabs nav-justified" id="clienteTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="historial-tab" data-bs-toggle="tab" data-bs-target="#historial" type="button">
+                            <i class="fas fa-history"></i> Historial de Pagos
+                        </button>
+                    </li>
+                    <?php if ($cliente_logueado['estado'] == 'financiado'): ?>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="cronograma-tab" data-bs-toggle="tab" data-bs-target="#cronograma" type="button">
+                            <i class="fas fa-calendar-alt"></i> Cronograma
+                        </button>
+                    </li>
+                    <!-- NUEVA FUNCIONALIDAD: Tab de Calculadora -->
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="calculadora-tab" data-bs-toggle="tab" data-bs-target="#calculadora" type="button">
+                            <i class="fas fa-calculator"></i> Calculadora
+                        </button>
+                    </li>
+                    <?php endif; ?>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="contacto-tab" data-bs-toggle="tab" data-bs-target="#contacto" type="button">
+                            <i class="fas fa-phone"></i> Contacto
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content p-4" id="clienteTabsContent">
+                    <!-- HISTORIAL DE PAGOS -->
+                    <div class="tab-pane fade show active" id="historial" role="tabpanel">
+                        <?php
+                        $historial = obtenerHistorialPagos($cliente_logueado['id'], $proyecto_actual, $proyectos);
+                        if (empty($historial)):
+                        ?>
+                            <div class="alert alert-info text-center">
+                                <i class="fas fa-info-circle"></i> 
+                                No se encontraron pagos registrados para este lote.
+                            </div>
+                        <?php else: ?>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Fecha de Pago</th>
+                                            <th>Monto</th>
+                                            <th>Estado</th>
+                                            <th>Tipo</th>
+                                            <th>Observaciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php foreach ($historial as $pago): ?>
+                                            <tr>
+                                                <td><?= date('d/m/Y', strtotime($pago['fecha_pago'])) ?></td>
+                                                <td class="fw-bold text-success">S/. <?= number_format($pago['monto'], 2) ?></td>
+                                                <td>
+                                                    <span class="status-badge status-<?= $pago['estado'] ?>">
+                                                        <?= ucfirst($pago['estado']) ?>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <?php if ($pago['es_pago_inicial']): ?>
+                                                        <span class="badge bg-primary">Pago Inicial</span>
+                                                    <?php elseif ($pago['es_reserva']): ?>
+                                                        <span class="badge bg-warning">Reserva</span>
+                                                    <?php else: ?>
+                                                        <span class="badge bg-secondary">Cuota Regular</span>
+                                                    <?php endif; ?>
+                                                </td>
+                                                <td><?= $pago['notas'] ?: '-' ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    
+ <!-- CRONOGRAMA DE PAGOS -->
+<?php if ($cliente_logueado['estado'] == 'financiado'): ?>
+<div class="tab-pane fade" id="cronograma" role="tabpanel">
+    <?php
+    $cronograma = obtenerCronogramaPagos($cliente_logueado['dni'], $proyecto_actual, $proyectos);
+    if (empty($cronograma)):
+    ?>
+        <div class="alert alert-warning text-center">
+            <i class="fas fa-exclamation-triangle"></i> 
+            No se ha generado cronograma de pagos para este cliente.
+        </div>
+    <?php else: ?>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Cuota N°</th>
+                        <th>Fecha Vencimiento</th>
+                        <th>Monto</th>
+                        <th>Estado</th>
+                        <th>Opciones de Pago</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($cronograma as $cuota): ?>
+                        <tr class="<?= $cuota['vencida'] ? 'table-danger' : '' ?>">
+                            <td class="fw-bold"><?= $cuota['numero_cuota'] ?></td>
+                            <td>
+                                <?= date('d/m/Y', strtotime($cuota['fecha_vencimiento'])) ?>
+                                <?php if ($cuota['vencida']): ?>
+                                    <span class="badge bg-danger ms-2">VENCIDA</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="fw-bold">S/. <?= number_format($cuota['monto'], 2) ?></td>
+                            <td>
+                                <span class="status-badge status-<?= $cuota['estado'] ?>">
+                                    <?= ucfirst($cuota['estado']) ?>
+                                </span>
+                            </td>
+                            <td>
+                               
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</div>
+
+
+<!-- Modal de Yape -->
+<div class="modal fade modal-yape" id="yapeModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-mobile-alt me-2"></i>
+                    Pagar Cuota <span id="numeroCuota"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="qr-container">
+                            <h6>Escanea el código QR</h6>
+                            <div class="qr-display" id="qr-display">
+                                <!-- Aquí se mostrará el QR subido por el admin -->
+                                <img id="qrImage" src="" alt="Código QR Yape" style="max-width: 250px; max-height: 250px; border-radius: 10px; display: none;">
+                                <div id="qrPlaceholder" class="text-center">
+                                    <i class="fas fa-qrcode fa-3x text-muted"></i>
+                                    <p class="mt-2 text-muted">Código QR de Yape</p>
+                                    <small>Escanea este código con tu app Yape</small>
+                                </div>
+                            </div>
+                            <div class="payment-methods">
+                                <div class="payment-method active" data-method="yape">
+                                    <i class="fas fa-mobile-alt"></i> Yape
+                                </div>
+                                <div class="payment-method" data-method="transferencia">
+                                    <i class="fas fa-university"></i> Transferencia
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cuenta-info">
+                            <h6><i class="fas fa-university me-2"></i>Datos de Cuenta</h6>
+                            <div class="mb-2">
+                                <strong>Banco:</strong> BCP
+                            </div>
+                            <div class="mb-2">
+                                <strong>Número de Cuenta:</strong> 
+                                <span id="numeroCuenta">191-123456789-0-12</span>
+                                <button class="btn btn-sm btn-outline-secondary ms-2" onclick="copiarCuenta()">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="mb-2">
+                                <strong>CCI:</strong> 
+                                <span id="cci">00219100123456789012</span>
+                                <button class="btn btn-sm btn-outline-secondary ms-2" onclick="copiarCCI()">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Titular:</strong> Tu Nombre Completo
+                            </div>
+                            <div class="mb-2">
+                                <strong>Monto:</strong> S/. <span id="montoPagar"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6><i class="fas fa-upload me-2"></i>Subir Comprobante</h6>
+                            <div class="file-upload-area" id="fileUploadArea">
+                                <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                                <p class="mt-2">Arrastra tu captura aquí o haz click para seleccionar</p>
+                                <small class="text-muted">Captura de pantalla del pago realizado</small>
+                            </div>
+                            <input type="file" id="fileInput" accept="image/*,.pdf" multiple style="display: none;">
+                            <div class="uploaded-files" id="uploadedFiles"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-success" onclick="enviarComprobante()">
+                    <i class="fas fa-paper-plane me-2"></i>Enviar Comprobante
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                    
+                    <!-- NUEVA FUNCIONALIDAD: CALCULADORA DE PAGOS ADELANTADOS -->
+                    <div class="tab-pane fade" id="calculadora" role="tabpanel">
+                        <div class="calculator-card p-4">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="mb-4">
+                                        <i class="fas fa-calculator text-primary"></i> 
+                                        Simulador de Pago Adelantado
+                                    </h4>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Monto a Adelantar:</label>
+                                        <div class="amount-display" id="montoDisplay">
+                                            S/. 0.00
+                                        </div>
+                                        <input type="range" 
+                                               class="range-slider form-range" 
+                                               id="montoSlider"
+                                               min="100" 
+                                               max="<?= $cliente_logueado['precio_restante'] ?? 50000 ?>" 
+                                               step="100" 
+                                               value="1000">
+                                        <div class="d-flex justify-content-between text-muted small">
+                                            <span>S/. 100</span>
+                                            <span>S/. <?= number_format($cliente_logueado['precio_restante'] ?? 50000, 0) ?></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">O ingrese monto exacto:</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">S/.</span>
+                                            <input type="number" 
+                                                   class="form-control" 
+                                                   id="montoExacto"
+                                                   min="100" 
+                                                   max="<?= $cliente_logueado['precio_restante'] ?? 50000 ?>" 
+                                                   step="0.01"
+                                                   placeholder="0.00">
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-primary btn-lg w-100" onclick="simularAdelanto()">
+                                        <i class="fas fa-chart-line"></i> Simular Adelanto
+                                    </button>
+                                    
+                                    <div class="alert alert-info mt-3">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <strong>¿Sabías que...?</strong>
+                                        <br>Realizar pagos adelantados te permite reducir el número total de cuotas y ahorrar en intereses.
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div id="resultadosSimulacion" style="display: none;">
+                                        <h5 class="mb-3">
+                                            <i class="fas fa-chart-bar text-success"></i> 
+                                            Resultados de la Simulación
+                                        </h5>
+                                        
+                                        <div class="simulation-result">
+                                            <div class="savings-highlight">
+                                                <i class="fas fa-piggy-bank fa-2x mb-2"></i>
+                                                <h4 id="cuotasEliminadas">0 cuotas eliminadas</h4>
+                                                <p class="mb-0">¡Terminarás de pagar antes!</p>
+                                            </div>
+                                            
+                                            <div class="row text-center">
+                                                <div class="col-6">
+                                                    <div class="border-end">
+                                                        <h6 class="text-muted">Cuotas Actuales</h6>
+                                                        <h4 id="cuotasActuales" class="text-primary">0</h4>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <h6 class="text-muted">Cuotas Restantes</h6>
+                                                    <h4 id="cuotasRestantes" class="text-success">0</h4>
+                                                </div>
+                                            </div>
+                                            
+                                            <hr>
+                                            
+                                            <div class="row text-center">
+                                                <div class="col-6">
+                                                    <div class="border-end">
+                                                        <h6 class="text-muted">Total Actual</h6>
+                                                        <h5 id="totalActual" class="text-primary">S/. 0</h5>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <h6 class="text-muted">Nuevo Total</h6>
+                                                    <h5 id="nuevoTotal" class="text-success">S/. 0</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-3 text-center">
+                                            <button class="btn btn-success" onclick="contactarAsesor()">
+                                                <i class="fas fa-phone"></i> Contactar Asesor para Adelanto
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="mensajeInicial" class="text-center text-muted py-5">
+                                        <i class="fas fa-calculator fa-4x mb-3"></i>
+                                        <h5>Simula tu Pago Adelantado</h5>
+                                        <p>Ajusta el monto y descubre cuánto puedes ahorrar</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+                    
+                    <!-- INFORMACIÓN DE CONTACTO -->
+                    <div class="tab-pane fade" id="contacto" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header bg-primary text-white">
+                                        <h5><i class="fas fa-building"></i> Información de la Empresa</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p><strong><i class="fas fa-phone"></i> Teléfono:</strong><br>(01) 123-4567</p>
+                                        <p><strong><i class="fas fa-envelope"></i> Email:</strong><br>ventas@inmobiliaria.com</p>
+                                        <p><strong><i class="fas fa-map-marker-alt"></i> Dirección:</strong><br>Av. Principal 123, Lima</p>
+                                        <p><strong><i class="fas fa-clock"></i> Horario de Atención:</strong><br>
+                                           Lunes a Viernes: 9:00 AM - 6:00 PM<br>
+                                           Sábados: 9:00 AM - 1:00 PM
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header bg-success text-white">
+                                        <h5><i class="fas fa-user-tie"></i> Su Asesor</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p><strong>Nombre:</strong><br><?= $cliente_logueado['asesor'] ?? 'No asignado' ?></p>
+                                        <p><strong><i class="fas fa-phone"></i> Teléfono Directo:</strong><br>987-654-321</p>
+                                        <p><strong><i class="fas fa-envelope"></i> Email:</strong><br>asesor@inmobiliaria.com</p>
+                                        <p><strong><i class="fas fa-whatsapp"></i> WhatsApp:</strong><br>
+                                            <a href="https://wa.me/51987654321?text=Hola,%20soy%20<?= urlencode($cliente_logueado['nombres']) ?>%20y%20tengo%20una%20consulta%20sobre%20mi%20lote" 
+                                               class="btn btn-success btn-sm" target="_blank">
+                                                <i class="fab fa-whatsapp"></i> Chatear Ahora
+                                            </a>
+                                        </p>
+                                        <hr>
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle"></i>
+                                            <strong>¿Tienes consultas?</strong><br>
+                                            Contacta directamente a tu asesor para resolver cualquier duda sobre tus pagos.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                  <div class="resumen-financiero-detallado" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 8px 32px rgba(0,0,0,0.1);">
+    <h3 style="margin-bottom: 20px; display: flex; align-items: center;">
+        <i class="fas fa-chart-pie" style="margin-right: 10px;"></i>
+        Resumen Financiero Detallado
+    </h3>
+    <div id="resumen-financiero-container">
+        <!-- Contenido cargado dinámicamente -->
+    </div>
+</div>
+
+<!-- 2. ESTADÍSTICAS DE PAGO -->
+<div class="estadisticas-pago" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h4 style="color: #333; margin-bottom: 15px; display: flex; align-items: center;">
+        <i class="fas fa-chart-line" style="margin-right: 10px; color: #4CAF50;"></i>
+        Mis Estadísticas de Pago
+    </h4>
+    <div id="estadisticas-container" class="row">
+        <!-- Contenido cargado dinámicamente -->
+    </div>
+</div>
+
+<!-- 3. CRONOGRAMA VISUAL INTERACTIVO -->
+<div class="cronograma-visual" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h4 style="color: #333; margin-bottom: 15px; display: flex; align-items: center;">
+        <i class="fas fa-calendar-alt" style="margin-right: 10px; color: #2196F3;"></i>
+        Mi Cronograma de Pagos
+    </h4>
+    <div id="cronograma-visual-container">
+        <!-- Timeline visual de pagos -->
+        
+    </div>
+</div>
+
+<!-- 4. SIMULADOR DE PAGOS ADELANTADOS MEJORADO -->
+<div class="simulador-pagos" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h4 style="color: #333; margin-bottom: 15px; display: flex; align-items: center;">
+        <i class="fas fa-calculator" style="margin-right: 10px; color: #FF9800;"></i>
+        Simulador de Pagos Adelantados
+    </h4>
+    <div class="row">
+        <div class="col-md-6">
+            <label for="monto-simulacion">Monto a pagar por adelantado:</label>
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">S/.</span>
+                </div>
+                <input type="number" id="monto-simulacion" class="form-control" min="0" step="0.01" placeholder="0.00">
+                <div class="input-group-append">
+                    <button class="btn btn-primary" onclick="simularPagoAdelantado()">
+                        <i class="fas fa-play"></i> Simular
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div id="resultado-simulacion" style="padding: 15px; background: #f8f9fa; border-radius: 8px; min-height: 60px;">
+                <small class="text-muted">Ingresa un monto para ver tu ahorro potencial</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 5. RECOMENDACIONES PERSONALIZADAS -->
+<div class="recomendaciones-personalizadas" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h4 style="color: #333; margin-bottom: 15px; display: flex; align-items: center;">
+        <i class="fas fa-lightbulb" style="margin-right: 10px; color: #FFC107;"></i>
+        Recomendaciones Para Ti
+    </h4>
+    <div id="recomendaciones-container">
+        <!-- Recomendaciones cargadas dinámicamente -->
+    </div>
+</div>
+
+<!-- 6. HISTORIAL DE PAGOS DETALLADO -->
+<div class="historial-detallado" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h4 style="color: #333; margin-bottom: 15px; display: flex; align-items: center;">
+        <i class="fas fa-history" style="margin-right: 10px; color: #6C757D;"></i>
+        Historial Detallado de Pagos
+    </h4>
+    <div class="table-responsive">
+        <table class="table table-hover" id="tabla-historial-detallado">
+            <thead style="background: #f8f9fa;">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Tipo de Pago</th>
+                    <th>Observaciones</th>
+                </tr>
+            </thead>
+            <tbody id="historial-detallado-body">
+                <!-- Contenido cargado dinámicamente -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 7. CERTIFICADO DE PAGOS -->
+<div class="certificado-pagos" style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    <h4 style="color: #333; margin-bottom: 15px; display: flex; align-items: center;">
+        <i class="fas fa-certificate" style="margin-right: 10px; color: #17A2B8;"></i>
+        Certificado de Pagos
+    </h4>
+    <p class="text-muted">Descarga un certificado oficial de tus pagos realizados.</p>
+    <button class="btn btn-info" onclick="generarCertificado()">
+        <i class="fas fa-download"></i> Generar Certificado
+    </button>
+</div>
+    </div>
+            </div>
+        <?php endif; ?>
+      
+    <!-- 1. PANEL DE RESUMEN FINANCIERO MEJORADO -->
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-refresh cada 5 minutos si está en el dashboard
+        <?php if ($mostrar_dashboard): ?>
+        setTimeout(function() {
+            location.reload();
+        }, 300000); // 5 minutos
+        <?php endif; ?>
+        
+        // Validación de DNI
+        document.getElementById('dni_cliente')?.addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').substring(0, 8);
+        });
+        
+        // NUEVA FUNCIONALIDAD: Simulador de Adelanto
+        let montoSlider = document.getElementById('montoSlider');
+        let montoDisplay = document.getElementById('montoDisplay');
+        let montoExacto = document.getElementById('montoExacto');
+        
+        // Actualizar display cuando se mueve el slider
+        if (montoSlider) {
+            montoSlider.addEventListener('input', function() {
+                let valor = parseFloat(this.value);
+                montoDisplay.textContent = 'S/. ' + valor.toLocaleString('es-PE', {minimumFractionDigits: 2});
+                montoExacto.value = valor;
+            });
+        }
+        
+        // Actualizar slider cuando se ingresa monto exacto
+        if (montoExacto) {
+            montoExacto.addEventListener('input', function() {
+                let valor = parseFloat(this.value) || 0;
+                let max = parseFloat(montoSlider.max);
+                
+                if (valor > max) valor = max;
+                if (valor < 100) valor = 100;
+                
+                montoSlider.value = valor;
+                montoDisplay.textContent = 'S/. ' + valor.toLocaleString('es-PE', {minimumFractionDigits: 2});
+            });
+        }
+        
+        // Función para simular adelanto
+        function simularAdelanto() {
+            let monto = parseFloat(montoExacto.value) || parseFloat(montoSlider.value);
+            
+            if (monto < 100) {
+                alert('El monto mínimo para simular es S/. 100');
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('mensajeInicial').style.display = 'none';
+            document.getElementById('resultadosSimulacion').innerHTML = '<div class="text-center py-4"><i class="fas fa-spinner fa-spin fa-2x"></i><br>Calculando...</div>';
+            document.getElementById('resultadosSimulacion').style.display = 'block';
+            
+            // Simular llamada AJAX
+            fetch('', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'simular_adelanto=1&monto_adelanto=' + monto
+            })
+            .then(response => response.json())
+            .then(data => {
+                mostrarResultadosSimulacion(data, monto);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Simulación local como fallback
+                simularAdelantoLocal(monto);
+            });
+        }
+        
+        // Simulación local (fallback)
+        function simularAdelantoLocal(monto) {
+            // Datos simulados para demostración
+            let cuotaPromedio = 800; // Estimación
+            let cuotasEliminadas = Math.floor(monto / cuotaPromedio);
+            let cuotasActuales = 24; // Estimación
+            let cuotasRestantes = Math.max(0, cuotasActuales - cuotasEliminadas);
+            
+            let simulacion = {
+                cuotas_eliminadas: cuotasEliminadas,
+                cronograma_actual: Array(cuotasActuales).fill({monto: cuotaPromedio}),
+                cronograma_simulado: Array(cuotasRestantes).fill({monto: cuotaPromedio}),
+                nuevo_total: cuotasRestantes * cuotaPromedio
+            };
+            
+            mostrarResultadosSimulacion(simulacion, monto);
+        }
+        
+        // Mostrar resultados de la simulación
+        function mostrarResultadosSimulacion(data, monto) {
+            let cuotasActuales = data.cronograma_actual?.length || 0;
+            let cuotasRestantes = data.cronograma_simulado?.length || 0;
+            let cuotasEliminadas = data.cuotas_eliminadas || 0;
+            let totalActual = cuotasActuales * 800; // Estimación
+            let nuevoTotal = data.nuevo_total || (cuotasRestantes * 800);
+            
+            let html = `
+                <h5 class="mb-3">
+                    <i class="fas fa-chart-bar text-success"></i> 
+                    Resultados de la Simulación
+                </h5>
+                
+                <div class="simulation-result">
+                    <div class="savings-highlight">
+                        <i class="fas fa-piggy-bank fa-2x mb-2"></i>
+                        <h4>${cuotasEliminadas} cuotas eliminadas</h4>
+                        <p class="mb-0">¡Terminarás de pagar antes!</p>
+                    </div>
+                    
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="border-end">
+                                <h6 class="text-muted">Cuotas Actuales</h6>
+                                <h4 class="text-primary">${cuotasActuales}</h4>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-muted">Cuotas Restantes</h6>
+                            <h4 class="text-success">${cuotasRestantes}</h4>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="border-end">
+                                <h6 class="text-muted">Total Actual</h6>
+                                <h5 class="text-primary">S/. ${totalActual.toLocaleString('es-PE')}</h5>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-muted">Nuevo Total</h6>
+                            <h5 class="text-success">S/. ${nuevoTotal.toLocaleString('es-PE')}</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-success mt-3">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <strong>Ahorro estimado:</strong> S/. ${(totalActual - nuevoTotal).toLocaleString('es-PE')}
+                    </div>
+                </div>
+                
+                <div class="mt-3 text-center">
+                    <button class="btn btn-success" onclick="contactarAsesor()">
+                        <i class="fas fa-phone"></i> Contactar Asesor para Adelanto
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('resultadosSimulacion').innerHTML = html;
+        }
+        
+        // Función para contactar asesor
+        function contactarAsesor() {
+            let monto = parseFloat(montoExacto.value) || parseFloat(montoSlider.value);
+            let mensaje = `Hola, me interesa realizar un pago adelantado de S/. ${monto.toLocaleString('es-PE')} para mi lote. ¿Me puede ayudar con el proceso?`;
+            let url = `https://wa.me/51987654321?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+        
+        // NUEVA FUNCIONALIDAD: Auto-actualización de notificaciones
+        function actualizarNotificaciones() {
+            // Esta función se puede expandir para hacer llamadas AJAX periódicas
+            // y actualizar el contador de notificaciones en tiempo real
+        }
+        
+        // Actualizar notificaciones cada 2 minutos
+        <?php if ($mostrar_dashboard): ?>
+        setInterval(actualizarNotificaciones, 120000);
+        <?php endif; ?>
+        
+        // Inicializar valores del simulador
+        if (montoSlider && montoDisplay) {
+            montoDisplay.textContent = 'S/. ' + parseFloat(montoSlider.value).toLocaleString('es-PE', {minimumFractionDigits: 2});
+            if (montoExacto) montoExacto.value = montoSlider.value;
+        }
+        
+        // Efecto de aparición suave para las notificaciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const notifications = document.querySelectorAll('.notification-item');
+            notifications.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(-20px)';
+                    item.style.transition = 'all 0.3s ease';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }, 100);
+                }, index * 100);
+            });
+        });
+        // Cargar resumen financiero al iniciar
+document.addEventListener('DOMContentLoaded', function() {
+    cargarResumenFinanciero();
+    cargarEstadisticas();
+    cargarRecomendaciones();
+    cargarHistorialDetallado();
+});
+
+// Función para cargar resumen financiero
+function cargarResumenFinanciero() {
+    fetch('', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'obtener_info_cliente=1&tipo_info=resumen_financiero'
+    })
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('resumen-financiero-container');
+        container.innerHTML = `
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <div style="font-size: 2.5em; font-weight: bold;">${data.porcentaje_pagado}%</div>
+                    <div style="opacity: 0.8;">Completado</div>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div style="font-size: 1.5em; font-weight: bold;">S/. ${parseFloat(data.total_pagado).toLocaleString()}</div>
+                    <div style="opacity: 0.8;">Total Pagado</div>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div style="font-size: 1.5em; font-weight: bold;">S/. ${parseFloat(data.precio_restante).toLocaleString()}</div>
+                    <div style="opacity: 0.8;">Por Pagar</div>
+                </div>
+                <div class="col-md-3 text-center">
+                    <div style="font-size: 1.5em; font-weight: bold;">${data.numero_pagos_realizados}</div>
+                    <div style="opacity: 0.8;">Pagos Realizados</div>
+                </div>
+            </div>
+            <div class="progress" style="height: 10px; margin-top: 20px; background: rgba(255,255,255,0.3);">
+                <div class="progress-bar" style="width: ${data.porcentaje_pagado}%; background: rgba(255,255,255,0.8);"></div>
+            </div>
+        `;
+    });
+}
+
+// Función para cargar estadísticas
+function cargarEstadisticas() {
+    fetch('', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'obtener_info_cliente=1&tipo_info=estadisticas'
+    })
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('estadisticas-container');
+        container.innerHTML = `
+            <div class="col-md-3">
+                <div class="card h-100 text-center" style="border: none; background: #E3F2FD;">
+                     <div class="card-body">
+                        <h5 class="card-title" style="color: #1976D2;">Promedio Mensual</h5>
+                        <h3 style="color: #1976D2;">S/. ${parseFloat(data.promedio_mensual).toLocaleString()}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center" style="border: none; background: #E8F5E8;">
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: #388E3C;">Pago Más Alto</h5>
+                        <h3 style="color: #388E3C;">S/. ${parseFloat(data.pago_mas_alto).toLocaleString()}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center" style="border: none; background: #FFF3E0;">
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: #F57C00;">Meses Activos</h5>
+                        <h3 style="color: #F57C00;">${data.meses_activos}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center" style="border: none; background: #F3E5F5;">
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: #7B1FA2;">Tendencia</h5>
+                        <h3 style="color: #7B1FA2;">${data.tendencia_pagos.charAt(0).toUpperCase() + data.tendencia_pagos.slice(1)}</h3>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Función para cargar recomendaciones
+function cargarRecomendaciones() {
+    fetch('', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'obtener_info_cliente=1&tipo_info=reporte_completo'
+    })
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('recomendaciones-container');
+        let html = '';
+        
+        if (data.recomendaciones && data.recomendaciones.length > 0) {
+            data.recomendaciones.forEach(rec => {
+                let iconClass = '';
+                let colorClass = '';
+                
+                switch(rec.tipo) {
+                    case 'descuento':
+                        iconClass = 'fas fa-gift';
+                        colorClass = 'success';
+                        break;
+                    case 'ahorro':
+                        iconClass = 'fas fa-piggy-bank';
+                        colorClass = 'info';
+                        break;
+                    case 'alerta':
+                        iconClass = 'fas fa-exclamation-triangle';
+                        colorClass = 'warning';
+                        break;
+                    default:
+                        iconClass = 'fas fa-info-circle';
+                        colorClass = 'primary';
+                }
+                
+                html += `
+                    <div class="alert alert-${colorClass}" style="border-left: 4px solid var(--bs-${colorClass}); border-radius: 8px; margin-bottom: 15px;">
+                        <div class="d-flex align-items-start">
+                            <i class="${iconClass}" style="font-size: 1.5em; margin-right: 15px; margin-top: 5px;"></i>
+                            <div>
+                                <h6 class="alert-heading mb-2">${rec.titulo}</h6>
+                                <p class="mb-2">${rec.descripcion}</p>
+                                <small class="text-muted"><strong>Acción recomendada:</strong> ${rec.accion}</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        } else {
+            html = `
+                <div class="alert alert-light" style="border-radius: 8px;">
+                    <div class="text-center">
+                        <i class="fas fa-check-circle" style="font-size: 2em; color: #28a745; margin-bottom: 10px;"></i>
+                        <h6>¡Todo en orden!</h6>
+                        <p class="mb-0">No tienes recomendaciones pendientes en este momento.</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        container.innerHTML = html;
+    });
+}
+
+// Función para cargar historial detallado
+function cargarHistorialDetallado() {
+    fetch('', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'obtener_info_cliente=1&tipo_info=historial_pagos'
+    })
+    .then(response => response.json())
+    .then(data => {
+        const tbody = document.getElementById('historial-detallado-body');
+        let html = '';
+        
+        if (data && data.length > 0) {
+            data.forEach(pago => {
+                let badgeClass = '';
+                let tipoPagoText = '';
+                
+                switch(pago.tipo_pago) {
+                    case 'puntual':
+                        badgeClass = 'badge-success';
+                        tipoPagoText = 'Puntual';
+                        break;
+                    case 'tardio':
+                        badgeClass = 'badge-warning';
+                        tipoPagoText = 'Tardío';
+                        break;
+                    case 'adelantado':
+                        badgeClass = 'badge-info';
+                        tipoPagoText = 'Adelantado';
+                        break;
+                    default:
+                        badgeClass = 'badge-secondary';
+                        tipoPagoText = 'Normal';
+                }
+                
+                let estadoBadge = pago.estado === 'completado' ? 'badge-success' : 'badge-secondary';
+                let fechaFormateada = new Date(pago.fecha_pago).toLocaleDateString('es-PE');
+                
+                html += `
+                    <tr>
+                        <td>${fechaFormateada}</td>
+                        <td><strong>S/. ${parseFloat(pago.monto).toLocaleString()}</strong></td>
+                        <td><span class="badge ${estadoBadge}">${pago.estado}</span></td>
+                        <td><span class="badge ${badgeClass}">${tipoPagoText}</span></td>
+                        <td>${pago.notas || '-'}</td>
+                    </tr>
+                `;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        <i class="fas fa-inbox" style="font-size: 2em; margin-bottom: 10px; display: block;"></i>
+                        No hay pagos registrados aún
+                    </td>
+                </tr>
+            `;
+        }
+        
+        tbody.innerHTML = html;
+    });
+}
+
+// Función para simular pago adelantado
+function simularPagoAdelantado() {
+    const monto = parseFloat(document.getElementById('monto-simulacion').value);
+    const resultadoDiv = document.getElementById('resultado-simulacion');
+    
+    if (!monto || monto <= 0) {
+        resultadoDiv.innerHTML = `
+            <div class="alert alert-warning mb-0" style="border-radius: 6px;">
+                <small>Por favor, ingresa un monto válido</small>
+            </div>
+        `;
+        return;
+    }
+    
+    // Simulación básica - en implementación real, esto vendría del backend
+    fetch('', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'obtener_info_cliente=1&tipo_info=proyeccion_pagos'
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Cálculo estimado de ahorro (5% del monto)
+        const ahorroEstimado = monto * 0.05;
+        const cuotasAdelantadas = Math.floor(monto / (data.monto_total_restante / data.cuotas_restantes));
+        
+        resultadoDiv.innerHTML = `
+            <div class="alert alert-success mb-0" style="border-radius: 6px;">
+                <div class="row">
+                    <div class="col-6">
+                        <small><strong>Ahorro estimado:</strong></small><br>
+                        <span class="h5 text-success">S/. ${ahorroEstimado.toFixed(2)}</span>
+                    </div>
+                    <div class="col-6">
+                        <small><strong>Cuotas adelantadas:</strong></small><br>
+                        <span class="h5 text-info">${cuotasAdelantadas}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Función para generar certificado
+function generarCertificado() {
+    fetch('', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'generar_certificado=1'
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Crear una nueva ventana con el certificado
+        const ventanaCertificado = window.open('', '_blank', 'width=800,height=600');
+        ventanaCertificado.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Certificado de Pagos</title>
+                <style>
+                    body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+                    .header { text-align: center; border-bottom: 3px solid #007bff; padding-bottom: 20px; margin-bottom: 30px; }
+                    .title { color: #007bff; font-size: 24px; font-weight: bold; }
+                    .info-section { margin: 20px 0; }
+                    .info-label { font-weight: bold; color: #333; }
+                    .info-value { color: #666; }
+                    .table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                    .table th, .table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+                    .table th { background-color: #f8f9fa; font-weight: bold; }
+                    .footer { margin-top: 50px; text-align: center; font-size: 12px; color: #666; }
+                    .estado-cuenta { font-size: 18px; font-weight: bold; padding: 10px; border-radius: 5px; text-align: center; margin: 20px 0; }
+                    .estado-pagado { background-color: #d4edda; color: #155724; }
+                    .estado-vencido { background-color: #f8d7da; color: #721c24; }
+                    .estado-aldia { background-color: #d1ecf1; color: #0c5460; }
+                    @media print { 
+                        .no-print { display: none; }
+                        body { margin: 20px; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="header">
+                    <div class="title">CERTIFICADO DE PAGOS</div>
+                    <p>Documento oficial de estado de cuenta</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3>Datos del Cliente</h3>
+                    <p><span class="info-label">Nombre:</span> <span class="info-value">${data.cliente_datos.nombres} ${data.cliente_datos.apellidos}</span></p>
+                    <p><span class="info-label">DNI:</span> <span class="info-value">${data.cliente_datos.dni}</span></p>
+                    <p><span class="info-label">Teléfono:</span> <span class="info-value">${data.cliente_datos.telefono}</span></p>
+                    <p><span class="info-label">Fecha de emisión:</span> <span class="info-value">${new Date(data.fecha_emision).toLocaleDateString('es-PE')}</span></p>
+                </div>
+                
+                <div class="estado-cuenta ${data.estado_cuenta === 'CUENTA CANCELADA' ? 'estado-pagado' : (data.estado_cuenta === 'CON PAGOS VENCIDOS' ? 'estado-vencido' : 'estado-aldia')}">
+                    ESTADO DE CUENTA: ${data.estado_cuenta}
+                </div>
+                
+                <div class="info-section">
+                    <h3>Resumen Financiero</h3>
+                    <table class="table">
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Monto</th>
+                        </tr>
+                        <tr>
+                            <td>Precio Total del Lote</td>
+                            <td>S/. ${parseFloat(data.resumen_pagos.precio_total).toLocaleString()}</td>
+                        </tr>
+                        <tr>
+                            <td>Total Pagado</td>
+                            <td>S/. ${parseFloat(data.resumen_pagos.total_pagado).toLocaleString()}</td>
+                        </tr>
+                        <tr>
+                            <td>Saldo Pendiente</td>
+                            <td>S/. ${parseFloat(data.resumen_pagos.precio_restante).toLocaleString()}</td>
+                        </tr>
+                        <tr>
+                            <td>Porcentaje Pagado</td>
+                            <td>${data.resumen_pagos.porcentaje_pagado}%</td>
+                        </tr>
+                        <tr>
+                            <td>Número de Pagos Realizados</td>
+                            <td>${data.resumen_pagos.numero_pagos_realizados}</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="footer">
+                    <p>Este certificado es válido por 30 días desde su fecha de emisión.</p>
+                    <p>Documento generado automáticamente el ${new Date().toLocaleString('es-PE')}</p>
+                </div>
+                
+                <div class="no-print" style="text-align: center; margin-top: 30px;">
+                    <button onclick="window.print()" style="background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-print"></i> Imprimir Certificado
+                    </button>
+                    <button onclick="window.close()" style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+                        Cerrar
+                    </button>
+                </div>
+            </body>
+            </html>
+        `);
+        ventanaCertificado.document.close();
+    })
+    .catch(error => {
+        alert('Error al generar el certificado. Por favor, inténtalo nuevamente.');
+        console.error('Error:', error);
+    });
+}
+
+// Variables globales
+let archivosSubidos = [];
+let cuotaActual = null;
+let modalYape = null;
+
+// Función para crear el modal dinámicamente
+function crearModalYape() {
+    const modalHTML = `
+        <div class="modal fade modal-yape" id="yapeModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fas fa-mobile-alt me-2"></i>
+                            Pagar Cuota <span id="numeroCuota"></span>
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="qr-container">
+                                    <h6>Escanea el código QR</h6>
+                                    <div class="qr-display" id="qr-display">
+                                        <img id="qrImage" src="" alt="Código QR Yape" style="max-width: 250px; max-height: 250px; border-radius: 10px; display: none;">
+                                        <div id="qrPlaceholder" class="text-center">
+                                            <i class="fas fa-qrcode fa-3x text-muted"></i>
+                                            <p class="mt-2 text-muted">Código QR de Yape</p>
+                                            <small>Escanea este código con tu app Yape</small>
+                                        </div>
+                                    </div>
+                                    <div class="payment-methods">
+                                        <div class="payment-method active" data-method="yape">
+                                            <i class="fas fa-mobile-alt"></i> Yape
+                                        </div>
+                                        <div class="payment-method" data-method="transferencia">
+                                            <i class="fas fa-university"></i> Transferencia
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="cuenta-info">
+                                    <h6><i class="fas fa-university me-2"></i>Datos de Cuenta</h6>
+                                    <div class="mb-2">
+                                        <strong>Banco:</strong> BCP
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong>Número de Cuenta:</strong> 
+                                        <span id="numeroCuenta">191-123456789-0-12</span>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" onclick="copiarCuenta()">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong>CCI:</strong> 
+                                        <span id="cci">00219100123456789012</span>
+                                        <button class="btn btn-sm btn-outline-secondary ms-2" onclick="copiarCCI()">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong>Titular:</strong> Tu Nombre Completo
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong>Monto:</strong> S/. <span id="montoPagar"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <h6><i class="fas fa-upload me-2"></i>Subir Comprobante</h6>
+                                    <div class="file-upload-area" id="fileUploadArea">
+                                        <i class="fas fa-cloud-upload-alt fa-2x text-muted"></i>
+                                        <p class="mt-2">Arrastra tu captura aquí o haz click para seleccionar</p>
+                                        <small class="text-muted">Captura de pantalla del pago realizado</small>
+                                    </div>
+                                    <input type="file" id="fileInput" accept="image/*,.pdf" multiple style="display: none;">
+                                    <div class="uploaded-files" id="uploadedFiles"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-success" onclick="enviarComprobante()">
+                            <i class="fas fa-paper-plane me-2"></i>Enviar Comprobante
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Crear elemento div temporal para parsear el HTML
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = modalHTML;
+    
+    // Obtener el modal element
+    const modalElement = tempDiv.querySelector('#yapeModal');
+    
+    // Agregar el modal al body
+    document.body.appendChild(modalElement);
+    
+    // Configurar eventos del modal una vez creado
+    configurarEventosModal();
+    
+    return modalElement;
+}
+
+// Función para configurar los eventos del modal
+function configurarEventosModal() {
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const fileInput = document.getElementById('fileInput');
+    
+    if (fileUploadArea && fileInput) {
+        // Click en el área de subida
+        fileUploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // Drag and drop
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('drag-over');
+        });
+        
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('drag-over');
+        });
+        
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('drag-over');
+            
+            const files = Array.from(e.dataTransfer.files);
+            procesarArchivos(files);
+        });
+        
+        // Selección de archivos
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            procesarArchivos(files);
+        });
+    }
+    
+    // Configurar métodos de pago
+    const paymentMethods = document.querySelectorAll('.payment-method');
+    paymentMethods.forEach(method => {
+        method.addEventListener('click', function() {
+            paymentMethods.forEach(m => m.classList.remove('active'));
+            this.classList.add('active');
+            
+            const methodType = this.dataset.method;
+            actualizarMetodoPago(methodType);
+        });
+    });
+}
+
+// Función para abrir modal de Yape (modificada)
+function abrirModalYape(numeroCuota, monto, fechaVencimiento) {
+    cuotaActual = {
+        numero: numeroCuota,
+        monto: monto,
+        fecha: fechaVencimiento
+    };
+    
+    // Verificar si el modal ya existe, si no, crearlo
+    let modalElement = document.getElementById('yapeModal');
+    if (!modalElement) {
+        modalElement = crearModalYape();
+    }
+    
+    // Actualizar información del modal
+    document.getElementById('numeroCuota').textContent = numeroCuota;
+    document.getElementById('montoPagar').textContent = parseFloat(monto).toLocaleString();
+    
+    // Cargar QR de Yape
+    cargarQRYape();
+    
+    // Limpiar archivos subidos anteriores
+    archivosSubidos = [];
+    document.getElementById('uploadedFiles').innerHTML = '';
+    
+    // Crear nueva instancia del modal si no existe
+    if (!modalYape) {
+        modalYape = new bootstrap.Modal(modalElement);
+    }
+    
+    // Mostrar modal
+    modalYape.show();
+}
+
+// Cargar cronograma visual
+function cargarCronogramaVisual() {
+    fetch('', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'obtener_info_cliente=1&tipo_info=proyeccion_pagos'
+    })
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('cronograma-visual-container');
+        let html = '<div class="timeline">';
+        
+        if (data.cronograma_restante && data.cronograma_restante.length > 0) {
+            data.cronograma_restante.slice(0, 6).forEach((cuota, index) => {
+                const fechaVencimiento = new Date(cuota.fecha_vencimiento);
+                const esVencida = fechaVencimiento < new Date();
+                const esProxima = index === 0;
+                
+                html += `
+                    <div class="timeline-item ${esVencida ? 'vencida' : (esProxima ? 'proxima' : 'pendiente')}">
+                        <div class="row align-items-center">
+                            <div class="col-md-2">
+                                <strong>Cuota ${cuota.numero_cuota}</strong>
+                            </div>
+                            <div class="col-md-3">
+                                <i class="fas fa-calendar me-2"></i>
+                                ${fechaVencimiento.toLocaleDateString('es-PE')}
+                            </div>
+                            <div class="col-md-2">
+                                <strong>S/. ${parseFloat(cuota.monto).toLocaleString()}</strong>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="badge ${esVencida ? 'badge-danger' : (esProxima ? 'badge-warning' : 'badge-success')}">
+                                    ${esVencida ? 'Vencida' : (esProxima ? 'Próxima' : 'Pendiente')}
+                                </span>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-yape btn-sm" onclick="abrirModalYape(${cuota.numero_cuota}, ${cuota.monto}, '${cuota.fecha_vencimiento}')">
+                                    <i class="fas fa-mobile-alt me-1"></i>
+                                    Pagar con Yape
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (data.cronograma_restante.length > 6) {
+                html += `
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Y ${data.cronograma_restante.length - 6} cuotas más...</small>
+                    </div>
+                `;
+            }
+        } else {
+            html += `
+                <div class="text-center py-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 3em;"></i>
+                    <h5 class="mt-3">¡Felicitaciones!</h5>
+                    <p class="text-muted">Has completado todos tus pagos</p>
+                </div>
+            `;
+        }
+        
+        html += '</div>';
+        container.innerHTML = html;
+    })
+    .catch(error => {
+        console.error('Error cargando cronograma:', error);
+    });
+}
+
+// Funciones para copiar datos
+function copiarCuenta() {
+    const numeroCuenta = document.getElementById('numeroCuenta').textContent;
+    navigator.clipboard.writeText(numeroCuenta).then(() => {
+        mostrarNotificacion('Número de cuenta copiado', 'success');
+    }).catch(() => {
+        mostrarNotificacion('Error al copiar', 'danger');
+    });
+}
+
+function copiarCCI() {
+    const cci = document.getElementById('cci').textContent;
+    navigator.clipboard.writeText(cci).then(() => {
+        mostrarNotificacion('CCI copiado', 'success');
+    }).catch(() => {
+        mostrarNotificacion('Error al copiar', 'danger');
+    });
+}
+function cargarHistorialComprobantes() {
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'accion=obtener_historial_comprobantes'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            mostrarHistorialComprobantes(data.comprobantes);
+        } else {
+            console.error('Error al cargar historial:', data.mensaje);
+        }
+    })
+    .catch(error => {
+        console.error('Error al cargar historial de comprobantes:', error);
+    });
+}
+
+function mostrarHistorialComprobantes(comprobantes) {
+    const container = document.getElementById('historial-comprobantes');
+    if (!container) return;
+    
+    if (comprobantes.length === 0) {
+        container.innerHTML = `
+            <div class="text-center py-4">
+                <i class="fas fa-inbox fa-3x text-muted"></i>
+                <h5 class="mt-3">No hay comprobantes enviados</h5>
+                <p class="text-muted">Tus comprobantes aparecerán aquí una vez que los envíes</p>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = '<div class="row">';
+    
+    comprobantes.forEach(comprobante => {
+        const fechaSubida = new Date(comprobante.fecha_subida).toLocaleDateString('es-PE');
+        const fechaVencimiento = new Date(comprobante.fecha_vencimiento).toLocaleDateString('es-PE');
+        
+        let estadoClass = 'badge-secondary';
+        let estadoTexto = 'Pendiente';
+        
+        switch(comprobante.estado) {
+            case 'aprobado':
+                estadoClass = 'badge-success';
+                estadoTexto = 'Aprobado';
+                break;
+            case 'rechazado':
+                estadoClass = 'badge-danger';
+                estadoTexto = 'Rechazado';
+                break;
+            case 'pendiente':
+                estadoClass = 'badge-warning';
+                estadoTexto = 'Pendiente';
+                break;
+        }
+        
+        html += `
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">Cuota ${comprobante.numero_cuota}</h6>
+                        <span class="badge ${estadoClass}">${estadoTexto}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <small class="text-muted">Monto</small>
+                                <div class="fw-bold">S/. ${parseFloat(comprobante.monto).toLocaleString()}</div>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Método</small>
+                                <div class="fw-bold">${comprobante.metodo_pago.charAt(0).toUpperCase() + comprobante.metodo_pago.slice(1)}</div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <small class="text-muted">Fecha Vencimiento</small>
+                                <div>${fechaVencimiento}</div>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Fecha Envío</small>
+                                <div>${fechaSubida}</div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <small class="text-muted">Archivos</small>
+                                <div><i class="fas fa-file me-1"></i>${comprobante.cantidad_archivos} archivo(s)</div>
+                            </div>
+                        </div>
+                        ${comprobante.observaciones ? `
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <small class="text-muted">Observaciones</small>
+                                    <div class="small">${comprobante.observaciones}</div>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    container.innerHTML = html;
+}
+function mostrarNotificacion(mensaje, tipo) {
+    const notificacion = document.createElement('div');
+    notificacion.className = `alert alert-${tipo} alert-dismissible fade show position-fixed`;
+    notificacion.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    notificacion.innerHTML = `
+        ${mensaje}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(notificacion);
+    
+    setTimeout(() => {
+        if (notificacion.parentNode) {
+            notificacion.remove();
+        }
+    }, 3000);
+}
+
+function procesarArchivos(files) {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    
+    files.forEach(file => {
+        if (!allowedTypes.includes(file.type)) {
+            mostrarNotificacion('Formato de archivo no válido. Solo se permiten JPG, PNG y PDF.', 'danger');
+            return;
+        }
+        
+        if (file.size > maxSize) {
+            mostrarNotificacion('El archivo es demasiado grande. Máximo 5MB.', 'danger');
+            return;
+        }
+        
+        archivosSubidos.push(file);
+        mostrarArchivoSubido(file);
+    });
+}
+
+function mostrarArchivoSubido(file) {
+    const uploadedFiles = document.getElementById('uploadedFiles');
+    const fileItem = document.createElement('div');
+    fileItem.className = 'file-item';
+    
+    const fileIcon = file.type.startsWith('image/') ? 'fas fa-image' : 'fas fa-file-pdf';
+    const fileName = file.name.length > 30 ? file.name.substring(0, 30) + '...' : file.name;
+    
+    fileItem.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="${fileIcon} me-2"></i>
+            <span>${fileName}</span>
+            <small class="text-muted ms-2">(${formatFileSize(file.size)})</small>
+        </div>
+        <button class="btn btn-sm btn-outline-danger" onclick="eliminarArchivo('${file.name}')">
+            <i class="fas fa-trash"></i>
+        </button>
+    `;
+    
+    uploadedFiles.appendChild(fileItem);
+}
+
+function eliminarArchivo(fileName) {
+    archivosSubidos = archivosSubidos.filter(file => file.name !== fileName);
+    
+    const uploadedFiles = document.getElementById('uploadedFiles');
+    const fileItems = uploadedFiles.querySelectorAll('.file-item');
+    
+    fileItems.forEach(item => {
+        if (item.textContent.includes(fileName)) {
+            item.remove();
+        }
+    });
+}
+
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function actualizarMetodoPago(method) {
+    const qrDisplay = document.getElementById('qr-display');
+    const qrImage = document.getElementById('qrImage');
+    const qrPlaceholder = document.getElementById('qrPlaceholder');
+    
+    if (method === 'yape') {
+        cargarQRYape();
+    } else {
+        qrImage.style.display = 'none';
+        qrPlaceholder.innerHTML = `
+            <i class="fas fa-university fa-3x text-muted"></i>
+            <p class="mt-2 text-muted">Transferencia Bancaria</p>
+            <small>Usa los datos de cuenta mostrados</small>
+        `;
+        qrPlaceholder.style.display = 'block';
+    }
+}
+
+function enviarComprobante() {
+    if (!validarAnterDeEnviar()) {
+        return;
+    }
+    
+    // Deshabilitar botón durante el envío
+    const btnEnviar = document.querySelector('button[onclick="enviarComprobante()"]');
+    const textoOriginal = btnEnviar.innerHTML;
+    btnEnviar.disabled = true;
+    btnEnviar.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Enviando...';
+    
+    const formData = new FormData();
+    formData.append('accion', 'subir_comprobante');
+    formData.append('numero_cuota', cuotaActual.numero);
+    formData.append('monto', cuotaActual.monto);
+    formData.append('fecha_vencimiento', cuotaActual.fecha);
+    
+    // Obtener método de pago seleccionado
+    const metodoSeleccionado = document.querySelector('.payment-method.active');
+    if (metodoSeleccionado) {
+        formData.append('metodo_pago', metodoSeleccionado.dataset.method);
+    }
+    
+    // Agregar archivos al FormData
+    archivosSubidos.forEach((file, index) => {
+        formData.append(`comprobante_${index}`, file);
+    });
+    
+    // Debug: Mostrar datos que se están enviando
+    console.log('Enviando datos:', {
+        numero_cuota: cuotaActual.numero,
+        monto: cuotaActual.monto,
+        fecha_vencimiento: cuotaActual.fecha,
+        archivos: archivosSubidos.length
+    });
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        console.log('Response status:', response.status);
+        
+        // Verificar si la respuesta es exitosa
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        // Verificar si la respuesta es JSON
+        const contentType = response.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+            return response.json();
+        } else {
+            // Si no es JSON, obtener el texto para debug
+            return response.text().then(text => {
+                console.log('Response text:', text);
+                
+                // Intentar parsear como JSON manualmente
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    throw new Error('La respuesta del servidor no es JSON válido: ' + text.substring(0, 200));
+                }
+            });
+        }
+    })
+    .then(data => {
+        console.log('Response data:', data);
+        
+        if (data.success) {
+            mostrarNotificacion('Comprobante enviado exitosamente. Será revisado pronto.', 'success');
+            
+            // Limpiar archivos y cerrar modal
+            archivosSubidos = [];
+            document.getElementById('uploadedFiles').innerHTML = '';
+            
+            if (modalYape) {
+                modalYape.hide();
+            }
+            
+            // Recargar cronograma
+            setTimeout(() => {
+                cargarCronogramaVisual();
+            }, 500);
+            
+            // Recargar comprobantes si existe la función
+            if (typeof cargarHistorialComprobantes === 'function') {
+                setTimeout(() => {
+                    cargarHistorialComprobantes();
+                }, 500);
+            }
+            
+        } else {
+            mostrarNotificacion('Error al enviar comprobante: ' + (data.mensaje || 'Error desconocido'), 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error completo:', error);
+        mostrarNotificacion('Error al enviar comprobante: ' + error.message, 'danger');
+    })
+    .finally(() => {
+        // Restaurar botón
+        btnEnviar.disabled = false;
+        btnEnviar.innerHTML = textoOriginal;
+    });
+}
+function validarAnterDeEnviar() {
+    if (!cuotaActual) {
+        mostrarNotificacion('Error: No se pudo identificar la cuota.', 'danger');
+        return false;
+    }
+    
+    if (archivosSubidos.length === 0) {
+        mostrarNotificacion('Por favor, sube al menos un comprobante de pago.', 'warning');
+        return false;
+    }
+    
+    // Validar que todos los archivos sean válidos
+    const archivosInvalidos = archivosSubidos.filter(file => 
+        !['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'].includes(file.type) ||
+        file.size > 5 * 1024 * 1024
+    );
+    
+    if (archivosInvalidos.length > 0) {
+        mostrarNotificacion('Algunos archivos no son válidos. Por favor, revisa los archivos seleccionados.', 'danger');
+        return false;
+    }
+    
+    return true;
+}
+// Función placeholder para cargar QR (debes implementar esta función)
+function cargarQRYape() {
+    // Aquí deberías implementar la lógica para cargar el QR
+    // Por ejemplo:
+    const qrImage = document.getElementById('qrImage');
+    const qrPlaceholder = document.getElementById('qrPlaceholder');
+    
+    // Ejemplo de carga de QR (reemplaza con tu lógica)
+    // qrImage.src = 'ruta/al/qr-yape.png';
+    // qrImage.style.display = 'block';
+    // qrPlaceholder.style.display = 'none';
+}
+
+// Inicializar cuando el DOM esté cargado
+document.addEventListener('DOMContentLoaded', function() {
+    // Cargar cronograma al inicio
+    cargarCronogramaVisual();
+});
+
+// Actualizar datos cada 5 minutos
+setInterval(function() {
+    cargarResumenFinanciero();
+    cargarEstadisticas();
+}, 300000);
+
+// Eventos adicionales
+document.getElementById('monto-simulacion').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        simularPagoAdelantado();
+    }
+});
+
+// Cargar cronograma visual al cargar la página
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(cargarCronogramaVisual, 1000);
+});
+function abrirModalPago(numeroCuota, monto, estado) {
+    document.getElementById('numeroCuota').textContent = numeroCuota;
+    document.getElementById('montoPagar').textContent = monto.toFixed(2);
+    document.getElementById('cuotaId').value = numeroCuota;
+    
+    const modal = new bootstrap.Modal(document.getElementById('modalPagoYape'));
+    modal.show();
+}
+
+function copiarCuenta(numeroCuenta) {
+    navigator.clipboard.writeText(numeroCuenta).then(function() {
+        // Mostrar toast de éxito
+        showToast('Número de cuenta copiado al portapapeles', 'success');
+    }, function(err) {
+        showToast('Error al copiar el número de cuenta', 'error');
+    });
+}
+
+function previewFile(input) {
+    const file = input.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const preview = document.getElementById('previewImage');
+            const container = document.getElementById('previewContainer');
+            
+            if (file.type.startsWith('image/')) {
+                preview.src = e.target.result;
+                container.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+                showToast('Archivo seleccionado: ' + file.name, 'info');
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+
+
+function showToast(message, type) {
+    // Crear toast dinámico
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info'} border-0`;
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    
+    // Agregar al body
+    document.body.appendChild(toast);
+    const bsToast = new bootstrap.Toast(toast);
+    bsToast.show();
+    
+    // Eliminar después de que se oculte
+    toast.addEventListener('hidden.bs.toast', () => {
+        document.body.removeChild(toast);
+    });
+}
+</script>
+
+<!-- ESTILOS ADICIONALES -->
+<style>
+.badge {
+    padding: 0.5em 0.75em;
+    font-size: 0.75em;
+    font-weight: 500;
+    border-radius: 0.375rem;
+}
+
+.badge-success {
+    color: #fff;
+    background-color: #28a745;
+}
+
+.badge-warning {
+    color: #212529;
+    background-color: #ffc107;
+}
+
+.badge-danger {
+    color: #fff;
+    background-color: #dc3545;
+}
+
+.badge-info {
+    color: #fff;
+    background-color: #17a2b8;
+}
+
+.badge-secondary {
+    color: #fff;
+    background-color: #6c757d;
+}
+
+.timeline-item {
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.alert {
+    border: 0;
+    border-radius: 0.5rem;
+}
+
+.card {
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.input-group-text {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+}
+
+@media (max-width: 768px) {
+    .resumen-financiero-detallado .col-md-3 {
+        margin-bottom: 15px;
+    }
+    
+    .estadisticas-container .col-md-3 {
+        margin-bottom: 15px;
+    }
+    
+    .simulador-pagos .col-md-6 {
+        margin-bottom: 15px;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.resumen-financiero-detallado,
+.estadisticas-pago,
+.cronograma-visual,
+.simulador-pagos,
+.recomendaciones-personalizadas,
+.historial-detallado,
+.certificado-pagos {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+    </script>
+</body>
+</html>

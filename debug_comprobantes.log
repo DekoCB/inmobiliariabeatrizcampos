@@ -1,0 +1,4244 @@
+[2025-07-19 23:00:03] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-19 23:38:03] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-19 23:38:03] SESSION disponible | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-19 23:38:03] POST recibido | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:38:03] ✓ cliente_lote_id obtenido desde POST | Datos: 271
+[2025-07-19 23:38:03] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-19 23:38:03] Cliente Lote ID | Datos: 271
+[2025-07-19 23:38:03] Proyecto actual | Datos: Pilcomayo
+[2025-07-19 23:38:03] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:38:03] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-19 23:38:03] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-19 23:38:03] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-19 23:38:03] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-16 162714.png
+    [error] => 0
+    [size] => 312227
+    [tmp_name] => /tmp/phpzNYMYp
+)
+
+[2025-07-19 23:38:03] Archivos válidos encontrados | Datos: 1
+[2025-07-19 23:38:03] === VALIDANDO CLIENTE LOTE ===
+[2025-07-19 23:38:03] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-19 23:38:03] ✓ Cliente encontrado en tabla 'clientes' | Datos: Array
+(
+    [id] => 271
+    [cliente_lote_id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+)
+
+[2025-07-19 23:38:03] Comprobante insertado con ID | Datos: 1
+[2025-07-19 23:38:59] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-19 23:38:59] SESSION disponible | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-19 23:38:59] POST recibido | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:38:59] ✓ cliente_lote_id obtenido desde POST | Datos: 271
+[2025-07-19 23:38:59] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-19 23:38:59] Cliente Lote ID | Datos: 271
+[2025-07-19 23:38:59] Proyecto actual | Datos: Pilcomayo
+[2025-07-19 23:38:59] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:38:59] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-19 23:38:59] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-19 23:38:59] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-19 23:38:59] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-16 162714.png
+    [error] => 0
+    [size] => 312227
+    [tmp_name] => /tmp/phpoLLyqn
+)
+
+[2025-07-19 23:38:59] Archivos válidos encontrados | Datos: 1
+[2025-07-19 23:38:59] === VALIDANDO CLIENTE LOTE ===
+[2025-07-19 23:38:59] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-19 23:38:59] ✓ Cliente encontrado en tabla 'clientes' | Datos: Array
+(
+    [id] => 271
+    [cliente_lote_id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+)
+
+[2025-07-19 23:38:59] Comprobante insertado con ID | Datos: 2
+[2025-07-19 23:39:51] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-19 23:39:51] SESSION disponible | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-19 23:39:51] POST recibido | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:39:51] ✓ cliente_lote_id obtenido desde POST | Datos: 271
+[2025-07-19 23:39:51] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-19 23:39:51] Cliente Lote ID | Datos: 271
+[2025-07-19 23:39:51] Proyecto actual | Datos: Pilcomayo
+[2025-07-19 23:39:51] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:39:51] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-19 23:39:51] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-19 23:39:51] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-19 23:39:51] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-16 162714.png
+    [error] => 0
+    [size] => 312227
+    [tmp_name] => /tmp/phpgjlS30
+)
+
+[2025-07-19 23:39:51] Archivos válidos encontrados | Datos: 1
+[2025-07-19 23:39:51] === VALIDANDO CLIENTE LOTE ===
+[2025-07-19 23:39:51] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-19 23:39:51] ✓ Cliente encontrado en tabla 'clientes' | Datos: Array
+(
+    [id] => 271
+    [cliente_lote_id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+)
+
+[2025-07-19 23:39:51] Comprobante insertado con ID | Datos: 3
+[2025-07-19 23:52:45] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-19 23:52:45] SESSION disponible | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-19 23:52:45] POST recibido | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:52:45] ✓ cliente_lote_id obtenido desde POST | Datos: 271
+[2025-07-19 23:52:45] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-19 23:52:45] Cliente Lote ID | Datos: 271
+[2025-07-19 23:52:45] Proyecto actual | Datos: Pilcomayo
+[2025-07-19 23:52:45] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-19 23:52:45] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-19 23:52:46] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-19 23:52:46] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-19 23:52:46] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-16 162359.png
+    [error] => 0
+    [size] => 68117
+    [tmp_name] => /tmp/phpibohH4
+)
+
+[2025-07-19 23:52:46] Archivos válidos encontrados | Datos: 1
+[2025-07-19 23:52:46] === VALIDANDO CLIENTE LOTE ===
+[2025-07-19 23:52:46] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-19 23:52:46] ✓ Cliente encontrado en tabla 'clientes' | Datos: Array
+(
+    [id] => 271
+    [cliente_lote_id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+)
+
+[2025-07-19 23:52:46] Comprobante insertado con ID | Datos: 4
+[2025-07-24 14:31:10] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-24 14:31:10] SESSION disponible | Datos: Array
+(
+    [dni_busqueda] => 60981370
+    [cliente_logueado] => Array
+        (
+            [id] => 273
+            [nombres] => Piero Brandon
+            [apellidos] => Lucas Gomez
+            [dni] => 60981370
+            [manzana] => CZ
+            [lote] => 3
+            [precio_lote] => 5454.00
+            [cuota_mensual] => 120.00
+            [telefono] => 932319388
+            [direccion] => av. jacinto ibarra 950
+            [fecha_registro] => 2025-07-14
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-07-14 20:17:26
+            [fecha_actualizacion] => 2025-07-14 20:18:16
+            [precio_restante] => 5234.00
+            [total_pagado] => 220.00
+            [numero_cuotas] => 1
+            [monto_cuota] => 0.00
+            [proyecto] => Proyecto Sicaya
+            [proyecto_key] => Sicaya
+            [cliente_lote_id] => 273
+        )
+
+    [proyecto_actual] => Sicaya
+)
+
+[2025-07-24 14:31:10] POST recibido | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 273
+    [numero_cuota] => 1
+    [monto] => 5354
+    [fecha_vencimiento] => 2025-07-14
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 14:31:10] ✓ cliente_lote_id obtenido desde POST | Datos: 273
+[2025-07-24 14:31:10] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-24 14:31:10] Cliente Lote ID | Datos: 273
+[2025-07-24 14:31:10] Proyecto actual | Datos: Sicaya
+[2025-07-24 14:31:10] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 273
+    [numero_cuota] => 1
+    [monto] => 5354
+    [fecha_vencimiento] => 2025-07-14
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 14:31:10] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-24 14:31:10] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Sicaya
+    [servidor] => localhost
+    [base_datos] => u188616411_sicaya
+)
+
+[2025-07-24 14:31:10] Datos validados | Datos: Array
+(
+    [numero_cuota] => 1
+    [monto] => 5354
+    [fecha_vencimiento] => 2025-07-14
+    [metodo_pago] => yape
+)
+
+[2025-07-24 14:31:10] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-22 183126 (1).png
+    [error] => 0
+    [size] => 1262084
+    [tmp_name] => /tmp/phpWrQsKB
+)
+
+[2025-07-24 14:31:10] Archivos válidos encontrados | Datos: 1
+[2025-07-24 14:31:10] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 14:31:10] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 273
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 14:31:10] ERROR en validarClienteLote | Datos: Array
+(
+    [mensaje] => Unknown column 'cliente_lote_id' in 'SELECT'
+    [cliente_lote_id] => 273
+)
+
+[2025-07-24 14:31:10] ERROR en subirComprobante | Datos: Array
+(
+    [mensaje] => Cliente con ID 273 no encontrado
+    [archivo] => /home/u188616411/domains/leongrupsistema.com/public_html/Asistemaclientes.php
+    [linea] => 1046
+    [trace] => #0 /home/u188616411/domains/leongrupsistema.com/public_html/Asistemaclientes.php(1548): subirComprobante()
+#1 {main}
+)
+
+[2025-07-24 15:12:06] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-24 15:12:06] SESSION disponible | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-24 15:12:06] POST recibido | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:12:06] ✓ cliente_lote_id obtenido desde POST | Datos: 271
+[2025-07-24 15:12:06] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-24 15:12:06] Cliente Lote ID | Datos: 271
+[2025-07-24 15:12:06] Proyecto actual | Datos: Pilcomayo
+[2025-07-24 15:12:06] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:12:06] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-24 15:12:07] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:12:07] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:12:07] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-24 100712.png
+    [error] => 0
+    [size] => 30583
+    [tmp_name] => /tmp/phpuv8M64
+)
+
+[2025-07-24 15:12:07] Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:12:07] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:12:07] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:12:07] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:12:07] Comprobante insertado con ID | Datos: 5
+[2025-07-24 15:13:36] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-24 15:13:36] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-24 15:13:36] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:13:36] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-07-24 100712.png
+            [full_path] => Captura de pantalla 2025-07-24 100712.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpGaE3ba
+            [error] => 0
+            [size] => 30583
+        )
+
+)
+
+[2025-07-24 15:13:36] ✓ cliente_lote_id desde POST | Datos: 271
+[2025-07-24 15:13:36] 🎯 USANDO cliente_lote_id | Datos: 271
+[2025-07-24 15:13:36] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:13:36] 🔍 Validando existencia del cliente...
+[2025-07-24 15:13:36] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:13:36] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:13:36] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:13:36] ✅ Cliente validado correctamente
+[2025-07-24 15:13:36] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:13:36] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:13:36] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-24 15:13:36] Cliente Lote ID | Datos: 271
+[2025-07-24 15:13:36] Proyecto actual | Datos: Pilcomayo
+[2025-07-24 15:13:36] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:13:36] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-24 15:13:36] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:13:36] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:13:36] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-24 100712.png
+    [error] => 0
+    [size] => 30583
+    [tmp_name] => /tmp/phpGaE3ba
+)
+
+[2025-07-24 15:13:36] Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:13:36] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:13:36] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:13:36] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:13:36] Comprobante insertado con ID | Datos: 6
+[2025-07-24 15:14:31] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-24 15:14:31] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-24 15:14:31] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:14:31] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-07-24 100712.png
+            [full_path] => Captura de pantalla 2025-07-24 100712.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpPVrzRJ
+            [error] => 0
+            [size] => 30583
+        )
+
+)
+
+[2025-07-24 15:14:31] ✓ cliente_lote_id desde POST | Datos: 271
+[2025-07-24 15:14:31] 🎯 USANDO cliente_lote_id | Datos: 271
+[2025-07-24 15:14:31] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:14:31] 🔍 Validando existencia del cliente...
+[2025-07-24 15:14:31] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:14:31] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:14:31] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:14:31] ✅ Cliente validado correctamente
+[2025-07-24 15:14:31] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:14:31] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:14:31] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-24 15:14:31] Cliente Lote ID | Datos: 271
+[2025-07-24 15:14:31] Proyecto actual | Datos: Pilcomayo
+[2025-07-24 15:14:31] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:14:31] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-24 15:14:31] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:14:31] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:14:31] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-24 100712.png
+    [error] => 0
+    [size] => 30583
+    [tmp_name] => /tmp/phpPVrzRJ
+)
+
+[2025-07-24 15:14:31] Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:14:31] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:14:31] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:14:31] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:14:31] Comprobante insertado con ID | Datos: 7
+[2025-07-24 15:42:01] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-24 15:42:01] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-24 15:42:01] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:42:01] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-07-24 100712.png
+            [full_path] => Captura de pantalla 2025-07-24 100712.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpxytGAw
+            [error] => 0
+            [size] => 30583
+        )
+
+)
+
+[2025-07-24 15:42:01] ✓ cliente_lote_id desde POST | Datos: 271
+[2025-07-24 15:42:01] 🎯 USANDO cliente_lote_id | Datos: 271
+[2025-07-24 15:42:01] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:42:01] 🔍 Validando existencia del cliente...
+[2025-07-24 15:42:01] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:42:01] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:42:01] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:42:01] ✅ Cliente validado correctamente
+[2025-07-24 15:42:01] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:42:01] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:42:01] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-24 15:42:01] Cliente Lote ID | Datos: 271
+[2025-07-24 15:42:01] Proyecto actual | Datos: Pilcomayo
+[2025-07-24 15:42:01] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:42:01] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-24 15:42:01] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:42:01] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:42:01] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-24 100712.png
+    [error] => 0
+    [size] => 30583
+    [tmp_name] => /tmp/phpxytGAw
+)
+
+[2025-07-24 15:42:01] Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:42:01] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:42:01] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:42:01] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:42:01] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/271/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-07-24 15:42:01] Transacción iniciada
+[2025-07-24 15:42:01] Comprobante insertado con ID | Datos: 8
+[2025-07-24 15:42:01] Procesando archivo 1/1 | Datos: Captura de pantalla 2025-07-24 100712.png
+[2025-07-24 15:42:01] Conexión cerrada correctamente
+[2025-07-24 15:55:54] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-24 15:55:54] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 271
+            [nombres] => LEONIDAS
+            [apellidos] => SOTO PAREDES
+            [dni] => 28269634
+            [manzana] => A
+            [lote] => 1
+            [precio_lote] => 40000.00
+            [cuota_mensual] => 2000.00
+            [telefono] => 954958095
+            [direccion] => 
+            [fecha_registro] => 2024-12-20
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-06-27 21:42:00
+            [fecha_actualizacion] => 2025-07-15 23:28:58
+            [precio_restante] => 27000.00
+            [total_pagado] => 13000.00
+            [numero_cuotas] => 9
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 271
+            [proyecto] => Proyecto Pilcomayo
+            [proyecto_key] => Pilcomayo
+        )
+
+    [proyecto_actual] => Pilcomayo
+)
+
+[2025-07-24 15:55:54] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:55:54] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-07-24 100712.png
+            [full_path] => Captura de pantalla 2025-07-24 100712.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpSDzmSH
+            [error] => 0
+            [size] => 30583
+        )
+
+)
+
+[2025-07-24 15:55:54] ✓ cliente_lote_id desde POST | Datos: 271
+[2025-07-24 15:55:54] 🎯 USANDO cliente_lote_id | Datos: 271
+[2025-07-24 15:55:54] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:55:54] 🔍 Validando existencia del cliente...
+[2025-07-24 15:55:54] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:55:54] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:55:54] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:55:54] ✅ Cliente validado correctamente
+[2025-07-24 15:55:54] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:55:54] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:55:54] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-24 15:55:54] Cliente Lote ID | Datos: 271
+[2025-07-24 15:55:54] Proyecto actual | Datos: Pilcomayo
+[2025-07-24 15:55:54] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 271
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-24 15:55:54] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-24 15:55:54] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-24 15:55:54] Datos validados | Datos: Array
+(
+    [numero_cuota] => 8
+    [monto] => 3444.44
+    [fecha_vencimiento] => 2025-07-20
+    [metodo_pago] => yape
+)
+
+[2025-07-24 15:55:54] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-07-24 100712.png
+    [error] => 0
+    [size] => 30583
+    [tmp_name] => /tmp/phpSDzmSH
+)
+
+[2025-07-24 15:55:54] Archivos válidos encontrados | Datos: 1
+[2025-07-24 15:55:54] === VALIDANDO CLIENTE LOTE ===
+[2025-07-24 15:55:54] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 271
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-24 15:55:54] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 271
+    [nombre] => LEONIDAS SOTO PAREDES
+    [cliente_lote_id] => 271
+)
+
+[2025-07-24 15:55:54] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/271/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-07-24 15:55:54] Transacción iniciada
+[2025-07-24 15:55:54] Comprobante insertado con ID | Datos: 9
+[2025-07-24 15:55:54] Procesando archivo 1/1 | Datos: Captura de pantalla 2025-07-24 100712.png
+[2025-07-24 15:55:54] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => Captura de pantalla 2025-07-24 100712.png
+    [tamaño] => 30583
+    [tipo] => image/png
+    [comprobante_id] => 9
+)
+
+[2025-07-24 15:55:54] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpSDzmSH
+    [destino] => uploads/comprobantes/271/comprobante_9_1753372554_8920.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-07-24 15:55:54] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/271/comprobante_9_1753372554_8920.png
+    [tamaño_final] => 30583
+)
+
+[2025-07-24 15:55:54] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 1
+    [nombre_unico] => comprobante_9_1753372554_8920.png
+    [ruta] => uploads/comprobantes/271/comprobante_9_1753372554_8920.png
+)
+
+[2025-07-24 15:55:54] Archivo procesado exitosamente | Datos: comprobante_9_1753372554_8920.png
+[2025-07-24 15:55:54] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_9_1753372554_8920.png
+        )
+
+)
+
+[2025-07-24 15:55:54] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 9
+    [archivos_procesados] => 1
+)
+
+[2025-07-24 15:55:54] Conexión cerrada correctamente
+[2025-07-24 15:55:55] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => Pilcomayo
+    [servidor] => localhost
+    [base_datos] => u188616411_pilcomayo
+)
+
+[2025-07-25 15:25:43] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-25 15:25:43] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 331
+            [nombres] => ALEXANDER WALTER 
+            [apellidos] => RIVEROS BERNARDO
+            [dni] => 72278821
+            [manzana] => C
+            [lote] => 3
+            [precio_lote] => 6500.00
+            [cuota_mensual] => 325.00
+            [telefono] => 984107205
+            [direccion] => 
+            [fecha_registro] => 2025-05-30
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-05-30 17:38:03
+            [fecha_actualizacion] => 2025-07-25 15:22:45
+            [precio_restante] => 650.00
+            [total_pagado] => 5850.00
+            [numero_cuotas] => 6
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 331
+            [proyecto] => Proyecto Pedregal
+            [proyecto_key] => pedregal
+        )
+
+    [proyecto_actual] => pedregal
+)
+
+[2025-07-25 15:25:43] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-25 15:25:43] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => ARBOLESBINARIOS.png
+            [full_path] => ARBOLESBINARIOS.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpqvVqaX
+            [error] => 0
+            [size] => 81996
+        )
+
+)
+
+[2025-07-25 15:25:43] ✓ cliente_lote_id desde POST | Datos: 331
+[2025-07-25 15:25:43] 🎯 USANDO cliente_lote_id | Datos: 331
+[2025-07-25 15:25:43] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-25 15:25:43] 🔍 Validando existencia del cliente...
+[2025-07-25 15:25:43] === VALIDANDO CLIENTE LOTE ===
+[2025-07-25 15:25:43] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-25 15:25:43] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-25 15:25:43] ✅ Cliente validado correctamente
+[2025-07-25 15:25:43] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-25 15:25:43] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-25 15:25:43] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-25 15:25:43] Cliente Lote ID | Datos: 331
+[2025-07-25 15:25:43] Proyecto actual | Datos: pedregal
+[2025-07-25 15:25:43] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-25 15:25:43] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-25 15:25:43] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-25 15:25:43] Datos validados | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-25 15:25:43] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => ARBOLESBINARIOS.png
+    [error] => 0
+    [size] => 81996
+    [tmp_name] => /tmp/phpqvVqaX
+)
+
+[2025-07-25 15:25:43] Archivos válidos encontrados | Datos: 1
+[2025-07-25 15:25:43] === VALIDANDO CLIENTE LOTE ===
+[2025-07-25 15:25:43] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-25 15:25:43] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-25 15:25:43] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-07-25 15:25:43] Transacción iniciada
+[2025-07-25 15:25:43] Comprobante insertado con ID | Datos: 16
+[2025-07-25 15:25:43] Procesando archivo 1/1 | Datos: ARBOLESBINARIOS.png
+[2025-07-25 15:25:43] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => ARBOLESBINARIOS.png
+    [tamaño] => 81996
+    [tipo] => image/png
+    [comprobante_id] => 16
+)
+
+[2025-07-25 15:25:43] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpqvVqaX
+    [destino] => uploads/comprobantes/331/comprobante_16_1753457143_4890.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-07-25 15:25:43] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/comprobante_16_1753457143_4890.png
+    [tamaño_final] => 81996
+)
+
+[2025-07-25 15:25:43] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 1
+    [nombre_unico] => comprobante_16_1753457143_4890.png
+    [ruta] => uploads/comprobantes/331/comprobante_16_1753457143_4890.png
+)
+
+[2025-07-25 15:25:43] Archivo procesado exitosamente | Datos: comprobante_16_1753457143_4890.png
+[2025-07-25 15:25:43] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_16_1753457143_4890.png
+        )
+
+)
+
+[2025-07-25 15:25:43] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 16
+    [archivos_procesados] => 1
+)
+
+[2025-07-25 15:25:43] Conexión cerrada correctamente
+[2025-07-25 15:25:44] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-26 01:44:18] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-26 01:44:18] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 331
+            [nombres] => ALEXANDER WALTER 
+            [apellidos] => RIVEROS BERNARDO
+            [dni] => 72278821
+            [manzana] => C
+            [lote] => 3
+            [precio_lote] => 6500.00
+            [cuota_mensual] => 325.00
+            [telefono] => 984107205
+            [direccion] => 
+            [fecha_registro] => 2025-05-30
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-05-30 17:38:03
+            [fecha_actualizacion] => 2025-07-25 15:22:45
+            [precio_restante] => 650.00
+            [total_pagado] => 5850.00
+            [numero_cuotas] => 6
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 331
+            [proyecto] => Proyecto Pedregal
+            [proyecto_key] => pedregal
+        )
+
+    [proyecto_actual] => pedregal
+)
+
+[2025-07-26 01:44:18] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-26 01:44:18] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => quiero que en primer.png
+            [full_path] => quiero que en primer.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpG1Hjh9
+            [error] => 0
+            [size] => 1618561
+        )
+
+)
+
+[2025-07-26 01:44:18] ✓ cliente_lote_id desde POST | Datos: 331
+[2025-07-26 01:44:18] 🎯 USANDO cliente_lote_id | Datos: 331
+[2025-07-26 01:44:18] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-26 01:44:18] 🔍 Validando existencia del cliente...
+[2025-07-26 01:44:18] === VALIDANDO CLIENTE LOTE ===
+[2025-07-26 01:44:18] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-26 01:44:18] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-26 01:44:18] ✅ Cliente validado correctamente
+[2025-07-26 01:44:18] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-26 01:44:18] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-26 01:44:18] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-26 01:44:18] Cliente Lote ID | Datos: 331
+[2025-07-26 01:44:18] Proyecto actual | Datos: pedregal
+[2025-07-26 01:44:18] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-26 01:44:18] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-26 01:44:18] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-26 01:44:18] Datos validados | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-26 01:44:18] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => quiero que en primer.png
+    [error] => 0
+    [size] => 1618561
+    [tmp_name] => /tmp/phpG1Hjh9
+)
+
+[2025-07-26 01:44:18] Archivos válidos encontrados | Datos: 1
+[2025-07-26 01:44:18] === VALIDANDO CLIENTE LOTE ===
+[2025-07-26 01:44:18] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-26 01:44:18] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-26 01:44:18] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-07-26 01:44:18] Comprobante existente encontrado, será actualizado | Datos: 16
+[2025-07-26 01:44:18] Transacción iniciada
+[2025-07-26 01:44:18] Eliminando comprobante existente | Datos: 16
+[2025-07-26 01:44:18] Archivo físico eliminado | Datos: uploads/comprobantes/331/comprobante_16_1753457143_4890.png
+[2025-07-26 01:44:18] Comprobante existente eliminado completamente
+[2025-07-26 01:44:18] Comprobante insertado con ID | Datos: 17
+[2025-07-26 01:44:18] Procesando archivo 1/1 | Datos: quiero que en primer.png
+[2025-07-26 01:44:18] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => quiero que en primer.png
+    [tamaño] => 1618561
+    [tipo] => image/png
+    [comprobante_id] => 17
+)
+
+[2025-07-26 01:44:18] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpG1Hjh9
+    [destino] => uploads/comprobantes/331/comprobante_17_1753494258_7187.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-07-26 01:44:18] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/comprobante_17_1753494258_7187.png
+    [tamaño_final] => 1618561
+)
+
+[2025-07-26 01:44:18] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 2
+    [nombre_unico] => comprobante_17_1753494258_7187.png
+    [ruta] => uploads/comprobantes/331/comprobante_17_1753494258_7187.png
+)
+
+[2025-07-26 01:44:18] Archivo procesado exitosamente | Datos: comprobante_17_1753494258_7187.png
+[2025-07-26 01:44:18] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_17_1753494258_7187.png
+        )
+
+)
+
+[2025-07-26 01:44:18] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 17
+    [archivos_procesados] => 1
+)
+
+[2025-07-26 01:44:18] Conexión cerrada correctamente
+[2025-07-26 01:44:19] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-26 01:46:11] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-26 01:46:11] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 331
+            [nombres] => ALEXANDER WALTER 
+            [apellidos] => RIVEROS BERNARDO
+            [dni] => 72278821
+            [manzana] => C
+            [lote] => 3
+            [precio_lote] => 6500.00
+            [cuota_mensual] => 325.00
+            [telefono] => 984107205
+            [direccion] => 
+            [fecha_registro] => 2025-05-30
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-05-30 17:38:03
+            [fecha_actualizacion] => 2025-07-25 15:22:45
+            [precio_restante] => 650.00
+            [total_pagado] => 5850.00
+            [numero_cuotas] => 6
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 331
+            [proyecto] => Proyecto Pedregal
+            [proyecto_key] => pedregal
+        )
+
+    [proyecto_actual] => pedregal
+)
+
+[2025-07-26 01:46:11] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-26 01:46:11] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => quiero que en primer.png
+            [full_path] => quiero que en primer.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpo8zg8e
+            [error] => 0
+            [size] => 1618561
+        )
+
+)
+
+[2025-07-26 01:46:11] ✓ cliente_lote_id desde POST | Datos: 331
+[2025-07-26 01:46:11] 🎯 USANDO cliente_lote_id | Datos: 331
+[2025-07-26 01:46:11] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-26 01:46:11] 🔍 Validando existencia del cliente...
+[2025-07-26 01:46:11] === VALIDANDO CLIENTE LOTE ===
+[2025-07-26 01:46:11] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-26 01:46:11] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-26 01:46:11] ✅ Cliente validado correctamente
+[2025-07-26 01:46:11] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-26 01:46:11] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-26 01:46:11] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-26 01:46:11] Cliente Lote ID | Datos: 331
+[2025-07-26 01:46:11] Proyecto actual | Datos: pedregal
+[2025-07-26 01:46:11] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-26 01:46:11] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-26 01:46:11] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-26 01:46:11] Datos validados | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-26 01:46:11] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => quiero que en primer.png
+    [error] => 0
+    [size] => 1618561
+    [tmp_name] => /tmp/phpo8zg8e
+)
+
+[2025-07-26 01:46:11] Archivos válidos encontrados | Datos: 1
+[2025-07-26 01:46:11] === VALIDANDO CLIENTE LOTE ===
+[2025-07-26 01:46:11] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-26 01:46:11] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-26 01:46:11] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-07-26 01:46:11] Comprobante existente encontrado, será actualizado | Datos: 17
+[2025-07-26 01:46:11] Transacción iniciada
+[2025-07-26 01:46:11] Eliminando comprobante existente | Datos: 17
+[2025-07-26 01:46:11] Archivo físico eliminado | Datos: uploads/comprobantes/331/comprobante_17_1753494258_7187.png
+[2025-07-26 01:46:11] Comprobante existente eliminado completamente
+[2025-07-26 01:46:11] Comprobante insertado con ID | Datos: 18
+[2025-07-26 01:46:11] Procesando archivo 1/1 | Datos: quiero que en primer.png
+[2025-07-26 01:46:11] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => quiero que en primer.png
+    [tamaño] => 1618561
+    [tipo] => image/png
+    [comprobante_id] => 18
+)
+
+[2025-07-26 01:46:11] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpo8zg8e
+    [destino] => uploads/comprobantes/331/comprobante_18_1753494371_1964.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-07-26 01:46:11] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/comprobante_18_1753494371_1964.png
+    [tamaño_final] => 1618561
+)
+
+[2025-07-26 01:46:11] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 3
+    [nombre_unico] => comprobante_18_1753494371_1964.png
+    [ruta] => uploads/comprobantes/331/comprobante_18_1753494371_1964.png
+)
+
+[2025-07-26 01:46:11] Archivo procesado exitosamente | Datos: comprobante_18_1753494371_1964.png
+[2025-07-26 01:46:11] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_18_1753494371_1964.png
+        )
+
+)
+
+[2025-07-26 01:46:11] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 18
+    [archivos_procesados] => 1
+)
+
+[2025-07-26 01:46:11] Conexión cerrada correctamente
+[2025-07-26 01:46:12] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-31 03:39:19] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-07-31 03:39:19] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 331
+            [nombres] => ALEXANDER WALTER 
+            [apellidos] => RIVEROS BERNARDO
+            [dni] => 72278821
+            [manzana] => C
+            [lote] => 3
+            [precio_lote] => 6500.00
+            [cuota_mensual] => 325.00
+            [telefono] => 984107205
+            [direccion] => 
+            [fecha_registro] => 2025-05-30
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-05-30 17:38:03
+            [fecha_actualizacion] => 2025-07-25 15:22:45
+            [precio_restante] => 650.00
+            [total_pagado] => 5850.00
+            [numero_cuotas] => 6
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 331
+            [proyecto] => Proyecto Pedregal
+            [proyecto_key] => pedregal
+        )
+
+    [proyecto_actual] => pedregal
+)
+
+[2025-07-31 03:39:19] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-31 03:39:19] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => descarga (7).jpeg
+            [full_path] => descarga (7).jpeg
+            [type] => image/jpeg
+            [tmp_name] => /tmp/phpl6JatJ
+            [error] => 0
+            [size] => 57998
+        )
+
+)
+
+[2025-07-31 03:39:19] ✓ cliente_lote_id desde POST | Datos: 331
+[2025-07-31 03:39:19] 🎯 USANDO cliente_lote_id | Datos: 331
+[2025-07-31 03:39:19] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-31 03:39:19] 🔍 Validando existencia del cliente...
+[2025-07-31 03:39:19] === VALIDANDO CLIENTE LOTE ===
+[2025-07-31 03:39:19] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-31 03:39:19] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-31 03:39:19] ✅ Cliente validado correctamente
+[2025-07-31 03:39:19] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-31 03:39:19] 📁 Archivos válidos encontrados | Datos: 1
+[2025-07-31 03:39:19] === INICIO SUBIDA COMPROBANTE ===
+[2025-07-31 03:39:19] Cliente Lote ID | Datos: 331
+[2025-07-31 03:39:19] Proyecto actual | Datos: pedregal
+[2025-07-31 03:39:19] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-07-31 03:39:19] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-07-31 03:39:19] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-07-31 03:39:19] Datos validados | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-07-31 03:39:19] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => descarga (7).jpeg
+    [error] => 0
+    [size] => 57998
+    [tmp_name] => /tmp/phpl6JatJ
+)
+
+[2025-07-31 03:39:19] Archivos válidos encontrados | Datos: 1
+[2025-07-31 03:39:19] === VALIDANDO CLIENTE LOTE ===
+[2025-07-31 03:39:19] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-07-31 03:39:19] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-07-31 03:39:19] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-07-31 03:39:19] Comprobante existente encontrado, será actualizado | Datos: 18
+[2025-07-31 03:39:19] Transacción iniciada
+[2025-07-31 03:39:19] Eliminando comprobante existente | Datos: 18
+[2025-07-31 03:39:19] Archivo físico eliminado | Datos: uploads/comprobantes/331/comprobante_18_1753494371_1964.png
+[2025-07-31 03:39:19] Comprobante existente eliminado completamente
+[2025-07-31 03:39:19] Comprobante insertado con ID | Datos: 19
+[2025-07-31 03:39:19] Procesando archivo 1/1 | Datos: descarga (7).jpeg
+[2025-07-31 03:39:19] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => descarga (7).jpeg
+    [tamaño] => 57998
+    [tipo] => image/jpeg
+    [comprobante_id] => 19
+)
+
+[2025-07-31 03:39:19] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpl6JatJ
+    [destino] => uploads/comprobantes/331/comprobante_19_1753933159_9056.jpeg
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-07-31 03:39:19] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/comprobante_19_1753933159_9056.jpeg
+    [tamaño_final] => 57998
+)
+
+[2025-07-31 03:39:19] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 4
+    [nombre_unico] => comprobante_19_1753933159_9056.jpeg
+    [ruta] => uploads/comprobantes/331/comprobante_19_1753933159_9056.jpeg
+)
+
+[2025-07-31 03:39:19] Archivo procesado exitosamente | Datos: comprobante_19_1753933159_9056.jpeg
+[2025-07-31 03:39:19] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_19_1753933159_9056.jpeg
+        )
+
+)
+
+[2025-07-31 03:39:19] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 19
+    [archivos_procesados] => 1
+)
+
+[2025-07-31 03:39:19] Conexión cerrada correctamente
+[2025-07-31 03:39:21] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-08-04 16:36:59] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-08-04 16:36:59] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 331
+            [nombres] => ALEXANDER WALTER 
+            [apellidos] => RIVEROS BERNARDO
+            [dni] => 72278821
+            [manzana] => C
+            [lote] => 3
+            [precio_lote] => 6500.00
+            [cuota_mensual] => 325.00
+            [telefono] => 984107205
+            [direccion] => 
+            [fecha_registro] => 2025-05-30
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-05-30 17:38:03
+            [fecha_actualizacion] => 2025-07-31 22:52:54
+            [precio_restante] => 325.00
+            [total_pagado] => 6175.00
+            [numero_cuotas] => 6
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 331
+            [proyecto] => Proyecto Pedregal
+            [proyecto_key] => pedregal
+        )
+
+    [proyecto_actual] => pedregal
+)
+
+[2025-08-04 16:36:59] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-08-04 16:36:59] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => trans.png
+            [full_path] => trans.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpS065Gn
+            [error] => 0
+            [size] => 9518
+        )
+
+)
+
+[2025-08-04 16:36:59] ✓ cliente_lote_id desde POST | Datos: 331
+[2025-08-04 16:36:59] 🎯 USANDO cliente_lote_id | Datos: 331
+[2025-08-04 16:36:59] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-08-04 16:36:59] 🔍 Validando existencia del cliente...
+[2025-08-04 16:36:59] === VALIDANDO CLIENTE LOTE ===
+[2025-08-04 16:36:59] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-08-04 16:36:59] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-08-04 16:36:59] ✅ Cliente validado correctamente
+[2025-08-04 16:36:59] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-08-04 16:36:59] 📁 Archivos válidos encontrados | Datos: 1
+[2025-08-04 16:36:59] === INICIO SUBIDA COMPROBANTE ===
+[2025-08-04 16:36:59] Cliente Lote ID | Datos: 331
+[2025-08-04 16:36:59] Proyecto actual | Datos: pedregal
+[2025-08-04 16:36:59] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-08-04 16:36:59] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-08-04 16:36:59] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-08-04 16:36:59] Datos validados | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-08-04 16:36:59] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => trans.png
+    [error] => 0
+    [size] => 9518
+    [tmp_name] => /tmp/phpS065Gn
+)
+
+[2025-08-04 16:36:59] Archivos válidos encontrados | Datos: 1
+[2025-08-04 16:36:59] === VALIDANDO CLIENTE LOTE ===
+[2025-08-04 16:36:59] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-08-04 16:36:59] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-08-04 16:36:59] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-08-04 16:36:59] Comprobante existente encontrado, será actualizado | Datos: 19
+[2025-08-04 16:36:59] Transacción iniciada
+[2025-08-04 16:36:59] Eliminando comprobante existente | Datos: 19
+[2025-08-04 16:36:59] Archivo físico eliminado | Datos: uploads/comprobantes/331/comprobante_19_1753933159_9056.jpeg
+[2025-08-04 16:36:59] Comprobante existente eliminado completamente
+[2025-08-04 16:36:59] Comprobante insertado con ID | Datos: 20
+[2025-08-04 16:36:59] Procesando archivo 1/1 | Datos: trans.png
+[2025-08-04 16:36:59] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => trans.png
+    [tamaño] => 9518
+    [tipo] => image/png
+    [comprobante_id] => 20
+)
+
+[2025-08-04 16:36:59] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpS065Gn
+    [destino] => uploads/comprobantes/331/comprobante_20_1754325419_6311.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-08-04 16:36:59] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/comprobante_20_1754325419_6311.png
+    [tamaño_final] => 9518
+)
+
+[2025-08-04 16:36:59] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 5
+    [nombre_unico] => comprobante_20_1754325419_6311.png
+    [ruta] => uploads/comprobantes/331/comprobante_20_1754325419_6311.png
+)
+
+[2025-08-04 16:36:59] Archivo procesado exitosamente | Datos: comprobante_20_1754325419_6311.png
+[2025-08-04 16:36:59] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_20_1754325419_6311.png
+        )
+
+)
+
+[2025-08-04 16:36:59] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 20
+    [archivos_procesados] => 1
+)
+
+[2025-08-04 16:36:59] Conexión cerrada correctamente
+[2025-08-04 16:37:00] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-08-08 03:56:27] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-08-08 03:56:27] SESSION completa | Datos: Array
+(
+    [id] => 1
+    [usuario] => Max
+    [nombre] => Max
+    [rol] => admin
+    [paginas_permitidas] => Array
+        (
+        )
+
+    [cliente_logueado] => Array
+        (
+            [id] => 331
+            [nombres] => ALEXANDER WALTER 
+            [apellidos] => RIVEROS BERNARDO
+            [dni] => 72278821
+            [manzana] => C
+            [lote] => 3
+            [precio_lote] => 6500.00
+            [cuota_mensual] => 325.00
+            [telefono] => 984107205
+            [direccion] => 
+            [fecha_registro] => 2025-05-30
+            [estado] => 
+            [asesor] => Missael
+            [fecha_creacion] => 2025-05-30 17:38:03
+            [fecha_actualizacion] => 2025-07-31 22:52:54
+            [precio_restante] => 325.00
+            [total_pagado] => 6175.00
+            [numero_cuotas] => 6
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 331
+            [proyecto] => Proyecto Pedregal
+            [proyecto_key] => pedregal
+        )
+
+    [proyecto_actual] => pedregal
+)
+
+[2025-08-08 03:56:27] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-08-08 03:56:27] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => yaku.png
+            [full_path] => yaku.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpuVSYsa
+            [error] => 0
+            [size] => 4890
+        )
+
+)
+
+[2025-08-08 03:56:27] ✓ cliente_lote_id desde POST | Datos: 331
+[2025-08-08 03:56:27] 🎯 USANDO cliente_lote_id | Datos: 331
+[2025-08-08 03:56:27] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-08-08 03:56:27] 🔍 Validando existencia del cliente...
+[2025-08-08 03:56:27] === VALIDANDO CLIENTE LOTE ===
+[2025-08-08 03:56:27] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-08-08 03:56:27] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-08-08 03:56:27] ✅ Cliente validado correctamente
+[2025-08-08 03:56:27] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-08-08 03:56:27] 📁 Archivos válidos encontrados | Datos: 1
+[2025-08-08 03:56:27] === INICIO SUBIDA COMPROBANTE ===
+[2025-08-08 03:56:27] Cliente Lote ID | Datos: 331
+[2025-08-08 03:56:27] Proyecto actual | Datos: pedregal
+[2025-08-08 03:56:27] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 331
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-08-08 03:56:27] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-08-08 03:56:27] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-08-08 03:56:27] Datos validados | Datos: Array
+(
+    [numero_cuota] => 6
+    [monto] => 325
+    [fecha_vencimiento] => 2025-07-28
+    [metodo_pago] => yape
+)
+
+[2025-08-08 03:56:27] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => yaku.png
+    [error] => 0
+    [size] => 4890
+    [tmp_name] => /tmp/phpuVSYsa
+)
+
+[2025-08-08 03:56:27] Archivos válidos encontrados | Datos: 1
+[2025-08-08 03:56:27] === VALIDANDO CLIENTE LOTE ===
+[2025-08-08 03:56:27] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 331
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-08-08 03:56:27] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 331
+    [nombre] => ALEXANDER WALTER  RIVEROS BERNARDO
+    [cliente_lote_id] => 331
+)
+
+[2025-08-08 03:56:27] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-08-08 03:56:27] Comprobante existente encontrado, será actualizado | Datos: 20
+[2025-08-08 03:56:27] Transacción iniciada
+[2025-08-08 03:56:27] Eliminando comprobante existente | Datos: 20
+[2025-08-08 03:56:27] Archivo físico eliminado | Datos: uploads/comprobantes/331/comprobante_20_1754325419_6311.png
+[2025-08-08 03:56:27] Comprobante existente eliminado completamente
+[2025-08-08 03:56:27] Comprobante insertado con ID | Datos: 21
+[2025-08-08 03:56:27] Procesando archivo 1/1 | Datos: yaku.png
+[2025-08-08 03:56:27] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => yaku.png
+    [tamaño] => 4890
+    [tipo] => image/png
+    [comprobante_id] => 21
+)
+
+[2025-08-08 03:56:27] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpuVSYsa
+    [destino] => uploads/comprobantes/331/comprobante_21_1754625387_8457.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-08-08 03:56:27] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/331/comprobante_21_1754625387_8457.png
+    [tamaño_final] => 4890
+)
+
+[2025-08-08 03:56:27] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 6
+    [nombre_unico] => comprobante_21_1754625387_8457.png
+    [ruta] => uploads/comprobantes/331/comprobante_21_1754625387_8457.png
+)
+
+[2025-08-08 03:56:27] Archivo procesado exitosamente | Datos: comprobante_21_1754625387_8457.png
+[2025-08-08 03:56:27] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_21_1754625387_8457.png
+        )
+
+)
+
+[2025-08-08 03:56:27] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 21
+    [archivos_procesados] => 1
+)
+
+[2025-08-08 03:56:27] Conexión cerrada correctamente
+[2025-08-08 03:56:28] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => pedregal
+    [servidor] => localhost
+    [base_datos] => u188616411_pedregal
+)
+
+[2025-11-11 04:16:42] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-11-11 04:16:42] SESSION completa | Datos: Array
+(
+    [dni_busqueda] => 46598212
+    [cliente_logueado] => Array
+        (
+            [id] => 69
+            [nombres] => YON PROEVA
+            [apellidos] => LEON ROMAN
+            [dni] => 46598212
+            [ruc] => 
+            [razon_social] => 
+            [direccion_fiscal] => 
+            [departamento_fiscal] => JUNIN
+            [provincia_fiscal] => HUANCAYO
+            [distrito_fiscal] => SICAYA
+            [ubigeo_fiscal] => 120104
+            [ciudad_fiscal] => 
+            [pais_fiscal] => PE
+            [manzana] => A
+            [lote] => 3
+            [precio_lote] => 160.00
+            [cuota_mensual] => 27.60
+            [telefono] => 991802189
+            [direccion] => ORCOTUNA
+            [fecha_registro] => 2025-11-10
+            [fecha_desistimiento] => 
+            [estado] => financiamiento
+            [asesor] => Missael
+            [fecha_creacion] => 2025-11-10 10:49:56
+            [fecha_actualizacion] => 2025-11-11 04:12:47
+            [precio_restante] => 138.00
+            [total_pagado] => 22.00
+            [numero_cuotas] => 5
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 69
+            [tipo_operacion_fiscal] => con_igv
+            [tipo_exoneracion] => 
+            [proyecto] => Villa Alfaro
+            [proyecto_key] => VillaAlfaro
+        )
+
+    [proyecto_actual] => VillaAlfaro
+)
+
+[2025-11-11 04:16:42] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 1
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-11-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 04:16:42] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-11-07 112822.png
+            [full_path] => Captura de pantalla 2025-11-07 112822.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpq0eNcI
+            [error] => 0
+            [size] => 97495
+        )
+
+)
+
+[2025-11-11 04:16:42] ✓ cliente_lote_id desde POST | Datos: 69
+[2025-11-11 04:16:42] 🎯 USANDO cliente_lote_id | Datos: 69
+[2025-11-11 04:16:42] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 04:16:42] 🔍 Validando existencia del cliente...
+[2025-11-11 04:16:42] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 04:16:42] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 04:16:42] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 04:16:42] ✅ Cliente validado correctamente
+[2025-11-11 04:16:42] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 1
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-11-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 04:16:42] 📁 Archivos válidos encontrados | Datos: 1
+[2025-11-11 04:16:42] === INICIO SUBIDA COMPROBANTE ===
+[2025-11-11 04:16:42] Cliente Lote ID | Datos: 69
+[2025-11-11 04:16:42] Proyecto actual | Datos: VillaAlfaro
+[2025-11-11 04:16:42] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 1
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-11-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 04:16:42] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-11-11 04:16:42] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 04:16:42] Datos validados | Datos: Array
+(
+    [numero_cuota] => 1
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-11-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 04:16:42] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-11-07 112822.png
+    [error] => 0
+    [size] => 97495
+    [tmp_name] => /tmp/phpq0eNcI
+)
+
+[2025-11-11 04:16:42] Archivos válidos encontrados | Datos: 1
+[2025-11-11 04:16:42] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 04:16:42] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 04:16:42] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 04:16:42] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-11-11 04:16:42] Transacción iniciada
+[2025-11-11 04:16:42] Comprobante insertado con ID | Datos: 1
+[2025-11-11 04:16:42] Procesando archivo 1/1 | Datos: Captura de pantalla 2025-11-07 112822.png
+[2025-11-11 04:16:42] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => Captura de pantalla 2025-11-07 112822.png
+    [tamaño] => 97495
+    [tipo] => image/png
+    [comprobante_id] => 1
+)
+
+[2025-11-11 04:16:42] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpq0eNcI
+    [destino] => uploads/comprobantes/69/comprobante_1_1762834602_6993.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-11-11 04:16:42] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/comprobante_1_1762834602_6993.png
+    [tamaño_final] => 97495
+)
+
+[2025-11-11 04:16:42] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 1
+    [nombre_unico] => comprobante_1_1762834602_6993.png
+    [ruta] => uploads/comprobantes/69/comprobante_1_1762834602_6993.png
+)
+
+[2025-11-11 04:16:42] Archivo procesado exitosamente | Datos: comprobante_1_1762834602_6993.png
+[2025-11-11 04:16:42] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_1_1762834602_6993.png
+        )
+
+)
+
+[2025-11-11 04:16:42] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 1
+    [archivos_procesados] => 1
+)
+
+[2025-11-11 04:16:42] Conexión cerrada correctamente
+[2025-11-11 04:16:43] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 05:16:00] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-11-11 05:16:00] SESSION completa | Datos: Array
+(
+    [dni_busqueda] => 46598212
+    [cliente_logueado] => Array
+        (
+            [id] => 69
+            [nombres] => YON PROEVA
+            [apellidos] => LEON ROMAN
+            [dni] => 46598212
+            [ruc] => 
+            [razon_social] => 
+            [direccion_fiscal] => 
+            [departamento_fiscal] => JUNIN
+            [provincia_fiscal] => HUANCAYO
+            [distrito_fiscal] => SICAYA
+            [ubigeo_fiscal] => 120104
+            [ciudad_fiscal] => 
+            [pais_fiscal] => PE
+            [manzana] => A
+            [lote] => 3
+            [precio_lote] => 160.00
+            [cuota_mensual] => 27.60
+            [telefono] => 991802189
+            [direccion] => ORCOTUNA
+            [fecha_registro] => 2025-11-10
+            [fecha_desistimiento] => 
+            [estado] => financiamiento
+            [asesor] => Missael
+            [fecha_creacion] => 2025-11-10 10:49:56
+            [fecha_actualizacion] => 2025-11-11 04:12:47
+            [precio_restante] => 138.00
+            [total_pagado] => 22.00
+            [numero_cuotas] => 5
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 69
+            [tipo_operacion_fiscal] => con_igv
+            [tipo_exoneracion] => 
+            [proyecto] => Villa Alfaro
+            [proyecto_key] => VillaAlfaro
+        )
+
+    [proyecto_actual] => VillaAlfaro
+)
+
+[2025-11-11 05:16:00] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 2
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-12-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 05:16:00] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-11-07 112822.png
+            [full_path] => Captura de pantalla 2025-11-07 112822.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpWROvUz
+            [error] => 0
+            [size] => 97495
+        )
+
+)
+
+[2025-11-11 05:16:00] ✓ cliente_lote_id desde POST | Datos: 69
+[2025-11-11 05:16:00] 🎯 USANDO cliente_lote_id | Datos: 69
+[2025-11-11 05:16:00] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 05:16:00] 🔍 Validando existencia del cliente...
+[2025-11-11 05:16:00] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 05:16:00] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 05:16:00] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 05:16:00] ✅ Cliente validado correctamente
+[2025-11-11 05:16:00] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 2
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-12-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 05:16:00] 📁 Archivos válidos encontrados | Datos: 1
+[2025-11-11 05:16:00] === INICIO SUBIDA COMPROBANTE ===
+[2025-11-11 05:16:00] Cliente Lote ID | Datos: 69
+[2025-11-11 05:16:00] Proyecto actual | Datos: VillaAlfaro
+[2025-11-11 05:16:00] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 2
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-12-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 05:16:00] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-11-11 05:16:00] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 05:16:00] Datos validados | Datos: Array
+(
+    [numero_cuota] => 2
+    [monto] => 27.6
+    [fecha_vencimiento] => 2025-12-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 05:16:00] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-11-07 112822.png
+    [error] => 0
+    [size] => 97495
+    [tmp_name] => /tmp/phpWROvUz
+)
+
+[2025-11-11 05:16:00] Archivos válidos encontrados | Datos: 1
+[2025-11-11 05:16:00] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 05:16:00] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 05:16:00] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 05:16:00] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-11-11 05:16:00] Transacción iniciada
+[2025-11-11 05:16:00] Comprobante insertado con ID | Datos: 2
+[2025-11-11 05:16:00] Procesando archivo 1/1 | Datos: Captura de pantalla 2025-11-07 112822.png
+[2025-11-11 05:16:00] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => Captura de pantalla 2025-11-07 112822.png
+    [tamaño] => 97495
+    [tipo] => image/png
+    [comprobante_id] => 2
+)
+
+[2025-11-11 05:16:00] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpWROvUz
+    [destino] => uploads/comprobantes/69/comprobante_2_1762838160_4867.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-11-11 05:16:00] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/comprobante_2_1762838160_4867.png
+    [tamaño_final] => 97495
+)
+
+[2025-11-11 05:16:00] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 2
+    [nombre_unico] => comprobante_2_1762838160_4867.png
+    [ruta] => uploads/comprobantes/69/comprobante_2_1762838160_4867.png
+)
+
+[2025-11-11 05:16:00] Archivo procesado exitosamente | Datos: comprobante_2_1762838160_4867.png
+[2025-11-11 05:16:00] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_2_1762838160_4867.png
+        )
+
+)
+
+[2025-11-11 05:16:00] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 2
+    [archivos_procesados] => 1
+)
+
+[2025-11-11 05:16:00] Conexión cerrada correctamente
+[2025-11-11 05:16:01] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 05:22:29] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-11-11 05:22:29] SESSION completa | Datos: Array
+(
+    [dni_busqueda] => 46598212
+    [cliente_logueado] => Array
+        (
+            [id] => 69
+            [nombres] => YON PROEVA
+            [apellidos] => LEON ROMAN
+            [dni] => 46598212
+            [ruc] => 
+            [razon_social] => 
+            [direccion_fiscal] => 
+            [departamento_fiscal] => JUNIN
+            [provincia_fiscal] => HUANCAYO
+            [distrito_fiscal] => SICAYA
+            [ubigeo_fiscal] => 120104
+            [ciudad_fiscal] => 
+            [pais_fiscal] => PE
+            [manzana] => A
+            [lote] => 3
+            [precio_lote] => 160.00
+            [cuota_mensual] => 27.60
+            [telefono] => 991802189
+            [direccion] => ORCOTUNA
+            [fecha_registro] => 2025-11-10
+            [fecha_desistimiento] => 
+            [estado] => financiamiento
+            [asesor] => Missael
+            [fecha_creacion] => 2025-11-10 10:49:56
+            [fecha_actualizacion] => 2025-11-11 04:12:47
+            [precio_restante] => 138.00
+            [total_pagado] => 22.00
+            [numero_cuotas] => 5
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 69
+            [tipo_operacion_fiscal] => con_igv
+            [tipo_exoneracion] => 
+            [proyecto] => Villa Alfaro
+            [proyecto_key] => VillaAlfaro
+        )
+
+    [proyecto_actual] => VillaAlfaro
+)
+
+[2025-11-11 05:22:29] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 3
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-01-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 05:22:29] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-11-07 112822.png
+            [full_path] => Captura de pantalla 2025-11-07 112822.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpBc5blW
+            [error] => 0
+            [size] => 97495
+        )
+
+)
+
+[2025-11-11 05:22:29] ✓ cliente_lote_id desde POST | Datos: 69
+[2025-11-11 05:22:29] 🎯 USANDO cliente_lote_id | Datos: 69
+[2025-11-11 05:22:29] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 05:22:29] 🔍 Validando existencia del cliente...
+[2025-11-11 05:22:29] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 05:22:29] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 05:22:29] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 05:22:29] ✅ Cliente validado correctamente
+[2025-11-11 05:22:29] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 3
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-01-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 05:22:29] 📁 Archivos válidos encontrados | Datos: 1
+[2025-11-11 05:22:29] === INICIO SUBIDA COMPROBANTE ===
+[2025-11-11 05:22:29] Cliente Lote ID | Datos: 69
+[2025-11-11 05:22:29] Proyecto actual | Datos: VillaAlfaro
+[2025-11-11 05:22:29] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 3
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-01-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 05:22:29] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-11-11 05:22:29] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 05:22:29] Datos validados | Datos: Array
+(
+    [numero_cuota] => 3
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-01-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 05:22:29] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-11-07 112822.png
+    [error] => 0
+    [size] => 97495
+    [tmp_name] => /tmp/phpBc5blW
+)
+
+[2025-11-11 05:22:29] Archivos válidos encontrados | Datos: 1
+[2025-11-11 05:22:29] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 05:22:29] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 05:22:29] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 05:22:29] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-11-11 05:22:29] Transacción iniciada
+[2025-11-11 05:22:29] Comprobante insertado con ID | Datos: 3
+[2025-11-11 05:22:29] Procesando archivo 1/1 | Datos: Captura de pantalla 2025-11-07 112822.png
+[2025-11-11 05:22:29] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => Captura de pantalla 2025-11-07 112822.png
+    [tamaño] => 97495
+    [tipo] => image/png
+    [comprobante_id] => 3
+)
+
+[2025-11-11 05:22:29] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpBc5blW
+    [destino] => uploads/comprobantes/69/comprobante_3_1762838549_5132.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-11-11 05:22:29] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/comprobante_3_1762838549_5132.png
+    [tamaño_final] => 97495
+)
+
+[2025-11-11 05:22:29] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 3
+    [nombre_unico] => comprobante_3_1762838549_5132.png
+    [ruta] => uploads/comprobantes/69/comprobante_3_1762838549_5132.png
+)
+
+[2025-11-11 05:22:29] Archivo procesado exitosamente | Datos: comprobante_3_1762838549_5132.png
+[2025-11-11 05:22:29] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_3_1762838549_5132.png
+        )
+
+)
+
+[2025-11-11 05:22:29] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 3
+    [archivos_procesados] => 1
+)
+
+[2025-11-11 05:22:29] Conexión cerrada correctamente
+[2025-11-11 05:22:30] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 15:04:32] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-11-11 15:04:32] SESSION completa | Datos: Array
+(
+    [dni_busqueda] => 46598212
+    [cliente_logueado] => Array
+        (
+            [id] => 69
+            [nombres] => YON PROEVA
+            [apellidos] => LEON ROMAN
+            [dni] => 46598212
+            [ruc] => 
+            [razon_social] => 
+            [direccion_fiscal] => 
+            [departamento_fiscal] => JUNIN
+            [provincia_fiscal] => HUANCAYO
+            [distrito_fiscal] => SICAYA
+            [ubigeo_fiscal] => 120104
+            [ciudad_fiscal] => 
+            [pais_fiscal] => PE
+            [manzana] => A
+            [lote] => 3
+            [precio_lote] => 160.00
+            [cuota_mensual] => 27.60
+            [telefono] => 991802189
+            [direccion] => ORCOTUNA
+            [fecha_registro] => 2025-11-10
+            [fecha_desistimiento] => 
+            [estado] => financiamiento
+            [asesor] => Missael
+            [fecha_creacion] => 2025-11-10 10:49:56
+            [fecha_actualizacion] => 2025-11-11 14:58:13
+            [precio_restante] => 137.00
+            [total_pagado] => 23.00
+            [numero_cuotas] => 5
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 69
+            [tipo_operacion_fiscal] => con_igv
+            [tipo_exoneracion] => 
+            [proyecto] => Villa Alfaro
+            [proyecto_key] => VillaAlfaro
+        )
+
+    [proyecto_actual] => VillaAlfaro
+)
+
+[2025-11-11 15:04:32] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 4
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-02-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 15:04:32] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Imagen de WhatsApp 2025-11-11 a las 10.02.54_d6d54a15 yape proeva.jpg
+            [full_path] => Imagen de WhatsApp 2025-11-11 a las 10.02.54_d6d54a15 yape proeva.jpg
+            [type] => image/jpeg
+            [tmp_name] => /tmp/phpebHzA0
+            [error] => 0
+            [size] => 43912
+        )
+
+)
+
+[2025-11-11 15:04:32] ✓ cliente_lote_id desde POST | Datos: 69
+[2025-11-11 15:04:32] 🎯 USANDO cliente_lote_id | Datos: 69
+[2025-11-11 15:04:32] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 15:04:32] 🔍 Validando existencia del cliente...
+[2025-11-11 15:04:32] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 15:04:32] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 15:04:32] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 15:04:32] ✅ Cliente validado correctamente
+[2025-11-11 15:04:32] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 4
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-02-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 15:04:32] 📁 Archivos válidos encontrados | Datos: 1
+[2025-11-11 15:04:32] === INICIO SUBIDA COMPROBANTE ===
+[2025-11-11 15:04:32] Cliente Lote ID | Datos: 69
+[2025-11-11 15:04:32] Proyecto actual | Datos: VillaAlfaro
+[2025-11-11 15:04:32] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 4
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-02-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 15:04:32] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-11-11 15:04:32] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 15:04:32] Datos validados | Datos: Array
+(
+    [numero_cuota] => 4
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-02-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 15:04:32] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Imagen de WhatsApp 2025-11-11 a las 10.02.54_d6d54a15 yape proeva.jpg
+    [error] => 0
+    [size] => 43912
+    [tmp_name] => /tmp/phpebHzA0
+)
+
+[2025-11-11 15:04:32] Archivos válidos encontrados | Datos: 1
+[2025-11-11 15:04:32] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 15:04:32] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 15:04:32] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 15:04:32] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-11-11 15:04:32] Transacción iniciada
+[2025-11-11 15:04:32] Comprobante insertado con ID | Datos: 4
+[2025-11-11 15:04:32] Procesando archivo 1/1 | Datos: Imagen de WhatsApp 2025-11-11 a las 10.02.54_d6d54a15 yape proeva.jpg
+[2025-11-11 15:04:32] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => Imagen de WhatsApp 2025-11-11 a las 10.02.54_d6d54a15 yape proeva.jpg
+    [tamaño] => 43912
+    [tipo] => image/jpeg
+    [comprobante_id] => 4
+)
+
+[2025-11-11 15:04:32] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpebHzA0
+    [destino] => uploads/comprobantes/69/comprobante_4_1762873472_4517.jpg
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-11-11 15:04:32] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/comprobante_4_1762873472_4517.jpg
+    [tamaño_final] => 43912
+)
+
+[2025-11-11 15:04:32] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 4
+    [nombre_unico] => comprobante_4_1762873472_4517.jpg
+    [ruta] => uploads/comprobantes/69/comprobante_4_1762873472_4517.jpg
+)
+
+[2025-11-11 15:04:32] Archivo procesado exitosamente | Datos: comprobante_4_1762873472_4517.jpg
+[2025-11-11 15:04:32] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_4_1762873472_4517.jpg
+        )
+
+)
+
+[2025-11-11 15:04:32] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 4
+    [archivos_procesados] => 1
+)
+
+[2025-11-11 15:04:32] Conexión cerrada correctamente
+[2025-11-11 15:04:34] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 18:01:44] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-11-11 18:01:44] SESSION completa | Datos: Array
+(
+    [dni_busqueda] => 46598212
+    [cliente_logueado] => Array
+        (
+            [id] => 69
+            [nombres] => YON PROEVA
+            [apellidos] => LEON ROMAN
+            [dni] => 46598212
+            [ruc] => 
+            [razon_social] => 
+            [direccion_fiscal] => 
+            [departamento_fiscal] => JUNIN
+            [provincia_fiscal] => HUANCAYO
+            [distrito_fiscal] => SICAYA
+            [ubigeo_fiscal] => 120104
+            [ciudad_fiscal] => 
+            [pais_fiscal] => PE
+            [manzana] => A
+            [lote] => 3
+            [precio_lote] => 160.00
+            [cuota_mensual] => 27.60
+            [telefono] => 991802189
+            [direccion] => ORCOTUNA
+            [fecha_registro] => 2025-11-10
+            [fecha_desistimiento] => 
+            [estado] => financiamiento
+            [asesor] => Missael
+            [fecha_creacion] => 2025-11-10 10:49:56
+            [fecha_actualizacion] => 2025-11-11 17:08:19
+            [precio_restante] => 134.00
+            [total_pagado] => 26.00
+            [numero_cuotas] => 5
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 69
+            [tipo_operacion_fiscal] => con_igv
+            [tipo_exoneracion] => 
+            [proyecto] => Villa Alfaro
+            [proyecto_key] => VillaAlfaro
+        )
+
+    [proyecto_actual] => VillaAlfaro
+)
+
+[2025-11-11 18:01:44] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 5
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-03-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 18:01:44] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura_de_pantalla_2025-10-29_141429-pica-removebg-preview.png
+            [full_path] => Captura_de_pantalla_2025-10-29_141429-pica-removebg-preview.png
+            [type] => image/png
+            [tmp_name] => /tmp/phpzcaeQp
+            [error] => 0
+            [size] => 195427
+        )
+
+)
+
+[2025-11-11 18:01:44] ✓ cliente_lote_id desde POST | Datos: 69
+[2025-11-11 18:01:44] 🎯 USANDO cliente_lote_id | Datos: 69
+[2025-11-11 18:01:44] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 18:01:44] 🔍 Validando existencia del cliente...
+[2025-11-11 18:01:44] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 18:01:44] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 18:01:44] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 18:01:44] ✅ Cliente validado correctamente
+[2025-11-11 18:01:44] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 5
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-03-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 18:01:44] 📁 Archivos válidos encontrados | Datos: 1
+[2025-11-11 18:01:44] === INICIO SUBIDA COMPROBANTE ===
+[2025-11-11 18:01:44] Cliente Lote ID | Datos: 69
+[2025-11-11 18:01:44] Proyecto actual | Datos: VillaAlfaro
+[2025-11-11 18:01:44] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 69
+    [numero_cuota] => 5
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-03-11
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-11-11 18:01:44] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-11-11 18:01:44] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-11-11 18:01:44] Datos validados | Datos: Array
+(
+    [numero_cuota] => 5
+    [monto] => 27.6
+    [fecha_vencimiento] => 2026-03-11
+    [metodo_pago] => yape
+)
+
+[2025-11-11 18:01:44] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura_de_pantalla_2025-10-29_141429-pica-removebg-preview.png
+    [error] => 0
+    [size] => 195427
+    [tmp_name] => /tmp/phpzcaeQp
+)
+
+[2025-11-11 18:01:44] Archivos válidos encontrados | Datos: 1
+[2025-11-11 18:01:44] === VALIDANDO CLIENTE LOTE ===
+[2025-11-11 18:01:44] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 69
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-11-11 18:01:44] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 69
+    [nombre] => YON PROEVA LEON ROMAN
+    [cliente_lote_id] => 69
+)
+
+[2025-11-11 18:01:44] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-11-11 18:01:44] Transacción iniciada
+[2025-11-11 18:01:44] Comprobante insertado con ID | Datos: 5
+[2025-11-11 18:01:44] Procesando archivo 1/1 | Datos: Captura_de_pantalla_2025-10-29_141429-pica-removebg-preview.png
+[2025-11-11 18:01:44] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => Captura_de_pantalla_2025-10-29_141429-pica-removebg-preview.png
+    [tamaño] => 195427
+    [tipo] => image/png
+    [comprobante_id] => 5
+)
+
+[2025-11-11 18:01:44] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/phpzcaeQp
+    [destino] => uploads/comprobantes/69/comprobante_5_1762884104_4704.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-11-11 18:01:44] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/69/comprobante_5_1762884104_4704.png
+    [tamaño_final] => 195427
+)
+
+[2025-11-11 18:01:44] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 5
+    [nombre_unico] => comprobante_5_1762884104_4704.png
+    [ruta] => uploads/comprobantes/69/comprobante_5_1762884104_4704.png
+)
+
+[2025-11-11 18:01:44] Archivo procesado exitosamente | Datos: comprobante_5_1762884104_4704.png
+[2025-11-11 18:01:44] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_5_1762884104_4704.png
+        )
+
+)
+
+[2025-11-11 18:01:44] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 5
+    [archivos_procesados] => 1
+)
+
+[2025-11-11 18:01:44] Conexión cerrada correctamente
+[2025-11-11 18:01:45] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-12-06 16:02:57] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2025-12-06 16:02:57] SESSION completa | Datos: Array
+(
+    [id] => 2
+    [usuario] => yonson
+    [nombre] => yonson
+    [rol] => dueño
+    [paginas_permitidas] => Array
+        (
+        )
+
+    [responsable_nombre] => yonson
+    [es_admin] => 1
+    [asesor_nombre] => yonson
+    [puede_ver_todo] => 1
+    [cliente_logueado] => Array
+        (
+            [id] => 75
+            [nombres] => MAX
+            [apellidos] => LUCAS 
+            [dni] => 70458595
+            [ruc] => 
+            [razon_social] => 
+            [direccion_fiscal] => 
+            [departamento_fiscal] => JUNIN
+            [provincia_fiscal] => HUANCAYO
+            [distrito_fiscal] => SICAYA
+            [ubigeo_fiscal] => 120104
+            [ciudad_fiscal] => 
+            [pais_fiscal] => PE
+            [manzana] => B
+            [lote] => 3
+            [precio_lote] => 10000.00
+            [cuota_mensual] => 10000.00
+            [telefono] => 991802189
+            [direccion] => HUANCAYO
+            [fecha_registro] => 2025-12-01
+            [fecha_desistimiento] => 
+            [estado] => 
+            [asesor] => Max
+            [fecha_creacion] => 2025-12-01 20:19:12
+            [fecha_actualizacion] => 2025-12-06 15:43:30
+            [precio_restante] => 0.00
+            [total_pagado] => 10001.00
+            [numero_cuotas] => 6
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 75
+            [tipo_operacion_fiscal] => con_igv
+            [tipo_exoneracion] => 
+            [proyecto] => Villa Alfaro
+            [proyecto_key] => VillaAlfaro
+        )
+
+    [proyecto_actual] => VillaAlfaro
+)
+
+[2025-12-06 16:02:57] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 75
+    [numero_cuota] => 1
+    [monto] => 833.33
+    [fecha_vencimiento] => 2025-12-01
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-12-06 16:02:57] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => Captura de pantalla 2025-12-02 163330.png
+            [full_path] => Captura de pantalla 2025-12-02 163330.png
+            [type] => image/png
+            [tmp_name] => /tmp/php0A3rfy
+            [error] => 0
+            [size] => 334524
+        )
+
+)
+
+[2025-12-06 16:02:57] ✓ cliente_lote_id desde POST | Datos: 75
+[2025-12-06 16:02:57] 🎯 USANDO cliente_lote_id | Datos: 75
+[2025-12-06 16:02:57] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-12-06 16:02:57] 🔍 Validando existencia del cliente...
+[2025-12-06 16:02:57] === VALIDANDO CLIENTE LOTE ===
+[2025-12-06 16:02:57] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 75
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-12-06 16:02:57] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 75
+    [nombre] => MAX LUCAS 
+    [cliente_lote_id] => 75
+)
+
+[2025-12-06 16:02:57] ✅ Cliente validado correctamente
+[2025-12-06 16:02:57] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 1
+    [monto] => 833.33
+    [fecha_vencimiento] => 2025-12-01
+    [metodo_pago] => yape
+)
+
+[2025-12-06 16:02:57] 📁 Archivos válidos encontrados | Datos: 1
+[2025-12-06 16:02:57] === INICIO SUBIDA COMPROBANTE ===
+[2025-12-06 16:02:57] Cliente Lote ID | Datos: 75
+[2025-12-06 16:02:57] Proyecto actual | Datos: VillaAlfaro
+[2025-12-06 16:02:57] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 75
+    [numero_cuota] => 1
+    [monto] => 833.33
+    [fecha_vencimiento] => 2025-12-01
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2025-12-06 16:02:57] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2025-12-06 16:02:57] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2025-12-06 16:02:57] Datos validados | Datos: Array
+(
+    [numero_cuota] => 1
+    [monto] => 833.33
+    [fecha_vencimiento] => 2025-12-01
+    [metodo_pago] => yape
+)
+
+[2025-12-06 16:02:57] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => Captura de pantalla 2025-12-02 163330.png
+    [error] => 0
+    [size] => 334524
+    [tmp_name] => /tmp/php0A3rfy
+)
+
+[2025-12-06 16:02:57] Archivos válidos encontrados | Datos: 1
+[2025-12-06 16:02:57] === VALIDANDO CLIENTE LOTE ===
+[2025-12-06 16:02:57] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 75
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2025-12-06 16:02:57] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 75
+    [nombre] => MAX LUCAS 
+    [cliente_lote_id] => 75
+)
+
+[2025-12-06 16:02:57] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/75/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2025-12-06 16:02:57] Transacción iniciada
+[2025-12-06 16:02:57] Comprobante insertado con ID | Datos: 6
+[2025-12-06 16:02:57] Procesando archivo 1/1 | Datos: Captura de pantalla 2025-12-02 163330.png
+[2025-12-06 16:02:57] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => Captura de pantalla 2025-12-02 163330.png
+    [tamaño] => 334524
+    [tipo] => image/png
+    [comprobante_id] => 6
+)
+
+[2025-12-06 16:02:57] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/php0A3rfy
+    [destino] => uploads/comprobantes/75/comprobante_6_1765036977_8379.png
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2025-12-06 16:02:57] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/75/comprobante_6_1765036977_8379.png
+    [tamaño_final] => 334524
+)
+
+[2025-12-06 16:02:57] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 6
+    [nombre_unico] => comprobante_6_1765036977_8379.png
+    [ruta] => uploads/comprobantes/75/comprobante_6_1765036977_8379.png
+)
+
+[2025-12-06 16:02:57] Archivo procesado exitosamente | Datos: comprobante_6_1765036977_8379.png
+[2025-12-06 16:02:57] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_6_1765036977_8379.png
+        )
+
+)
+
+[2025-12-06 16:02:57] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 6
+    [archivos_procesados] => 1
+)
+
+[2025-12-06 16:02:57] Conexión cerrada correctamente
+[2025-12-06 16:02:58] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => VillaAlfaro
+    [servidor] => localhost
+    [base_datos] => u188616411_villa
+)
+
+[2026-02-06 22:29:09] === INICIO PROCESAMIENTO COMPROBANTE ===
+[2026-02-06 22:29:09] SESSION completa | Datos: Array
+(
+    [cliente_logueado] => Array
+        (
+            [id] => 138
+            [nombres] => Franchesca Lucia 
+            [apellidos] => Sachahuaman luna
+            [dni] => 72709785
+            [manzana] => D
+            [lote] => 19
+            [precio_lote] => 27000.00
+            [cuota_mensual] => 1208.33
+            [telefono] => 934880114
+            [direccion] => Prolongación Junín 239
+            [fecha_registro] => 2026-01-06
+            [estado] => financiamiento
+            [fecha_desistimiento] => 
+            [asesor] => JORGEASE
+            [fecha_creacion] => 2026-01-07 16:08:59
+            [fecha_actualizacion] => 2026-01-23 22:15:54
+            [precio_restante] => 11000.00
+            [total_pagado] => 16000.00
+            [numero_cuotas] => 12
+            [monto_cuota] => 0.00
+            [cliente_lote_id] => 138
+            [ruc] => 
+            [razon_social] => 
+            [direccion_fiscal] => 
+            [departamento_fiscal] => 
+            [provincia_fiscal] => 
+            [distrito_fiscal] => 
+            [ubigeo_fiscal] => 
+            [ciudad_fiscal] => 
+            [pais_fiscal] => PERÚ
+            [tipo_operacion_fiscal] => 
+            [tipo_exoneracion] => 
+            [proyecto] => La Codiciada
+            [proyecto_key] => lacodiciada
+        )
+
+    [proyecto_actual] => lacodiciada
+)
+
+[2026-02-06 22:29:09] POST completo | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 138
+    [numero_cuota] => 3
+    [monto] => 1208.33
+    [fecha_vencimiento] => 2026-03-08
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2026-02-06 22:29:09] FILES completo | Datos: Array
+(
+    [comprobante_0] => Array
+        (
+            [name] => za.jpg
+            [full_path] => za.jpg
+            [type] => image/jpeg
+            [tmp_name] => /tmp/php3IvsgC
+            [error] => 0
+            [size] => 3339
+        )
+
+)
+
+[2026-02-06 22:29:09] ✓ cliente_lote_id desde POST | Datos: 138
+[2026-02-06 22:29:09] 🎯 USANDO cliente_lote_id | Datos: 138
+[2026-02-06 22:29:09] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => lacodiciada
+    [servidor] => localhost
+    [base_datos] => u188616411_selva
+)
+
+[2026-02-06 22:29:09] 🔍 Validando existencia del cliente...
+[2026-02-06 22:29:09] === VALIDANDO CLIENTE LOTE ===
+[2026-02-06 22:29:09] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 138
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2026-02-06 22:29:09] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 138
+    [nombre] => Franchesca Lucia  Sachahuaman luna
+    [cliente_lote_id] => 138
+)
+
+[2026-02-06 22:29:09] ✅ Cliente validado correctamente
+[2026-02-06 22:29:09] ✅ Datos validados correctamente | Datos: Array
+(
+    [numero_cuota] => 3
+    [monto] => 1208.33
+    [fecha_vencimiento] => 2026-03-08
+    [metodo_pago] => yape
+)
+
+[2026-02-06 22:29:09] 📁 Archivos válidos encontrados | Datos: 1
+[2026-02-06 22:29:09] === INICIO SUBIDA COMPROBANTE ===
+[2026-02-06 22:29:09] Cliente Lote ID | Datos: 138
+[2026-02-06 22:29:09] Proyecto actual | Datos: lacodiciada
+[2026-02-06 22:29:09] POST datos | Datos: Array
+(
+    [accion] => subir_comprobante
+    [cliente_lote_id] => 138
+    [numero_cuota] => 3
+    [monto] => 1208.33
+    [fecha_vencimiento] => 2026-03-08
+    [metodo_pago] => yape
+    [total_archivos] => 1
+)
+
+[2026-02-06 22:29:09] FILES datos | Datos: Array
+(
+    [0] => comprobante_0
+)
+
+[2026-02-06 22:29:09] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => lacodiciada
+    [servidor] => localhost
+    [base_datos] => u188616411_selva
+)
+
+[2026-02-06 22:29:09] Datos validados | Datos: Array
+(
+    [numero_cuota] => 3
+    [monto] => 1208.33
+    [fecha_vencimiento] => 2026-03-08
+    [metodo_pago] => yape
+)
+
+[2026-02-06 22:29:09] Procesando archivo | Datos: Array
+(
+    [key] => comprobante_0
+    [name] => za.jpg
+    [error] => 0
+    [size] => 3339
+    [tmp_name] => /tmp/php3IvsgC
+)
+
+[2026-02-06 22:29:09] Archivos válidos encontrados | Datos: 1
+[2026-02-06 22:29:09] === VALIDANDO CLIENTE LOTE ===
+[2026-02-06 22:29:09] Validando cliente_lote_id | Datos: Array
+(
+    [valor] => 138
+    [tipo] => integer
+    [es_numerico] => 1
+)
+
+[2026-02-06 22:29:09] ✓ Cliente encontrado por ID | Datos: Array
+(
+    [id] => 138
+    [nombre] => Franchesca Lucia  Sachahuaman luna
+    [cliente_lote_id] => 138
+)
+
+[2026-02-06 22:29:09] Directorio preparado | Datos: Array
+(
+    [ruta] => uploads/comprobantes/138/
+    [existe] => 1
+    [escribible] => 1
+)
+
+[2026-02-06 22:29:09] Transacción iniciada
+[2026-02-06 22:29:09] Comprobante insertado con ID | Datos: 10
+[2026-02-06 22:29:09] Procesando archivo 1/1 | Datos: za.jpg
+[2026-02-06 22:29:09] === PROCESANDO ARCHIVO === | Datos: Array
+(
+    [nombre_original] => za.jpg
+    [tamaño] => 3339
+    [tipo] => image/jpeg
+    [comprobante_id] => 10
+)
+
+[2026-02-06 22:29:09] Moviendo archivo | Datos: Array
+(
+    [origen] => /tmp/php3IvsgC
+    [destino] => uploads/comprobantes/138/comprobante_10_1770416949_9612.jpg
+    [directorio_existe] => 1
+    [permisos_directorio] => 1
+)
+
+[2026-02-06 22:29:09] Archivo movido exitosamente | Datos: Array
+(
+    [ruta] => uploads/comprobantes/138/comprobante_10_1770416949_9612.jpg
+    [tamaño_final] => 3339
+)
+
+[2026-02-06 22:29:09] Archivo procesado exitosamente | Datos: Array
+(
+    [archivo_id] => 2
+    [nombre_unico] => comprobante_10_1770416949_9612.jpg
+    [ruta] => uploads/comprobantes/138/comprobante_10_1770416949_9612.jpg
+)
+
+[2026-02-06 22:29:09] Archivo procesado exitosamente | Datos: comprobante_10_1770416949_9612.jpg
+[2026-02-06 22:29:09] Todos los archivos procesados | Datos: Array
+(
+    [total] => 1
+    [archivos] => Array
+        (
+            [0] => comprobante_10_1770416949_9612.jpg
+        )
+
+)
+
+[2026-02-06 22:29:09] === COMPROBANTE PROCESADO EXITOSAMENTE === | Datos: Array
+(
+    [comprobante_id] => 10
+    [archivos_procesados] => 1
+)
+
+[2026-02-06 22:29:09] Conexión cerrada correctamente
+[2026-02-06 22:29:10] Conexión establecida exitosamente | Datos: Array
+(
+    [proyecto] => lacodiciada
+    [servidor] => localhost
+    [base_datos] => u188616411_selva
+)
+

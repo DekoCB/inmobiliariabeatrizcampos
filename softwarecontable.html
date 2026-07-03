@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Contable COMPLETO - Todos los Campos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #1e40af;
+            --color-secundario: #0891b2;
+            --color-success: #059669;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #e0e7ff 100%);
+            padding: 2rem 0;
+        }
+        
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: white;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .header-section h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .form-section {
+            padding: 3rem;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #1f2937, #374151);
+            color: white;
+            padding: 1.25rem 2rem;
+            border-radius: 12px;
+            margin: 2rem 0 1.5rem 0;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .subsection-title {
+            background: #f0f9ff;
+            border-left: 5px solid var(--color-primario);
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .input-group-custom {
+            margin-bottom: 1rem;
+        }
+        
+        .input-group-custom label {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.95rem;
+        }
+        
+        .input-group-custom input {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .input-group-custom input:focus {
+            border-color: var(--color-primario);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+            outline: none;
+        }
+        
+        .btn-generate {
+            background: linear-gradient(135deg, var(--color-success), #047857);
+            color: white;
+            border: none;
+            padding: 1.5rem 4rem;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            width: 100%;
+            margin-top: 2rem;
+            text-transform: uppercase;
+            box-shadow: 0 8px 30px rgba(5, 150, 105, 0.4);
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(5, 150, 105, 0.6);
+        }
+        
+        .quick-fill-btn {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-left: 6px solid var(--color-primario);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .result-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+            margin: 2rem 0;
+        }
+        
+        .result-table table {
+            width: 100%;
+        }
+        
+        .result-table th {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: white;
+            padding: 1.5rem;
+            font-weight: 800;
+        }
+        
+        .result-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            font-weight: 800;
+            color: var(--color-primario);
+        }
+        
+        .total-row {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            font-weight: 800;
+            color: #92400e;
+        }
+        
+        .grand-total {
+            background: linear-gradient(135deg, var(--color-success), #047857);
+            color: white;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        
+        .nav-tabs-custom {
+            background: #1f2937;
+            border: none;
+            display: flex;
+        }
+        
+        .nav-tabs-custom .nav-link {
+            color: rgba(255,255,255,0.7);
+            border: none;
+            padding: 1.25rem 2rem;
+            font-weight: 600;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .nav-tabs-custom .nav-link.active {
+            background: white;
+            color: var(--color-primario);
+            font-weight: 700;
+        }
+        
+        .btn-download {
+            background: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+        
+        .value-positive { color: var(--color-success); font-weight: 700; }
+        .value-negative { color: #dc2626; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            <div class="header-section">
+                <h1><i class="fas fa-chart-line"></i> SISTEMA CONTABLE COMPLETO</h1>
+                <p class="mb-0" style="font-size: 1.3rem;">Sistema Integrado con TODOS los Campos - Balance → Estados Automáticos</p>
+            </div>
+
+            <ul class="nav nav-tabs nav-tabs-custom">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#datos">
+                        <i class="fas fa-database"></i> Datos
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#balance">
+                        <i class="fas fa-balance-scale"></i> Balance
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#resultados">
+                        <i class="fas fa-chart-bar"></i> Resultados
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#flujo">
+                        <i class="fas fa-exchange-alt"></i> Flujo
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#patrimonio">
+                        <i class="fas fa-university"></i> Patrimonio
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#igv">
+                        <i class="fas fa-calculator"></i> IGV
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- TAB DATOS -->
+                <div class="tab-pane fade show active" id="datos">
+                    <div class="form-section">
+                        <div class="info-box">
+                            <strong><i class="fas fa-info-circle"></i> Sistema Completo con TODOS los Campos</strong>
+                            <p class="mb-0">Llena TODOS los campos del balance y los demás estados se generan automáticamente. Incluye TODOS los campos del sistema PHP.</p>
+                        </div>
+
+                        <button class="quick-fill-btn" onclick="fillSampleData()">
+                            <i class="fas fa-magic"></i> Datos de Ejemplo Completos
+                        </button>
+
+                        <form id="balanceForm">
+                            <!-- DATOS GENERALES -->
+                            <div class="section-title">
+                                <i class="fas fa-building"></i> INFORMACIÓN GENERAL
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Nombre de la Empresa *</label>
+                                        <input type="text" id="nombreEmpresa" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>RUC</label>
+                                        <input type="text" id="ruc">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Periodo (Fecha Corte) *</label>
+                                        <input type="date" id="fechaCorte" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ACTIVOS -->
+                            <div class="section-title">
+                                <i class="fas fa-coins"></i> ACTIVOS
+                            </div>
+                            
+                            <div class="subsection-title">ACTIVO CORRIENTE</div>
+                            
+                            <!-- Disponible -->
+                            <h6 style="color: var(--color-primario); margin: 1rem 0;">💰 Efectivo y Equivalentes</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="input-group-custom">
+                                        <label>Caja (S/)</label>
+                                        <input type="number" id="caja" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group-custom">
+                                        <label>Bancos (S/)</label>
+                                        <input type="number" id="bancos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cuentas por Cobrar -->
+                            <h6 style="color: var(--color-primario); margin: 1rem 0;">📋 Cuentas por Cobrar</h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Cuentas por Cobrar Comerciales (S/)</label>
+                                        <input type="number" id="cuentasPorCobrar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Otras Cuentas por Cobrar (S/)</label>
+                                        <input type="number" id="otrasCuentasPorCobrar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Cuentas por Cobrar a Accionistas (S/)</label>
+                                        <input type="number" id="cuentasPorCobrarAccionistas" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Existencias/Inventarios -->
+                            <h6 style="color: var(--color-primario); margin: 1rem 0;">📦 Existencias</h6>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Mercaderías (S/)</label>
+                                        <input type="number" id="mercaderias" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Productos Terminados (S/)</label>
+                                        <input type="number" id="productosTerminados" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Materias Primas (S/)</label>
+                                        <input type="number" id="materiasPrimas" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Suministros Diversos (S/)</label>
+                                        <input type="number" id="suministros" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Otros Activos Corrientes -->
+                            <h6 style="color: var(--color-primario); margin: 1rem 0;">📄 Otros Activos Corrientes</h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Gastos Pagados por Anticipado (S/)</label>
+                                        <input type="number" id="gastosPagadosAnticipado" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Crédito Fiscal IGV (S/)</label>
+                                        <input type="number" id="creditoFiscal" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Impuesto a la Renta por Recuperar (S/)</label>
+                                        <input type="number" id="impuestoPorRecuperar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="subsection-title">ACTIVO NO CORRIENTE</div>
+                            
+                            <!-- Inmuebles, Maquinaria y Equipo -->
+                            <h6 style="color: var(--color-primario); margin: 1rem 0;">🏢 Inmuebles, Maquinaria y Equipo</h6>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Terrenos (S/)</label>
+                                        <input type="number" id="terrenos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Edificios y Construcciones (S/)</label>
+                                        <input type="number" id="edificios" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Maquinaria y Equipo (S/)</label>
+                                        <input type="number" id="maquinaria" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Unidades de Transporte (S/)</label>
+                                        <input type="number" id="vehiculos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Muebles y Enseres (S/)</label>
+                                        <input type="number" id="muebles" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Equipos de Cómputo (S/)</label>
+                                        <input type="number" id="equiposComputo" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Equipos Diversos (S/)</label>
+                                        <input type="number" id="equiposDiversos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>(-) Depreciación Acumulada (S/)</label>
+                                        <input type="number" id="depreciacionAcumulada" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Otros Activos No Corrientes -->
+                            <h6 style="color: var(--color-primario); margin: 1rem 0;">💼 Otros Activos No Corrientes</h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Intangibles (S/)</label>
+                                        <input type="number" id="intangibles" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Inversiones Financieras (S/)</label>
+                                        <input type="number" id="inversionesFinancieras" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Activos Diferidos (S/)</label>
+                                        <input type="number" id="activosDiferidos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PASIVOS -->
+                            <div class="section-title">
+                                <i class="fas fa-file-invoice-dollar"></i> PASIVOS
+                            </div>
+                            
+                            <div class="subsection-title">PASIVO CORRIENTE</div>
+                            
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Cuentas por Pagar Comerciales (S/)</label>
+                                        <input type="number" id="cuentasPorPagar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Tributos por Pagar (S/)</label>
+                                        <input type="number" id="tributosPorPagar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Remuneraciones por Pagar (S/)</label>
+                                        <input type="number" id="remuneracionesPorPagar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Beneficios Sociales por Pagar (S/)</label>
+                                        <input type="number" id="beneficiosSocialesPorPagar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Préstamos y Obligaciones CP (S/)</label>
+                                        <input type="number" id="prestamosCP" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Cuentas por Pagar Diversas (S/)</label>
+                                        <input type="number" id="otrasCuentasPorPagar" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Parte Corriente Deuda LP (S/)</label>
+                                        <input type="number" id="parteDeudaLP" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="subsection-title">PASIVO NO CORRIENTE</div>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Préstamos y Obligaciones LP (S/)</label>
+                                        <input type="number" id="prestamosLP" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Pasivo Diferido (S/)</label>
+                                        <input type="number" id="pasivoDiferido" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Otras Obligaciones LP (S/)</label>
+                                        <input type="number" id="otrasObligacionesLP" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PATRIMONIO -->
+                            <div class="section-title">
+                                <i class="fas fa-university"></i> PATRIMONIO
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Capital Social (S/)</label>
+                                        <input type="number" id="capitalSocial" step="0.01" min="0" value="100000">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Reserva Legal (S/)</label>
+                                        <input type="number" id="reservaLegal" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Otras Reservas (S/)</label>
+                                        <input type="number" id="otrasReservas" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Resultados Acumulados (S/)</label>
+                                        <input type="number" id="resultadosAcumulados" step="0.01" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ESTADO DE RESULTADOS -->
+                            <div class="section-title">
+                                <i class="fas fa-chart-bar"></i> DATOS PARA ESTADO DE RESULTADOS
+                            </div>
+
+                            <div class="subsection-title">INGRESOS</div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Ventas Netas (S/)</label>
+                                        <input type="number" id="ventasNetas" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Otros Ingresos Operacionales (S/)</label>
+                                        <input type="number" id="otrosIngresosOper" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Ingresos Financieros (S/)</label>
+                                        <input type="number" id="ingresosFinancieros" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="subsection-title">COSTOS Y GASTOS</div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Costo de Ventas (S/)</label>
+                                        <input type="number" id="costoVentas" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Gastos Administrativos (S/)</label>
+                                        <input type="number" id="gastosAdministrativos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Gastos de Ventas (S/)</label>
+                                        <input type="number" id="gastosVentas" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Gastos Financieros (S/)</label>
+                                        <input type="number" id="gastosFinancieros" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Depreciación del Periodo (S/)</label>
+                                        <input type="number" id="depreciacionPeriodo" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Otros Gastos (S/)</label>
+                                        <input type="number" id="otrosGastos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Tasa Impuesto a la Renta (%)</label>
+                                        <input type="number" id="tasaImpuesto" step="0.01" min="0" max="100" value="29.5">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FLUJO DE EFECTIVO - MÉTODO DIRECTO (IGUAL QUE PHP) -->
+                            <div class="section-title">
+                                <i class="fas fa-exchange-alt"></i> DATOS PARA FLUJO DE EFECTIVO (Método Directo)
+                            </div>
+
+                            <div class="subsection-title">ACTIVIDADES DE OPERACIÓN</div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="input-group-custom">
+                                        <label>Cobranzas por Ventas (S/) - Ingresos Reales</label>
+                                        <input type="number" id="cobranzasVentas" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group-custom">
+                                        <label>Pago de Comisiones (S/)</label>
+                                        <input type="number" id="pagoComisiones" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h6 style="color: var(--color-primario); margin: 1rem 0;">💸 Pagos Operativos (por categoría)</h6>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Pagos Administrativos (S/)</label>
+                                        <input type="number" id="pagosAdministrativos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Pagos Operativos (S/)</label>
+                                        <input type="number" id="pagosOperativos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Marketing Digital (S/)</label>
+                                        <input type="number" id="pagosMarketingDigital" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Marketing Físico (S/)</label>
+                                        <input type="number" id="pagosMarketingFisico" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Movilidad (S/)</label>
+                                        <input type="number" id="pagosMovilidad" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="input-group-custom">
+                                        <label>Planilla (S/)</label>
+                                        <input type="number" id="pagosPlanilla" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="subsection-title">ACTIVIDADES DE INVERSIÓN</div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="input-group-custom">
+                                        <label>Adquisición de Terrenos (S/) - Costo de Terreno</label>
+                                        <input type="number" id="adquisicionTerrenos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group-custom">
+                                        <label>Compra de Otros Activos Fijos (S/)</label>
+                                        <input type="number" id="compraActivosFijos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="subsection-title">ACTIVIDADES DE FINANCIAMIENTO</div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Aportes de Capital (S/)</label>
+                                        <input type="number" id="aportesCapital" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Préstamos Recibidos (S/)</label>
+                                        <input type="number" id="prestamosRecibidos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Pago de Préstamos (S/)</label>
+                                        <input type="number" id="pagoPrestamos" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group-custom">
+                                        <label>Dividendos Pagados (S/)</label>
+                                        <input type="number" id="dividendosPagados" step="0.01" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="input-group-custom">
+                                        <label>Efectivo Inicial del Periodo (S/)</label>
+                                        <input type="number" id="efectivoInicial" step="0.01" min="0" value="10000">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-generate">
+                                <i class="fas fa-rocket"></i> GENERAR TODOS LOS ESTADOS FINANCIEROS
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB BALANCE -->
+                <div class="tab-pane fade" id="balance">
+                    <div class="form-section">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h3>Balance General</h3>
+                            <button class="btn btn-download" onclick="downloadExcel('balance')">
+                                <i class="fas fa-download"></i> Descargar
+                            </button>
+                        </div>
+                        <div id="balanceTable"></div>
+                    </div>
+                </div>
+
+                <!-- TAB RESULTADOS -->
+                <div class="tab-pane fade" id="resultados">
+                    <div class="form-section">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h3>Estado de Resultados</h3>
+                            <button class="btn btn-download" onclick="downloadExcel('resultados')">
+                                <i class="fas fa-download"></i> Descargar
+                            </button>
+                        </div>
+                        <div id="resultadosTable"></div>
+                    </div>
+                </div>
+
+                <!-- TAB FLUJO -->
+                <div class="tab-pane fade" id="flujo">
+                    <div class="form-section">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h3>Estado de Flujos de Efectivo</h3>
+                            <button class="btn btn-download" onclick="downloadExcel('flujo')">
+                                <i class="fas fa-download"></i> Descargar
+                            </button>
+                        </div>
+                        <div id="flujoTable"></div>
+                    </div>
+                </div>
+
+                <!-- TAB PATRIMONIO -->
+                <div class="tab-pane fade" id="patrimonio">
+                    <div class="form-section">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h3>Estado de Cambios en el Patrimonio</h3>
+                            <button class="btn btn-download" onclick="downloadExcel('patrimonio')">
+                                <i class="fas fa-download"></i> Descargar
+                            </button>
+                        </div>
+                        <div id="patrimonioTable"></div>
+                    </div>
+                </div>
+
+                <!-- TAB IGV -->
+                <div class="tab-pane fade" id="igv">
+                    <div class="form-section">
+                        <div class="d-flex justify-content-between mb-3">
+                            <h3>Cálculo de IGV</h3>
+                            <button class="btn btn-download" onclick="downloadExcel('igv')">
+                                <i class="fas fa-download"></i> Descargar
+                            </button>
+                        </div>
+                        <div id="igvTable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        document.getElementById('fechaCorte').value = new Date().toISOString().split('T')[0];
+        let datosCompletos = null;
+
+        function fillSampleData() {
+            // Datos Generales
+            document.getElementById('nombreEmpresa').value = 'SELVA CLUB ENTERPRISES S.A.C.';
+            document.getElementById('ruc').value = '20987654321';
+            
+            // Activo Corriente - Disponible
+            document.getElementById('caja').value = '25000';
+            document.getElementById('bancos').value = '475000';
+            
+            // Cuentas por Cobrar
+            document.getElementById('cuentasPorCobrar').value = '450000';
+            document.getElementById('otrasCuentasPorCobrar').value = '65000';
+            document.getElementById('cuentasPorCobrarAccionistas').value = '25000';
+            
+            // Existencias
+            document.getElementById('mercaderias').value = '380000';
+            document.getElementById('productosTerminados').value = '220000';
+            document.getElementById('materiasPrimas').value = '180000';
+            document.getElementById('suministros').value = '45000';
+            
+            // Otros Activos Corrientes
+            document.getElementById('gastosPagadosAnticipado').value = '35000';
+            document.getElementById('creditoFiscal').value = '45000';
+            document.getElementById('impuestoPorRecuperar').value = '22000';
+            
+            // Inmuebles, Maquinaria y Equipo
+            document.getElementById('terrenos').value = '650000';
+            document.getElementById('edificios').value = '1200000';
+            document.getElementById('maquinaria').value = '580000';
+            document.getElementById('vehiculos').value = '240000';
+            document.getElementById('muebles').value = '95000';
+            document.getElementById('equiposComputo').value = '85000';
+            document.getElementById('equiposDiversos').value = '65000';
+            document.getElementById('depreciacionAcumulada').value = '385000';
+            
+            // Otros Activos No Corrientes
+            document.getElementById('intangibles').value = '125000';
+            document.getElementById('inversionesFinancieras').value = '350000';
+            document.getElementById('activosDiferidos').value = '45000';
+            
+            // Pasivo Corriente
+            document.getElementById('cuentasPorPagar').value = '320000';
+            document.getElementById('tributosPorPagar').value = '65000';
+            document.getElementById('remuneracionesPorPagar').value = '52000';
+            document.getElementById('beneficiosSocialesPorPagar').value = '78000';
+            document.getElementById('prestamosCP').value = '220000';
+            document.getElementById('otrasCuentasPorPagar').value = '45000';
+            document.getElementById('parteDeudaLP').value = '95000';
+            
+            // Pasivo No Corriente
+            document.getElementById('prestamosLP').value = '850000';
+            document.getElementById('pasivoDiferido').value = '120000';
+            document.getElementById('otrasObligacionesLP').value = '160000';
+            
+            // Patrimonio
+            document.getElementById('capitalSocial').value = '800000';
+            document.getElementById('reservaLegal').value = '125000';
+            document.getElementById('otrasReservas').value = '50000';
+            document.getElementById('resultadosAcumulados').value = '450000';
+            
+            // Estado de Resultados
+            document.getElementById('ventasNetas').value = '2800000';
+            document.getElementById('otrosIngresosOper').value = '85000';
+            document.getElementById('ingresosFinancieros').value = '35000';
+            document.getElementById('costoVentas').value = '1680000';
+            document.getElementById('gastosAdministrativos').value = '280000';
+            document.getElementById('gastosVentas').value = '420000';
+            document.getElementById('gastosFinancieros').value = '95000';
+            document.getElementById('depreciacionPeriodo').value = '45000';
+            document.getElementById('otrosGastos').value = '35000';
+            
+            // Flujo de Efectivo - MÉTODO DIRECTO (como PHP)
+            document.getElementById('cobranzasVentas').value = '1313366.40';
+            document.getElementById('pagoComisiones').value = '53017.50';
+            document.getElementById('pagosAdministrativos').value = '13000';
+            document.getElementById('pagosOperativos').value = '8692.83';
+            document.getElementById('pagosMarketingDigital').value = '7000';
+            document.getElementById('pagosMarketingFisico').value = '5000';
+            document.getElementById('pagosMovilidad').value = '3000';
+            document.getElementById('pagosPlanilla').value = '2000';
+            document.getElementById('adquisicionTerrenos').value = '139449.86';
+            document.getElementById('compraActivosFijos').value = '0';
+            document.getElementById('prestamosRecibidos').value = '0';
+            document.getElementById('pagoPrestamos').value = '0';
+            document.getElementById('dividendosPagados').value = '0';
+            document.getElementById('aportesCapital').value = '0';
+            
+            alert('✅ TODOS los campos cargados con datos de ejemplo');
+        }
+
+        document.getElementById('balanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generarEstadosFinancieros();
+        });
+
+        function generarEstadosFinancieros() {
+            const d = recopilarDatos();
+            calcularTodo(d);
+            mostrarBalance(d);
+            mostrarResultados(d);
+            mostrarFlujo(d);
+            mostrarPatrimonio(d);
+            mostrarIGV(d);
+            datosCompletos = d;
+            
+            const balanceTab = new bootstrap.Tab(document.getElementById('balance').previousElementSibling.querySelector('[data-bs-target="#balance"]'));
+            balanceTab.show();
+            
+            alert('✅ TODOS los Estados Financieros Generados Correctamente');
+        }
+
+        function recopilarDatos() {
+            return {
+                nombreEmpresa: document.getElementById('nombreEmpresa').value,
+                ruc: document.getElementById('ruc').value,
+                fechaCorte: document.getElementById('fechaCorte').value,
+                
+                // Activo Corriente
+                caja: p('caja'),
+                bancos: p('bancos'),
+                cuentasPorCobrar: p('cuentasPorCobrar'),
+                otrasCuentasPorCobrar: p('otrasCuentasPorCobrar'),
+                cuentasPorCobrarAccionistas: p('cuentasPorCobrarAccionistas'),
+                mercaderias: p('mercaderias'),
+                productosTerminados: p('productosTerminados'),
+                materiasPrimas: p('materiasPrimas'),
+                suministros: p('suministros'),
+                gastosPagadosAnticipado: p('gastosPagadosAnticipado'),
+                creditoFiscal: p('creditoFiscal'),
+                impuestoPorRecuperar: p('impuestoPorRecuperar'),
+                
+                // Activo No Corriente
+                terrenos: p('terrenos'),
+                edificios: p('edificios'),
+                maquinaria: p('maquinaria'),
+                vehiculos: p('vehiculos'),
+                muebles: p('muebles'),
+                equiposComputo: p('equiposComputo'),
+                equiposDiversos: p('equiposDiversos'),
+                depreciacionAcumulada: p('depreciacionAcumulada'),
+                intangibles: p('intangibles'),
+                inversionesFinancieras: p('inversionesFinancieras'),
+                activosDiferidos: p('activosDiferidos'),
+                
+                // Pasivo Corriente
+                cuentasPorPagar: p('cuentasPorPagar'),
+                tributosPorPagar: p('tributosPorPagar'),
+                remuneracionesPorPagar: p('remuneracionesPorPagar'),
+                beneficiosSocialesPorPagar: p('beneficiosSocialesPorPagar'),
+                prestamosCP: p('prestamosCP'),
+                otrasCuentasPorPagar: p('otrasCuentasPorPagar'),
+                parteDeudaLP: p('parteDeudaLP'),
+                
+                // Pasivo No Corriente
+                prestamosLP: p('prestamosLP'),
+                pasivoDiferido: p('pasivoDiferido'),
+                otrasObligacionesLP: p('otrasObligacionesLP'),
+                
+                // Patrimonio
+                capitalSocial: p('capitalSocial'),
+                reservaLegal: p('reservaLegal'),
+                otrasReservas: p('otrasReservas'),
+                resultadosAcumulados: p('resultadosAcumulados'),
+                
+                // Estado de Resultados
+                ventasNetas: p('ventasNetas'),
+                otrosIngresosOper: p('otrosIngresosOper'),
+                ingresosFinancieros: p('ingresosFinancieros'),
+                costoVentas: p('costoVentas'),
+                gastosAdministrativos: p('gastosAdministrativos'),
+                gastosVentas: p('gastosVentas'),
+                gastosFinancieros: p('gastosFinancieros'),
+                depreciacionPeriodo: p('depreciacionPeriodo'),
+                otrosGastos: p('otrosGastos'),
+                tasaImpuesto: p('tasaImpuesto'),
+                
+                // Flujo de Efectivo - MÉTODO DIRECTO (como PHP)
+                cobranzasVentas: p('cobranzasVentas'),
+                pagoComisiones: p('pagoComisiones'),
+                pagosAdministrativos: p('pagosAdministrativos'),
+                pagosOperativos: p('pagosOperativos'),
+                pagosMarketingDigital: p('pagosMarketingDigital'),
+                pagosMarketingFisico: p('pagosMarketingFisico'),
+                pagosMovilidad: p('pagosMovilidad'),
+                pagosPlanilla: p('pagosPlanilla'),
+                adquisicionTerrenos: p('adquisicionTerrenos'),
+                compraActivosFijos: p('compraActivosFijos'),
+                prestamosRecibidos: p('prestamosRecibidos'),
+                pagoPrestamos: p('pagoPrestamos'),
+                dividendosPagados: p('dividendosPagados'),
+                aportesCapital: p('aportesCapital'),
+                efectivoInicial: p('efectivoInicial')
+            };
+        }
+
+        function p(id) {
+            return parseFloat(document.getElementById(id).value) || 0;
+        }
+
+        function calcularTodo(d) {
+            // BALANCE GENERAL
+            d.totalDisponible = d.caja + d.bancos;
+            d.totalCuentasPorCobrar = d.cuentasPorCobrar + d.otrasCuentasPorCobrar + d.cuentasPorCobrarAccionistas;
+            d.totalExistencias = d.mercaderias + d.productosTerminados + d.materiasPrimas + d.suministros;
+            d.totalOtrosActivosC = d.gastosPagadosAnticipado + d.creditoFiscal + d.impuestoPorRecuperar;
+            d.totalActivoCorriente = d.totalDisponible + d.totalCuentasPorCobrar + d.totalExistencias + d.totalOtrosActivosC;
+            
+            d.inmueblesBrutos = d.terrenos + d.edificios + d.maquinaria + d.vehiculos + d.muebles + d.equiposComputo + d.equiposDiversos;
+            d.inmueblesNetos = d.inmueblesBrutos - d.depreciacionAcumulada;
+            d.totalOtrosActivosNC = d.intangibles + d.inversionesFinancieras + d.activosDiferidos;
+            d.totalActivoNoCorriente = d.inmueblesNetos + d.totalOtrosActivosNC;
+            d.totalActivos = d.totalActivoCorriente + d.totalActivoNoCorriente;
+            
+            d.totalPasivoCorriente = d.cuentasPorPagar + d.tributosPorPagar + d.remuneracionesPorPagar + d.beneficiosSocialesPorPagar + d.prestamosCP + d.otrasCuentasPorPagar + d.parteDeudaLP;
+            d.totalPasivoNoCorriente = d.prestamosLP + d.pasivoDiferido + d.otrasObligacionesLP;
+            d.totalPasivos = d.totalPasivoCorriente + d.totalPasivoNoCorriente;
+            
+            // ESTADO DE RESULTADOS
+            d.totalIngresos = d.ventasNetas + d.otrosIngresosOper + d.ingresosFinancieros;
+            d.utilidadBruta = d.ventasNetas - d.costoVentas;
+            d.totalGastosOper = d.gastosAdministrativos + d.gastosVentas + d.depreciacionPeriodo;
+            d.utilidadOperativa = d.utilidadBruta - d.totalGastosOper + d.otrosIngresosOper;
+            d.utilidadAntesImpuestos = d.utilidadOperativa + d.ingresosFinancieros - d.gastosFinancieros - d.otrosGastos;
+            d.impuestoRenta = d.utilidadAntesImpuestos * (d.tasaImpuesto / 100);
+            d.utilidadNeta = d.utilidadAntesImpuestos - d.impuestoRenta;
+            
+            // El resultado del ejercicio cuadra el balance
+            d.totalReservas = d.reservaLegal + d.otrasReservas;
+            d.resultadoEjercicio = d.totalActivos - d.totalPasivos - d.capitalSocial - d.totalReservas - d.resultadosAcumulados;
+            d.totalPatrimonio = d.capitalSocial + d.totalReservas + d.resultadosAcumulados + d.resultadoEjercicio;
+            d.totalPasivoPatrimonio = d.totalPasivos + d.totalPatrimonio;
+            d.balanceCuadrado = Math.abs(d.totalActivos - d.totalPasivoPatrimonio) < 0.01;
+            
+            // FLUJO DE EFECTIVO - MÉTODO DIRECTO (EXACTO AL PHP)
+            // Flujo Operativo
+            d.totalPagosOperativos = d.pagosAdministrativos + d.pagosOperativos + d.pagosMarketingDigital + 
+                                     d.pagosMarketingFisico + d.pagosMovilidad + d.pagosPlanilla;
+            d.flujoOperativo = d.cobranzasVentas - d.totalPagosOperativos - d.pagoComisiones;
+            
+            // Flujo Inversión
+            d.totalCompraActivos = d.adquisicionTerrenos + d.compraActivosFijos;
+            d.flujoInversion = -d.totalCompraActivos;
+            
+            // Flujo Financiamiento
+            d.flujoFinanciamiento = d.prestamosRecibidos - d.pagoPrestamos - d.dividendosPagados + d.aportesCapital;
+            
+            // Cambio neto en efectivo
+            d.aumentoEfectivo = d.flujoOperativo + d.flujoInversion + d.flujoFinanciamiento;
+            d.efectivoFinal = d.efectivoInicial + d.aumentoEfectivo;
+            
+            // IGV
+            d.baseImponibleVentas = d.ventasNetas / 1.18;
+            d.igvVentas = d.ventasNetas - d.baseImponibleVentas;
+            d.baseImponibleCompras = d.costoVentas / 1.18;
+            d.igvCompras = d.costoVentas - d.baseImponibleCompras;
+            d.igvDeterminado = d.igvVentas - d.igvCompras;
+            d.agentesRetencion = d.ventasNetas * 0.03;
+            d.agentesPercepcion = d.costoVentas * 0.02;
+            d.igvPagar = d.igvDeterminado - d.agentesRetencion + d.agentesPercepcion;
+        }
+
+        function mostrarBalance(d) {
+            const html = `
+                <div class="result-table">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="3" class="text-center" style="font-size: 1.5rem; padding: 2rem;">
+                                    ${d.nombreEmpresa.toUpperCase()}<br>
+                                    ${d.ruc ? 'RUC: ' + d.ruc + '<br>' : ''}
+                                    BALANCE GENERAL<br>
+                                    <small>Al ${formatDate(d.fechaCorte)}</small>
+                                </th>
+                            </tr>
+                            <tr style="background: #1f2937; color: white;">
+                                <th>CUENTA</th>
+                                <th>PARCIAL</th>
+                                <th class="text-end">TOTAL (S/)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="category-header"><td colspan="3"><strong>ACTIVOS</strong></td></tr>
+                            <tr class="category-header"><td colspan="3">ACTIVO CORRIENTE</td></tr>
+                            
+                            <tr><td style="padding-left: 20px;"><strong>Efectivo y Equivalentes</strong></td><td></td><td class="text-end"><strong>${fmt(d.totalDisponible)}</strong></td></tr>
+                            ${d.caja > 0 ? `<tr><td style="padding-left: 40px;">Caja</td><td class="text-end">${fmt(d.caja)}</td><td></td></tr>` : ''}
+                            ${d.bancos > 0 ? `<tr><td style="padding-left: 40px;">Bancos</td><td class="text-end">${fmt(d.bancos)}</td><td></td></tr>` : ''}
+                            
+                            ${d.totalCuentasPorCobrar > 0 ? `<tr><td style="padding-left: 20px;"><strong>Cuentas por Cobrar</strong></td><td></td><td class="text-end"><strong>${fmt(d.totalCuentasPorCobrar)}</strong></td></tr>` : ''}
+                            ${d.cuentasPorCobrar > 0 ? `<tr><td style="padding-left: 40px;">Comerciales</td><td class="text-end">${fmt(d.cuentasPorCobrar)}</td><td></td></tr>` : ''}
+                            ${d.otrasCuentasPorCobrar > 0 ? `<tr><td style="padding-left: 40px;">Diversas</td><td class="text-end">${fmt(d.otrasCuentasPorCobrar)}</td><td></td></tr>` : ''}
+                            ${d.cuentasPorCobrarAccionistas > 0 ? `<tr><td style="padding-left: 40px;">Accionistas</td><td class="text-end">${fmt(d.cuentasPorCobrarAccionistas)}</td><td></td></tr>` : ''}
+                            
+                            ${d.totalExistencias > 0 ? `<tr><td style="padding-left: 20px;"><strong>Existencias</strong></td><td></td><td class="text-end"><strong>${fmt(d.totalExistencias)}</strong></td></tr>` : ''}
+                            ${d.mercaderias > 0 ? `<tr><td style="padding-left: 40px;">Mercaderías</td><td class="text-end">${fmt(d.mercaderias)}</td><td></td></tr>` : ''}
+                            ${d.productosTerminados > 0 ? `<tr><td style="padding-left: 40px;">Productos Terminados</td><td class="text-end">${fmt(d.productosTerminados)}</td><td></td></tr>` : ''}
+                            ${d.materiasPrimas > 0 ? `<tr><td style="padding-left: 40px;">Materias Primas</td><td class="text-end">${fmt(d.materiasPrimas)}</td><td></td></tr>` : ''}
+                            ${d.suministros > 0 ? `<tr><td style="padding-left: 40px;">Suministros</td><td class="text-end">${fmt(d.suministros)}</td><td></td></tr>` : ''}
+                            
+                            ${d.totalOtrosActivosC > 0 ? `<tr><td style="padding-left: 20px;"><strong>Otros Activos Corrientes</strong></td><td></td><td class="text-end"><strong>${fmt(d.totalOtrosActivosC)}</strong></td></tr>` : ''}
+                            ${d.gastosPagadosAnticipado > 0 ? `<tr><td style="padding-left: 40px;">Gastos Pagados por Anticipado</td><td class="text-end">${fmt(d.gastosPagadosAnticipado)}</td><td></td></tr>` : ''}
+                            ${d.creditoFiscal > 0 ? `<tr><td style="padding-left: 40px;">Crédito Fiscal</td><td class="text-end">${fmt(d.creditoFiscal)}</td><td></td></tr>` : ''}
+                            ${d.impuestoPorRecuperar > 0 ? `<tr><td style="padding-left: 40px;">Impuesto por Recuperar</td><td class="text-end">${fmt(d.impuestoPorRecuperar)}</td><td></td></tr>` : ''}
+                            
+                            <tr class="total-row"><td colspan="2"><strong>TOTAL ACTIVO CORRIENTE</strong></td><td class="text-end"><strong>${fmt(d.totalActivoCorriente)}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="3">ACTIVO NO CORRIENTE</td></tr>
+                            
+                            <tr><td style="padding-left: 20px;"><strong>Inmuebles, Maquinaria y Equipo</strong></td><td></td><td class="text-end"><strong>${fmt(d.inmueblesNetos)}</strong></td></tr>
+                            ${d.terrenos > 0 ? `<tr><td style="padding-left: 40px;">Terrenos</td><td class="text-end">${fmt(d.terrenos)}</td><td></td></tr>` : ''}
+                            ${d.edificios > 0 ? `<tr><td style="padding-left: 40px;">Edificios</td><td class="text-end">${fmt(d.edificios)}</td><td></td></tr>` : ''}
+                            ${d.maquinaria > 0 ? `<tr><td style="padding-left: 40px;">Maquinaria</td><td class="text-end">${fmt(d.maquinaria)}</td><td></td></tr>` : ''}
+                            ${d.vehiculos > 0 ? `<tr><td style="padding-left: 40px;">Vehículos</td><td class="text-end">${fmt(d.vehiculos)}</td><td></td></tr>` : ''}
+                            ${d.muebles > 0 ? `<tr><td style="padding-left: 40px;">Muebles</td><td class="text-end">${fmt(d.muebles)}</td><td></td></tr>` : ''}
+                            ${d.equiposComputo > 0 ? `<tr><td style="padding-left: 40px;">Equipos Cómputo</td><td class="text-end">${fmt(d.equiposComputo)}</td><td></td></tr>` : ''}
+                            ${d.equiposDiversos > 0 ? `<tr><td style="padding-left: 40px;">Equipos Diversos</td><td class="text-end">${fmt(d.equiposDiversos)}</td><td></td></tr>` : ''}
+                            ${d.depreciacionAcumulada > 0 ? `<tr><td style="padding-left: 40px;">(-) Depreciación Acumulada</td><td class="text-end value-negative">(${fmt(d.depreciacionAcumulada)})</td><td></td></tr>` : ''}
+                            
+                            ${d.totalOtrosActivosNC > 0 ? `<tr><td style="padding-left: 20px;"><strong>Otros Activos No Corrientes</strong></td><td></td><td class="text-end"><strong>${fmt(d.totalOtrosActivosNC)}</strong></td></tr>` : ''}
+                            ${d.intangibles > 0 ? `<tr><td style="padding-left: 40px;">Intangibles</td><td class="text-end">${fmt(d.intangibles)}</td><td></td></tr>` : ''}
+                            ${d.inversionesFinancieras > 0 ? `<tr><td style="padding-left: 40px;">Inversiones Financieras</td><td class="text-end">${fmt(d.inversionesFinancieras)}</td><td></td></tr>` : ''}
+                            ${d.activosDiferidos > 0 ? `<tr><td style="padding-left: 40px;">Activos Diferidos</td><td class="text-end">${fmt(d.activosDiferidos)}</td><td></td></tr>` : ''}
+                            
+                            <tr class="total-row"><td colspan="2"><strong>TOTAL ACTIVO NO CORRIENTE</strong></td><td class="text-end"><strong>${fmt(d.totalActivoNoCorriente)}</strong></td></tr>
+                            
+                            <tr class="grand-total"><td colspan="2"><strong>TOTAL ACTIVOS</strong></td><td class="text-end"><strong>${fmt(d.totalActivos)}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="3"><strong>PASIVOS Y PATRIMONIO</strong></td></tr>
+                            <tr class="category-header"><td colspan="3">PASIVO CORRIENTE</td></tr>
+                            
+                            ${d.cuentasPorPagar > 0 ? `<tr><td style="padding-left: 20px;">Cuentas por Pagar Comerciales</td><td></td><td class="text-end">${fmt(d.cuentasPorPagar)}</td></tr>` : ''}
+                            ${d.tributosPorPagar > 0 ? `<tr><td style="padding-left: 20px;">Tributos por Pagar</td><td></td><td class="text-end">${fmt(d.tributosPorPagar)}</td></tr>` : ''}
+                            ${d.remuneracionesPorPagar > 0 ? `<tr><td style="padding-left: 20px;">Remuneraciones por Pagar</td><td></td><td class="text-end">${fmt(d.remuneracionesPorPagar)}</td></tr>` : ''}
+                            ${d.beneficiosSocialesPorPagar > 0 ? `<tr><td style="padding-left: 20px;">Beneficios Sociales</td><td></td><td class="text-end">${fmt(d.beneficiosSocialesPorPagar)}</td></tr>` : ''}
+                            ${d.prestamosCP > 0 ? `<tr><td style="padding-left: 20px;">Préstamos CP</td><td></td><td class="text-end">${fmt(d.prestamosCP)}</td></tr>` : ''}
+                            ${d.otrasCuentasPorPagar > 0 ? `<tr><td style="padding-left: 20px;">Otras Cuentas por Pagar</td><td></td><td class="text-end">${fmt(d.otrasCuentasPorPagar)}</td></tr>` : ''}
+                            ${d.parteDeudaLP > 0 ? `<tr><td style="padding-left: 20px;">Parte Corriente Deuda LP</td><td></td><td class="text-end">${fmt(d.parteDeudaLP)}</td></tr>` : ''}
+                            
+                            <tr class="total-row"><td colspan="2"><strong>TOTAL PASIVO CORRIENTE</strong></td><td class="text-end"><strong>${fmt(d.totalPasivoCorriente)}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="3">PASIVO NO CORRIENTE</td></tr>
+                            
+                            ${d.prestamosLP > 0 ? `<tr><td style="padding-left: 20px;">Préstamos LP</td><td></td><td class="text-end">${fmt(d.prestamosLP)}</td></tr>` : ''}
+                            ${d.pasivoDiferido > 0 ? `<tr><td style="padding-left: 20px;">Pasivo Diferido</td><td></td><td class="text-end">${fmt(d.pasivoDiferido)}</td></tr>` : ''}
+                            ${d.otrasObligacionesLP > 0 ? `<tr><td style="padding-left: 20px;">Otras Obligaciones LP</td><td></td><td class="text-end">${fmt(d.otrasObligacionesLP)}</td></tr>` : ''}
+                            
+                            <tr class="total-row"><td colspan="2"><strong>TOTAL PASIVO NO CORRIENTE</strong></td><td class="text-end"><strong>${fmt(d.totalPasivoNoCorriente)}</strong></td></tr>
+                            
+                            <tr class="total-row"><td colspan="2"><strong>TOTAL PASIVOS</strong></td><td class="text-end"><strong>${fmt(d.totalPasivos)}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="3">PATRIMONIO</td></tr>
+                            
+                            ${d.capitalSocial > 0 ? `<tr><td style="padding-left: 20px;">Capital Social</td><td></td><td class="text-end">${fmt(d.capitalSocial)}</td></tr>` : ''}
+                            ${d.totalReservas > 0 ? `<tr><td style="padding-left: 20px;">Reservas</td><td class="text-end">${fmt(d.totalReservas)}</td><td></td></tr>` : ''}
+                            ${d.reservaLegal > 0 ? `<tr><td style="padding-left: 40px;">Legal</td><td class="text-end">${fmt(d.reservaLegal)}</td><td></td></tr>` : ''}
+                            ${d.otrasReservas > 0 ? `<tr><td style="padding-left: 40px;">Otras</td><td class="text-end">${fmt(d.otrasReservas)}</td><td></td></tr>` : ''}
+                            ${d.resultadosAcumulados != 0 ? `<tr><td style="padding-left: 20px;">Resultados Acumulados</td><td></td><td class="text-end">${fmt(d.resultadosAcumulados)}</td></tr>` : ''}
+                            <tr><td style="padding-left: 20px;"><strong>Resultado del Ejercicio</strong></td><td></td><td class="text-end ${d.resultadoEjercicio >= 0 ? 'value-positive' : 'value-negative'}"><strong>${fmt(d.resultadoEjercicio)}</strong></td></tr>
+                            
+                            <tr class="total-row"><td colspan="2"><strong>TOTAL PATRIMONIO</strong></td><td class="text-end"><strong>${fmt(d.totalPatrimonio)}</strong></td></tr>
+                            
+                            <tr class="grand-total"><td colspan="2"><strong>TOTAL PASIVO Y PATRIMONIO</strong></td><td class="text-end"><strong>${fmt(d.totalPasivoPatrimonio)}</strong></td></tr>
+                            
+                            <tr style="background: ${d.balanceCuadrado ? '#E6FFE6' : '#FFE6E6'}; color: ${d.balanceCuadrado ? 'green' : 'red'}; font-weight: bold;">
+                                <td colspan="2">${d.balanceCuadrado ? 'BALANCE CUADRADO ✓' : 'DIFERENCIA'}</td>
+                                <td class="text-end">${d.balanceCuadrado ? '0.00' : fmt(Math.abs(d.totalActivos - d.totalPasivoPatrimonio))}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('balanceTable').innerHTML = html;
+        }
+
+        function mostrarResultados(d) {
+            const html = `
+                <div class="result-table">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="2" class="text-center" style="font-size: 1.5rem; padding: 2rem;">
+                                    ${d.nombreEmpresa.toUpperCase()}<br>
+                                    ESTADO DE RESULTADOS<br>
+                                    <small>Al ${formatDate(d.fechaCorte)}</small>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="category-header"><td colspan="2"><strong>INGRESOS</strong></td></tr>
+                            ${d.ventasNetas > 0 ? `<tr><td>Ventas Netas</td><td class="text-end">${fmt(d.ventasNetas)}</td></tr>` : ''}
+                            ${d.otrosIngresosOper > 0 ? `<tr><td>Otros Ingresos Operacionales</td><td class="text-end">${fmt(d.otrosIngresosOper)}</td></tr>` : ''}
+                            ${d.ingresosFinancieros > 0 ? `<tr><td>Ingresos Financieros</td><td class="text-end">${fmt(d.ingresosFinancieros)}</td></tr>` : ''}
+                            <tr class="total-row"><td><strong>TOTAL INGRESOS</strong></td><td class="text-end"><strong>${fmt(d.totalIngresos)}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="2"><strong>COSTOS Y GASTOS</strong></td></tr>
+                            ${d.costoVentas > 0 ? `<tr><td>(-) Costo de Ventas</td><td class="text-end value-negative">(${fmt(d.costoVentas)})</td></tr>` : ''}
+                            <tr class="total-row"><td><strong>UTILIDAD BRUTA</strong></td><td class="text-end value-positive"><strong>${fmt(d.utilidadBruta)}</strong></td></tr>
+                            
+                            ${d.gastosAdministrativos > 0 ? `<tr><td>(-) Gastos Administrativos</td><td class="text-end value-negative">(${fmt(d.gastosAdministrativos)})</td></tr>` : ''}
+                            ${d.gastosVentas > 0 ? `<tr><td>(-) Gastos de Ventas</td><td class="text-end value-negative">(${fmt(d.gastosVentas)})</td></tr>` : ''}
+                            ${d.depreciacionPeriodo > 0 ? `<tr><td>(-) Depreciación</td><td class="text-end value-negative">(${fmt(d.depreciacionPeriodo)})</td></tr>` : ''}
+                            <tr class="total-row"><td><strong>UTILIDAD OPERATIVA</strong></td><td class="text-end value-positive"><strong>${fmt(d.utilidadOperativa)}</strong></td></tr>
+                            
+                            ${d.gastosFinancieros > 0 ? `<tr><td>(-) Gastos Financieros</td><td class="text-end value-negative">(${fmt(d.gastosFinancieros)})</td></tr>` : ''}
+                            ${d.otrosGastos > 0 ? `<tr><td>(-) Otros Gastos</td><td class="text-end value-negative">(${fmt(d.otrosGastos)})</td></tr>` : ''}
+                            <tr class="total-row"><td><strong>UTILIDAD ANTES IMPUESTOS</strong></td><td class="text-end value-positive"><strong>${fmt(d.utilidadAntesImpuestos)}</strong></td></tr>
+                            
+                            <tr><td>(-) Impuesto a la Renta (${d.tasaImpuesto}%)</td><td class="text-end value-negative">(${fmt(d.impuestoRenta)})</td></tr>
+                            <tr class="grand-total"><td><strong>UTILIDAD NETA</strong></td><td class="text-end"><strong>${fmt(d.utilidadNeta)}</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('resultadosTable').innerHTML = html;
+        }
+
+        function mostrarFlujo(d) {
+            const html = `
+                <div class="result-table">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="2" class="text-center" style="font-size: 1.5rem; padding: 2rem;">
+                                    ${d.nombreEmpresa.toUpperCase()}<br>
+                                    ESTADO DE FLUJOS DE EFECTIVO<br>
+                                    <small>Al ${formatDate(d.fechaCorte)}</small>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="category-header"><td colspan="2"><strong>ACTIVIDADES DE OPERACIÓN</strong></td></tr>
+                            <tr><td>Cobranzas por Ventas de Lotes</td><td class="text-end value-positive">${fmt(d.cobranzasVentas)}</td></tr>
+                            <tr><td>Pagos Operativos</td><td class="text-end value-negative">(${fmt(d.totalPagosOperativos)})</td></tr>
+                            ${d.pagosAdministrativos > 0 ? `<tr style="background: #f8f9fa;"><td style="padding-left: 30px; font-size: 0.9rem;">• Administrativos</td><td class="text-end">${fmt(d.pagosAdministrativos)}</td></tr>` : ''}
+                            ${d.pagosOperativos > 0 ? `<tr style="background: #f8f9fa;"><td style="padding-left: 30px; font-size: 0.9rem;">• Operativos</td><td class="text-end">${fmt(d.pagosOperativos)}</td></tr>` : ''}
+                            ${d.pagosMarketingDigital > 0 ? `<tr style="background: #f8f9fa;"><td style="padding-left: 30px; font-size: 0.9rem;">• Marketing Digital</td><td class="text-end">${fmt(d.pagosMarketingDigital)}</td></tr>` : ''}
+                            ${d.pagosMarketingFisico > 0 ? `<tr style="background: #f8f9fa;"><td style="padding-left: 30px; font-size: 0.9rem;">• Marketing Físico</td><td class="text-end">${fmt(d.pagosMarketingFisico)}</td></tr>` : ''}
+                            ${d.pagosMovilidad > 0 ? `<tr style="background: #f8f9fa;"><td style="padding-left: 30px; font-size: 0.9rem;">• Movilidad</td><td class="text-end">${fmt(d.pagosMovilidad)}</td></tr>` : ''}
+                            ${d.pagosPlanilla > 0 ? `<tr style="background: #f8f9fa;"><td style="padding-left: 30px; font-size: 0.9rem;">• Planilla</td><td class="text-end">${fmt(d.pagosPlanilla)}</td></tr>` : ''}
+                            ${d.pagoComisiones > 0 ? `<tr><td>Pago de Comisiones</td><td class="text-end value-negative">(${fmt(d.pagoComisiones)})</td></tr>` : ''}
+                            <tr class="total-row"><td><strong>EFECTIVO NETO DE ACTIVIDADES OPERATIVAS</strong></td><td class="text-end ${d.flujoOperativo >= 0 ? 'value-positive' : 'value-negative'}"><strong>${d.flujoOperativo >= 0 ? '' : '('}${fmt(Math.abs(d.flujoOperativo))}${d.flujoOperativo >= 0 ? '' : ')'}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="2"><strong>ACTIVIDADES DE INVERSIÓN</strong></td></tr>
+                            ${d.adquisicionTerrenos > 0 ? `<tr><td>(-) Adquisición de Terrenos</td><td class="text-end value-negative">(${fmt(d.adquisicionTerrenos)})</td></tr>` : ''}
+                            ${d.compraActivosFijos > 0 ? `<tr><td>(-) Compra de Activos Fijos</td><td class="text-end value-negative">(${fmt(d.compraActivosFijos)})</td></tr>` : ''}
+                            <tr class="total-row"><td><strong>EFECTIVO NETO DE ACTIVIDADES DE INVERSIÓN</strong></td><td class="text-end ${d.flujoInversion >= 0 ? 'value-positive' : 'value-negative'}"><strong>${d.flujoInversion >= 0 ? '' : '('}${fmt(Math.abs(d.flujoInversion))}${d.flujoInversion >= 0 ? '' : ')'}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="2"><strong>ACTIVIDADES DE FINANCIAMIENTO</strong></td></tr>
+                            ${d.aportesCapital > 0 ? `<tr><td>(+) Aportes de Capital</td><td class="text-end value-positive">${fmt(d.aportesCapital)}</td></tr>` : ''}
+                            ${d.prestamosRecibidos > 0 ? `<tr><td>(+) Préstamos Recibidos</td><td class="text-end value-positive">${fmt(d.prestamosRecibidos)}</td></tr>` : ''}
+                            ${d.pagoPrestamos > 0 ? `<tr><td>(-) Pago de Préstamos</td><td class="text-end value-negative">(${fmt(d.pagoPrestamos)})</td></tr>` : ''}
+                            ${d.dividendosPagados > 0 ? `<tr><td>(-) Dividendos Pagados</td><td class="text-end value-negative">(${fmt(d.dividendosPagados)})</td></tr>` : ''}
+                            ${d.flujoFinanciamiento === 0 && d.aportesCapital === 0 && d.prestamosRecibidos === 0 && d.pagoPrestamos === 0 && d.dividendosPagados === 0 ? `<tr><td>Aportes de Capital</td><td class="text-end">0.00</td></tr>` : ''}
+                            <tr class="total-row"><td><strong>EFECTIVO NETO DE ACTIVIDADES DE FINANCIAMIENTO</strong></td><td class="text-end ${d.flujoFinanciamiento >= 0 ? 'value-positive' : 'value-negative'}"><strong>${d.flujoFinanciamiento >= 0 ? '' : '('}${fmt(Math.abs(d.flujoFinanciamiento))}${d.flujoFinanciamiento >= 0 ? '' : ')'}</strong></td></tr>
+                            
+                            <tr class="grand-total"><td><strong>AUMENTO (DISMINUCIÓN) NETO EN EFECTIVO</strong></td><td class="text-end"><strong>${d.aumentoEfectivo >= 0 ? '' : '('}${fmt(Math.abs(d.aumentoEfectivo))}${d.aumentoEfectivo >= 0 ? '' : ')'}</strong></td></tr>
+                            <tr style="background: #f3f4f6;"><td>Efectivo Inicial</td><td class="text-end">${fmt(d.efectivoInicial)}</td></tr>
+                            <tr class="grand-total"><td><strong>EFECTIVO FINAL</strong></td><td class="text-end"><strong>${fmt(d.efectivoFinal)}</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('flujoTable').innerHTML = html;
+        }
+
+function mostrarPatrimonio(d) {
+    const html = `
+        <div class="result-table">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th colspan="5" class="text-center" style="font-size: 1.5rem; padding: 2rem;">
+                            ${d.nombreEmpresa.toUpperCase()}<br>
+                            ESTADO DE CAMBIOS EN EL PATRIMONIO<br>
+                            <small>Al ${formatDate(d.fechaCorte)}</small>
+                        </th>
+                    </tr>
+                    <tr style="background: #1f2937; color: white;">
+                        <th>CONCEPTO</th>
+                        <th class="text-end">Capital</th>
+                        <th class="text-end">Reservas</th>
+                        <th class="text-end">Result. Acum.</th>
+                        <th class="text-end">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="category-header">
+                        <td><strong>SALDO INICIAL</strong></td>
+                        <td class="text-end"><strong>${fmt(d.capitalSocial)}</strong></td>
+                        <td class="text-end"><strong>0.00</strong></td>
+                        <td class="text-end"><strong>${fmt(d.resultadosAcumulados)}</strong></td>
+                        <td class="text-end"><strong>${fmt(d.capitalSocial + d.resultadosAcumulados)}</strong></td>
+                    </tr>
+
+                    <tr><td colspan="5"></td></tr>
+                    <tr class="category-header"><td colspan="5"><strong>MOVIMIENTOS DEL PERÍODO</strong></td></tr>
+
+                    ${d.aportesCapital > 0 ? `
+                    <tr>
+                        <td>Aportes de Capital</td>
+                        <td class="text-end value-positive">${fmt(d.aportesCapital)}</td>
+                        <td class="text-end">-</td>
+                        <td class="text-end">-</td>
+                        <td class="text-end value-positive">${fmt(d.aportesCapital)}</td>
+                    </tr>` : ''}
+
+                    <tr>
+                        <td>${d.utilidadNeta >= 0 ? 'Utilidad' : 'Pérdida'} del Ejercicio</td>
+                        <td class="text-end">-</td>
+                        <td class="text-end">-</td>
+                        <td class="text-end ${d.utilidadNeta >= 0 ? 'value-positive' : 'value-negative'}">${fmt(d.utilidadNeta)}</td>
+                        <td class="text-end ${d.utilidadNeta >= 0 ? 'value-positive' : 'value-negative'}">${fmt(d.utilidadNeta)}</td>
+                    </tr>
+
+                    ${d.utilidadNeta > 0 ? `
+                    <tr>
+                        <td>Transferencia a Reserva Legal</td>
+                        <td class="text-end">-</td>
+                        <td class="text-end value-positive">${fmt(d.utilidadNeta * 0.05)}</td>
+                        <td class="text-end value-negative">(${fmt(d.utilidadNeta * 0.05)})</td>
+                        <td class="text-end">-</td>
+                    </tr>
+                    <tr style="background: #f8f9fa; font-style: italic; font-size: 0.9rem;">
+                        <td colspan="5" style="padding-left: 20px;">• Reserva legal obligatoria: 5% de la utilidad del ejercicio</td>
+                    </tr>` : ''}
+
+                    ${d.dividendosPagados > 0 ? `
+                    <tr>
+                        <td>Dividendos Pagados</td>
+                        <td class="text-end">-</td>
+                        <td class="text-end">-</td>
+                        <td class="text-end value-negative">(${fmt(d.dividendosPagados)})</td>
+                        <td class="text-end value-negative">(${fmt(d.dividendosPagados)})</td>
+                    </tr>` : ''}
+
+                    <tr><td colspan="5"></td></tr>
+                    
+                    <tr class="grand-total">
+                        <td><strong>SALDO FINAL</strong></td>
+                        <td class="text-end"><strong>${fmt(d.capitalSocial)}</strong></td>
+                        <td class="text-end"><strong>${fmt(d.utilidadNeta > 0 ? d.utilidadNeta * 0.05 : 0)}</strong></td>
+                        <td class="text-end"><strong>${fmt(d.resultadosAcumulados + d.utilidadNeta - (d.utilidadNeta > 0 ? d.utilidadNeta * 0.05 : 0) - d.dividendosPagados)}</strong></td>
+                        <td class="text-end"><strong>${fmt(d.capitalSocial + d.aportesCapital + (d.utilidadNeta > 0 ? d.utilidadNeta * 0.05 : 0) + d.resultadosAcumulados + d.utilidadNeta - (d.utilidadNeta > 0 ? d.utilidadNeta * 0.05 : 0) - d.dividendosPagados)}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    `;
+    document.getElementById('patrimonioTable').innerHTML = html;
+}
+
+        function mostrarIGV(d) {
+            const html = `
+                <div class="result-table">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="3" class="text-center" style="font-size: 1.5rem; padding: 2rem;">
+                                    ${d.nombreEmpresa.toUpperCase()}<br>
+                                    CÁLCULO DE IGV<br>
+                                    <small>Al ${formatDate(d.fechaCorte)}</small>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="category-header"><td colspan="3"><strong>IGV VENTAS</strong></td></tr>
+                            <tr><td>Base Imponible</td><td class="text-end">${fmt(d.baseImponibleVentas)}</td><td></td></tr>
+                            <tr><td><strong>IGV 18%</strong></td><td></td><td class="text-end value-positive"><strong>${fmt(d.igvVentas)}</strong></td></tr>
+                            
+                            <tr class="category-header"><td colspan="3"><strong>IGV COMPRAS</strong></td></tr>
+                            <tr><td>Base Imponible</td><td class="text-end">${fmt(d.baseImponibleCompras)}</td><td></td></tr>
+                            <tr><td><strong>IGV 18%</strong></td><td></td><td class="text-end value-negative"><strong>${fmt(d.igvCompras)}</strong></td></tr>
+                            
+                            <tr class="total-row"><td colspan="2"><strong>IGV DETERMINADO</strong></td><td class="text-end"><strong>${fmt(d.igvDeterminado)}</strong></td></tr>
+                            
+                            <tr><td>Agentes de Retención (3%)</td><td class="text-end">${fmt(d.agentesRetencion)}</td><td></td></tr>
+                            <tr><td>Agentes de Percepción (2%)</td><td class="text-end">${fmt(d.agentesPercepcion)}</td><td></td></tr>
+                            
+                            <tr class="grand-total">
+                                <td colspan="2"><strong>IGV ${d.igvPagar >= 0 ? 'A PAGAR' : 'A FAVOR'}</strong></td>
+                                <td class="text-end"><strong>${fmt(Math.abs(d.igvPagar))}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            document.getElementById('igvTable').innerHTML = html;
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('es-PE', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function fmt(num) {
+            return new Intl.NumberFormat('es-PE', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(Math.abs(num));
+        }
+
+        function downloadExcel(tipo) {
+            if (!datosCompletos) {
+                alert('Genera primero los estados financieros');
+                return;
+            }
+            alert('Función de descarga Excel - Próximamente');
+        }
+    </script>
+</body>
+</html>

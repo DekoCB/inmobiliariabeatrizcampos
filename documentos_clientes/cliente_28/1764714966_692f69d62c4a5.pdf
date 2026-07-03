@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOLETA DE VENTA ELECTRÓNICA B001-00000030</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-size: 12px;
+            line-height: 1.4;
+            background: #ffffff;
+            padding: 20mm;
+        }
+        
+        .boleta-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            border: 2px solid #0033cc;
+            padding: 10mm;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #0033cc;
+            padding-bottom: 15px;
+        }
+        
+        .logo-section {
+            flex: 0 0 120px;
+        }
+        
+        .logo {
+            width: 100px;
+            height: auto;
+        }
+        
+        .empresa-info {
+            flex: 1;
+            padding: 0 20px;
+        }
+        
+        .empresa-info h1 {
+            color: #0033cc;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .empresa-info h2 {
+            color: #666;
+            font-size: 14px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+        
+        .empresa-info p {
+            color: #333;
+            font-size: 11px;
+            margin: 2px 0;
+        }
+        
+        .comprobante-box {
+            flex: 0 0 150px;
+            border: 3px solid #0033cc;
+            padding: 15px;
+            text-align: center;
+            background: #f8f9ff;
+        }
+        
+        .comprobante-box h3 {
+            color: #0033cc;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .comprobante-box .numero {
+            color: #dc0000;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Cliente */
+        .cliente-section {
+            background: #f0f5ff;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #0033cc;
+        }
+        
+        .cliente-section h3 {
+            color: #0033cc;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .cliente-datos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .dato-item {
+            font-size: 11px;
+        }
+        
+        .dato-item strong {
+            color: #0033cc;
+            display: inline-block;
+            min-width: 100px;
+        }
+        
+        /* Tabla */
+        .detalle-section {
+            margin: 20px 0;
+        }
+        
+        .detalle-section h3 {
+            color: #0033cc;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table thead {
+            background: #0033cc;
+            color: white;
+        }
+        
+        table th {
+            padding: 10px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-size: 11px;
+        }
+        
+        table tbody tr {
+            background: #fafafa;
+        }
+        
+        /* Totales */
+        .totales-section {
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        .totales-section table {
+            margin-left: auto;
+            width: 300px;
+        }
+        
+        .totales-section td {
+            padding: 8px;
+            border: none;
+            text-align: right;
+        }
+        
+        .totales-section .label {
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .totales-section .total-final {
+            background: #0033cc;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        /* Monto en letras */
+        .monto-letras {
+            background: #f5f5f5;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            font-size: 11px;
+        }
+        
+        .monto-letras strong {
+            color: #0033cc;
+        }
+        
+        /* QR y Footer */
+        .footer-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+        }
+        
+        .qr-section {
+            flex: 0 0 120px;
+        }
+        
+        .qr-placeholder {
+            width: 120px;
+            height: 120px;
+            border: 2px solid #0033cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            text-align: center;
+            color: #666;
+            background: #f8f9ff;
+        }
+        
+        .info-adicional {
+            flex: 1;
+            padding-left: 20px;
+            font-size: 10px;
+            color: #666;
+        }
+        
+        .info-adicional h4 {
+            color: #0033cc;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .info-adicional p {
+            margin: 5px 0;
+        }
+        
+        .estado-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #28a745;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            
+            .boleta-container {
+                border: none;
+                box-shadow: none;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        /* Botones de acción */
+        .acciones {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #0033cc;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #002299;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        /* Tipo de operación destacado */
+        .tipo-operacion-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #dc0000;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+
+        .dato-item.destacado {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+        }
+        /* ✅ NUEVO: Estilo para mostrar el asesor */
+.asesor-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #28a745;
+    color: white;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 10px;
+    margin-left: 10px;
+}
+
+/* ✅ MODIFICADO: Permitir imagen QR personalizada */
+.qr-container {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #0033cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9ff;
+    overflow: hidden;
+}
+
+.qr-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+    </style>
+</head>
+<body>
+    <div class="boleta-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                                    <img src="LOGO-LEON.png" alt="Logo" class="logo">
+                            </div>
+            
+            <div class="empresa-info">
+                <h1>LEONGRUP S.A.C.</h1>
+                <h2>LEON INMOBILIARIA</h2>
+                <p><strong>RUC:</strong> 20612278611</p>
+                <p>BAR. BARRIO LA LIBERTAD - PARAJE HUERTA 01</p>
+                <p>SICAYA - HUANCAYO - JUNIN</p>
+                <p>Cel: 967465566 - 908842976</p>
+            </div>
+            
+            <div class="comprobante-box">
+                <h3>BOLETA DE VENTA ELECTRÓNICA</h3>
+                <div class="numero">B001-00000030</div>
+            </div>
+        </div>
+        
+        <!-- Datos del Cliente -->
+        <div class="cliente-section">
+            <h3>DATOS DEL CLIENTE</h3>
+            <div class="cliente-datos">
+                                    <!-- DATOS PARA BOLETA -->
+                    <div class="dato-item">
+                        <strong>Señor(es):</strong>
+                        JOSEFA ISABEL BABILONIA DELGADO                    </div>
+                    <div class="dato-item">
+                        <strong>DNI:</strong>
+                        44558785                    </div>
+                    <div class="dato-item">
+                        <strong>Dirección:</strong>
+                        PSJ. SANTA TERESA N°281 - HUANCAYO                    </div>
+                                
+                <div class="dato-item">
+                    <strong>Fecha Emisión:</strong>
+                    02/12/2025                </div>
+                <!-- ✅ NUEVO: Mostrar asesor -->
+<div class="dato-item">
+    <strong>Asesor:</strong>
+    JORGE    <span class="asesor-badge">👤 RESPONSABLE</span>
+</div>
+                
+                                <div class="dato-item" style="grid-column: 1 / -1;">
+                    <strong>Tipo de Operación:</strong>
+                    <span style="color: #dc0000; font-weight: bold;">OPERACIÓN EXONERADA</span>
+                </div>
+                            </div>
+        </div>
+        
+        <!-- Detalle del Servicio -->
+        <div class="detalle-section">
+            <h3>DETALLE DEL SERVICIO</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CANT.</th>
+                        <th>CÓDIGO</th>
+                        <th>DESCRIPCIÓN</th>
+                        <th>P. UNIT.</th>
+                        <th>TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>SRV001</td>
+                        <td>CUOTA MENSUAL - LOTE F-15</td>
+                        <td>S/ 1,400.00</td>
+                        <td>S/ 1,400.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Totales -->
+        <div class="totales-section">
+            <table>
+                                    <!-- EXONERADO -->
+                    <tr>
+                        <td class="label">OP. EXONERADA:</td>
+                        <td>S/ 1,400.00</td>
+                    </tr>
+                    <tr>
+                        <td class="label">IGV (18%):</td>
+                        <td>S/ 0.00</td>
+                    </tr>
+                                
+                <tr class="total-final">
+                    <td>IMPORTE TOTAL:</td>
+                    <td>S/ 1,400.00</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Monto en Letras -->
+        <div class="monto-letras">
+            <strong>SON:</strong> MIL CUATROCIENTOS CON 00/100 SOLES        </div>
+        
+        <!-- Footer con QR e Información -->
+        <div class="footer-section">
+           <div class="qr-section">
+    <div class="qr-container">
+                    <img src="qr-reserva.png" alt="Código QR">
+            </div>
+</div>
+            
+           <div class="info-adicional">
+    <h4>REPRESENTACIÓN IMPRESA DE LA BOLETA ELECTRÓNICA</h4>
+    <p>Autorizado mediante Resolución de Superintendencia N° 097-2012/SUNAT</p>
+    <p>Consulte su comprobante en: www.sunat.gob.pe</p>
+        
+    <!-- ✅ NUEVO: Cláusulas y Derechos -->
+    <p style="margin-top: 10px; font-size: 9px; color: #666; line-height: 1.4;">
+        <strong>CLÁUSULAS IMPORTANTES:</strong><br>
+        • El cliente acepta los términos y condiciones establecidos en el contrato de compraventa y/o plazos.<br>
+        • Los pagos realizados son no reembolsables una vez iniciado el proceso de escrituración.<br>
+        • El comprobante es válido para fines contables y tributarios.<br>
+        • Conserve este documento como respaldo de su transacción.
+    </p>
+    
+    <p style="font-size: 9px; color: #666; line-height: 1.4;">
+        <strong>DERECHOS DEL CONSUMIDOR:</strong><br>
+        • Derecho a recibir información clara y oportuna sobre su compra.<br>
+        • Derecho a reclamar por defectos o vicios ocultos según Ley N° 29571.<br>
+        • Para consultas o reclamos, contactar a: administracion@leongrup.com
+    </p>
+    
+    <p>
+        <span class="estado-badge">
+            Estado SUNAT: PROCESADO        </span>
+    </p>
+    <p style="margin-top: 15px; font-size: 9px; color: #999;">
+        Sistema de Cobranza León Inmobiliaria - Generado: 02/12/2025 20:55:46    </p>
+</div>
+        </div>
+    </div>
+    
+<!-- Botones de Acción (No se imprimen) -->
+    <div class="acciones no-print">
+        <button onclick="window.print()" class="btn btn-primary">
+            🖨️ Imprimir / Guardar PDF
+        </button>
+        
+                
+        <a href="https://wa.me/51902415769?text=🧾 *BOLETA ELECTRÓNICA*%0A%0A📋 Número: *B001-00000030*%0A👤 Cliente: JOSEFA ISABEL BABILONIA DELGADO%0A💰 Monto: S/ 1,400.00%0A%0A🔗 Ver comprobante:%0Ahttps://leongrupsistema.com/boletacobranzaselva.php?id=7%0A%0A_León Inmobiliaria - LEONGRUP S.A.C._" target="_blank" class="btn btn-success">
+            <i class="bi bi-whatsapp"></i> 📱 Enviar por WhatsApp
+        </a>
+        
+        <a href="selvacobranza.php" class="btn btn-secondary">
+            ← Volver a Cobranza
+        </a>
+        
+        <a href="boletacobranzaselva.php" class="btn btn-info">
+            📄 Ver Todos los Comprobantes
+        </a>
+    </div>
+</body>
+</html>

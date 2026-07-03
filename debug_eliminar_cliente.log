@@ -1,0 +1,1187 @@
+2025-05-11 18:41:45: ID recibido: 94521456
+2025-05-11 18:41:45: Columna de ID primario: id
+2025-05-11 18:41:45: Cliente no encontrado por ID, intentando con DNI
+2025-05-11 18:41:45: Cliente encontrado por DNI - ID: 190, DNI: 94521456
+2025-05-11 18:41:45: Ingresos encontrados para eliminar: 1
+2025-05-11 18:41:45: Ingresos eliminados por cliente_lote_id: 1
+2025-05-11 18:41:45: Ingresos eliminados por cliente_dni: 0
+2025-05-11 18:41:45: Ingresos restantes después de eliminar: 0
+2025-05-11 18:41:45: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 1 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 1 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-11 18:49:56: ID recibido: 60981370
+2025-05-11 18:49:56: Columna de ID primario: id
+2025-05-11 18:49:56: Cliente no encontrado por ID, intentando con DNI
+2025-05-11 18:49:56: Cliente encontrado por DNI - ID: 191, DNI: 60981370
+2025-05-11 18:49:56: Ingresos encontrados para eliminar: 17
+2025-05-11 18:49:56: Ingresos eliminados por cliente_lote_id: 0
+2025-05-11 18:49:56: Ingresos eliminados por cliente_dni: 17
+2025-05-11 18:49:56: Ingresos restantes después de eliminar: 0
+2025-05-11 18:49:56: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 17 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 17 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 17 | Ingresos restantes: 0
+2025-05-11 18:51:39: ID recibido: 60981370
+2025-05-11 18:51:39: Columna de ID primario: id
+2025-05-11 18:51:39: Cliente no encontrado por ID, intentando con DNI
+2025-05-11 18:51:39: Cliente encontrado por DNI - ID: 192, DNI: 60981370
+2025-05-11 18:51:39: Ingresos encontrados para eliminar: 19
+2025-05-11 18:51:39: Ingresos eliminados por cliente_lote_id: 1
+2025-05-11 18:51:39: Ingresos eliminados por cliente_dni: 18
+2025-05-11 18:51:39: Ingresos restantes después de eliminar: 0
+2025-05-11 18:51:39: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 19 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 19 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 18 | Ingresos restantes: 0
+2025-05-11 18:59:03: ID recibido: 51515151
+2025-05-11 18:59:03: Lote ID: No especificado
+2025-05-11 18:59:03: Solo lote: No
+2025-05-11 18:59:03: Columna de ID primario: id
+2025-05-11 18:59:03: Cliente no encontrado por ID, intentando con DNI
+2025-05-11 18:59:03: Cliente encontrado por DNI - ID: 193, DNI: 51515151, Manzana: D, Lote: 5
+2025-05-11 18:59:03: Ingresos encontrados para este lote específico: 1
+2025-05-11 18:59:03: Ingresos eliminados por cliente_lote_id: 1
+2025-05-11 18:59:03: Ingresos eliminados por cliente_dni del mismo lote: 0
+2025-05-11 18:59:03: Ingresos restantes para este lote después de eliminar: 0
+2025-05-11 18:59:03: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 1 registro(s) de ingresos asociados a su lote Mz D Lt 5 - Detalles: Ingresos para este lote: 1 | Ingresos por lote eliminados: 1 | Ingresos por DNI para este lote eliminados: 0 | Ingresos restantes para este lote: 0
+2025-05-11 19:05:45: ID recibido: 91846234
+2025-05-11 19:05:45: Lote ID: No especificado
+2025-05-11 19:05:45: Solo lote: No
+2025-05-11 19:05:45: Columna de ID primario: id
+2025-05-11 19:05:45: Cliente no encontrado por ID, intentando con DNI
+2025-05-11 19:05:45: Cliente encontrado por DNI - ID: 194, DNI: 91846234, Manzana: D, Lote: 7
+2025-05-11 19:05:45: Ingresos encontrados para este lote específico: 0
+2025-05-11 19:05:45: Ingresos eliminados por cliente_lote_id: 0
+2025-05-11 19:05:45: Ingresos eliminados por cliente_dni del mismo lote: 0
+2025-05-11 19:05:45: Ingresos restantes para este lote después de eliminar: 0
+2025-05-11 19:05:45: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos para este lote: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI para este lote eliminados: 0 | Ingresos restantes para este lote: 0
+2025-05-11 19:26:47: ID recibido: 60981370
+2025-05-11 19:26:47: Columna de ID primario: id
+2025-05-11 19:26:47: Cliente no encontrado por ID, intentando con DNI
+2025-05-11 19:26:47: Cliente encontrado por DNI - ID: 195, DNI: 60981370
+2025-05-11 19:26:47: Ingresos encontrados para eliminar: 19
+2025-05-11 19:26:47: Ingresos eliminados por cliente_lote_id: 0
+2025-05-11 19:26:47: Ingresos eliminados por cliente_dni: 19
+2025-05-11 19:26:47: Ingresos restantes después de eliminar: 0
+2025-05-11 19:26:47: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 19 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 19 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 19 | Ingresos restantes: 0
+2025-05-14 18:17:16: ID recibido: 979844454
+2025-05-14 18:17:16: Columna de ID primario: id
+2025-05-14 18:17:16: Cliente no encontrado por ID, intentando con DNI
+2025-05-14 18:17:16: Cliente encontrado por DNI - ID: 218, DNI: 979844454
+2025-05-14 18:17:16: Ingresos encontrados para eliminar: 0
+2025-05-14 18:17:16: Ingresos eliminados por cliente_lote_id: 0
+2025-05-14 18:17:16: Ingresos eliminados por cliente_dni: 0
+2025-05-14 18:17:16: Ingresos restantes después de eliminar: 0
+2025-05-14 18:17:16: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 05:42:42: ID recibido: A587
+2025-05-19 05:42:42: Columna de ID primario: id
+2025-05-19 05:42:42: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 05:49:05: ID recibido: A587
+2025-05-19 05:49:05: Columna de ID primario: id
+2025-05-19 05:49:05: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:33:41: ID recibido: 60981370
+2025-05-19 16:33:41: Columna de ID primario: id
+2025-05-19 16:33:41: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:33:41: Cliente encontrado por DNI - ID: 226, DNI: 60981370
+2025-05-19 16:33:41: Ingresos encontrados para eliminar: 0
+2025-05-19 16:33:41: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:33:41: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:33:41: Ingresos restantes después de eliminar: 0
+2025-05-19 16:33:41: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:33:51: ID recibido: 60981370
+2025-05-19 16:33:51: Columna de ID primario: id
+2025-05-19 16:33:51: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:33:51: Cliente encontrado por DNI - ID: 227, DNI: 60981370
+2025-05-19 16:33:51: Ingresos encontrados para eliminar: 0
+2025-05-19 16:33:51: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:33:51: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:33:51: Ingresos restantes después de eliminar: 0
+2025-05-19 16:33:51: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:33:59: ID recibido: 121214
+2025-05-19 16:33:59: Columna de ID primario: id
+2025-05-19 16:33:59: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:33:59: Cliente encontrado por DNI - ID: 236, DNI: 121214
+2025-05-19 16:33:59: Ingresos encontrados para eliminar: 0
+2025-05-19 16:33:59: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:33:59: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:33:59: Ingresos restantes después de eliminar: 0
+2025-05-19 16:33:59: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:34:06: ID recibido: 121214
+2025-05-19 16:34:06: Columna de ID primario: id
+2025-05-19 16:34:06: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:34:06: Cliente encontrado por DNI - ID: 237, DNI: 121214
+2025-05-19 16:34:06: Ingresos encontrados para eliminar: 0
+2025-05-19 16:34:06: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:34:06: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:34:06: Ingresos restantes después de eliminar: 0
+2025-05-19 16:34:06: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:34:11: ID recibido: 60981370
+2025-05-19 16:34:11: Columna de ID primario: id
+2025-05-19 16:34:11: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:34:11: Cliente encontrado por DNI - ID: 228, DNI: 60981370
+2025-05-19 16:34:11: Ingresos encontrados para eliminar: 0
+2025-05-19 16:34:11: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:34:11: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:34:11: Ingresos restantes después de eliminar: 0
+2025-05-19 16:34:11: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:34:21: ID recibido: 121212
+2025-05-19 16:34:21: Columna de ID primario: id
+2025-05-19 16:34:21: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:34:21: Cliente encontrado por DNI - ID: 229, DNI: 121212
+2025-05-19 16:34:21: Ingresos encontrados para eliminar: 0
+2025-05-19 16:34:21: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:34:21: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:34:21: Ingresos restantes después de eliminar: 0
+2025-05-19 16:34:21: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:34:28: ID recibido: 100
+2025-05-19 16:34:28: Columna de ID primario: id
+2025-05-19 16:34:28: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:34:28: Cliente encontrado por DNI - ID: 230, DNI: 100
+2025-05-19 16:34:28: Ingresos encontrados para eliminar: 0
+2025-05-19 16:34:28: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:34:28: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:34:28: Ingresos restantes después de eliminar: 0
+2025-05-19 16:34:28: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:34:41: ID recibido: 505010
+2025-05-19 16:34:41: Columna de ID primario: id
+2025-05-19 16:34:41: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:34:41: Cliente encontrado por DNI - ID: 232, DNI: 505010
+2025-05-19 16:34:41: Ingresos encontrados para eliminar: 0
+2025-05-19 16:34:41: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:34:41: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:34:41: Ingresos restantes después de eliminar: 0
+2025-05-19 16:34:41: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:34:47: ID recibido: 60981370
+2025-05-19 16:34:47: Columna de ID primario: id
+2025-05-19 16:34:47: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:34:47: Cliente encontrado por DNI - ID: 231, DNI: 60981370
+2025-05-19 16:34:47: Ingresos encontrados para eliminar: 0
+2025-05-19 16:34:47: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:34:47: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:34:47: Ingresos restantes después de eliminar: 0
+2025-05-19 16:34:47: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:34:54: ID recibido: 2121
+2025-05-19 16:34:54: Columna de ID primario: id
+2025-05-19 16:34:54: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:34:54: Cliente encontrado por DNI - ID: 233, DNI: 2121
+2025-05-19 16:34:54: Ingresos encontrados para eliminar: 0
+2025-05-19 16:34:54: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:34:54: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:34:54: Ingresos restantes después de eliminar: 0
+2025-05-19 16:34:54: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:35:00: ID recibido: 2121
+2025-05-19 16:35:00: Columna de ID primario: id
+2025-05-19 16:35:00: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:35:09: ID recibido: 50000
+2025-05-19 16:35:09: Columna de ID primario: id
+2025-05-19 16:35:09: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:35:09: Cliente encontrado por DNI - ID: 234, DNI: 50000
+2025-05-19 16:35:09: Ingresos encontrados para eliminar: 0
+2025-05-19 16:35:09: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:35:09: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:35:09: Ingresos restantes después de eliminar: 0
+2025-05-19 16:35:09: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:35:15: ID recibido: 50000
+2025-05-19 16:35:15: Columna de ID primario: id
+2025-05-19 16:35:15: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:35:15: Cliente encontrado por DNI - ID: 235, DNI: 50000
+2025-05-19 16:35:15: Ingresos encontrados para eliminar: 0
+2025-05-19 16:35:15: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:35:15: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:35:15: Ingresos restantes después de eliminar: 0
+2025-05-19 16:35:15: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:35:20: ID recibido: 121214
+2025-05-19 16:35:20: Columna de ID primario: id
+2025-05-19 16:35:20: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:35:20: Cliente encontrado por DNI - ID: 238, DNI: 121214
+2025-05-19 16:35:20: Ingresos encontrados para eliminar: 0
+2025-05-19 16:35:20: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:35:20: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:35:20: Ingresos restantes después de eliminar: 0
+2025-05-19 16:35:20: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:35:25: ID recibido: 787874
+2025-05-19 16:35:25: Columna de ID primario: id
+2025-05-19 16:35:25: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:35:25: Cliente encontrado por DNI - ID: 239, DNI: 787874
+2025-05-19 16:35:25: Ingresos encontrados para eliminar: 0
+2025-05-19 16:35:25: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:35:25: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:35:25: Ingresos restantes después de eliminar: 0
+2025-05-19 16:35:25: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:35:30: ID recibido: 141
+2025-05-19 16:35:30: Columna de ID primario: id
+2025-05-19 16:35:30: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:35:30: Cliente encontrado por DNI - ID: 240, DNI: 141
+2025-05-19 16:35:30: Ingresos encontrados para eliminar: 0
+2025-05-19 16:35:30: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:35:30: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:35:30: Ingresos restantes después de eliminar: 0
+2025-05-19 16:35:30: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:49:35: ID recibido: 60981370
+2025-05-19 16:49:35: Columna de ID primario: id
+2025-05-19 16:49:35: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:54:56: ID recibido: 62612
+2025-05-19 16:54:56: Columna de ID primario: id
+2025-05-19 16:54:56: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:54:56: Cliente encontrado por DNI - ID: 44, DNI: 62612
+2025-05-19 16:54:56: Ingresos encontrados para eliminar: 0
+2025-05-19 16:54:56: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:54:56: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:54:56: Ingresos restantes después de eliminar: 0
+2025-05-19 16:54:56: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:03: ID recibido: 2000
+2025-05-19 16:55:03: Columna de ID primario: id
+2025-05-19 16:55:03: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:03: Cliente encontrado por DNI - ID: 45, DNI: 2000
+2025-05-19 16:55:03: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:03: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:03: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:03: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:03: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:09: ID recibido: 23231
+2025-05-19 16:55:09: Columna de ID primario: id
+2025-05-19 16:55:09: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:09: Cliente encontrado por DNI - ID: 46, DNI: 23231
+2025-05-19 16:55:09: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:09: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:09: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:09: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:09: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:17: ID recibido: 23231
+2025-05-19 16:55:17: Columna de ID primario: id
+2025-05-19 16:55:17: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:17: Cliente encontrado por DNI - ID: 47, DNI: 23231
+2025-05-19 16:55:17: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:17: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:17: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:17: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:17: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:23: ID recibido: 123132123
+2025-05-19 16:55:23: Columna de ID primario: id
+2025-05-19 16:55:23: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:23: Cliente encontrado por DNI - ID: 52, DNI: 123132123
+2025-05-19 16:55:23: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:23: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:23: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:23: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:23: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:28: ID recibido: 1661
+2025-05-19 16:55:28: Columna de ID primario: id
+2025-05-19 16:55:28: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:28: Cliente encontrado por DNI - ID: 48, DNI: 1661
+2025-05-19 16:55:28: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:28: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:28: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:28: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:28: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:33: ID recibido: 404040
+2025-05-19 16:55:33: Columna de ID primario: id
+2025-05-19 16:55:33: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:33: Cliente encontrado por DNI - ID: 49, DNI: 404040
+2025-05-19 16:55:33: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:33: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:33: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:33: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:33: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:41: ID recibido: 1121
+2025-05-19 16:55:41: Columna de ID primario: id
+2025-05-19 16:55:41: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:41: Cliente encontrado por DNI - ID: 50, DNI: 1121
+2025-05-19 16:55:41: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:41: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:41: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:41: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:41: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:50: ID recibido: 1121
+2025-05-19 16:55:50: Columna de ID primario: id
+2025-05-19 16:55:50: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:50: Cliente encontrado por DNI - ID: 51, DNI: 1121
+2025-05-19 16:55:50: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:50: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:50: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:50: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:50: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:55:56: ID recibido: 123132123
+2025-05-19 16:55:56: Columna de ID primario: id
+2025-05-19 16:55:56: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:55:56: Cliente encontrado por DNI - ID: 53, DNI: 123132123
+2025-05-19 16:55:56: Ingresos encontrados para eliminar: 0
+2025-05-19 16:55:56: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:55:56: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:55:56: Ingresos restantes después de eliminar: 0
+2025-05-19 16:55:56: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-19 16:56:01: ID recibido: 123132123
+2025-05-19 16:56:01: Columna de ID primario: id
+2025-05-19 16:56:01: Cliente no encontrado por ID, intentando con DNI
+2025-05-19 16:56:01: Cliente encontrado por DNI - ID: 54, DNI: 123132123
+2025-05-19 16:56:01: Ingresos encontrados para eliminar: 0
+2025-05-19 16:56:01: Ingresos eliminados por cliente_lote_id: 0
+2025-05-19 16:56:01: Ingresos eliminados por cliente_dni: 0
+2025-05-19 16:56:01: Ingresos restantes después de eliminar: 0
+2025-05-19 16:56:01: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-22 18:48:03: ID recibido: 20068032
+2025-05-22 18:48:03: Columna de ID primario: id
+2025-05-22 18:48:03: Cliente no encontrado por ID, intentando con DNI
+2025-05-22 18:48:03: Cliente encontrado por DNI - ID: 246, DNI: 20068032
+2025-05-22 18:48:03: Ingresos encontrados para eliminar: 3
+2025-05-22 18:48:03: Ingresos eliminados por cliente_lote_id: 1
+2025-05-22 18:48:03: Ingresos eliminados por cliente_dni: 2
+2025-05-22 18:48:03: Ingresos restantes después de eliminar: 0
+2025-05-22 18:48:03: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 3 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 3 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 2 | Ingresos restantes: 0
+2025-05-22 18:48:39: ID recibido: 70419496
+2025-05-22 18:48:39: Columna de ID primario: id
+2025-05-22 18:48:39: Cliente no encontrado por ID, intentando con DNI
+2025-05-22 18:48:39: Cliente encontrado por DNI - ID: 241, DNI: 70419496
+2025-05-22 18:48:39: Ingresos encontrados para eliminar: 1
+2025-05-22 18:48:39: Ingresos eliminados por cliente_lote_id: 0
+2025-05-22 18:48:39: Ingresos eliminados por cliente_dni: 1
+2025-05-22 18:48:39: Ingresos restantes después de eliminar: 0
+2025-05-22 18:48:39: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 1 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 1 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 1 | Ingresos restantes: 0
+2025-05-22 18:48:52: ID recibido: 22289639
+2025-05-22 18:48:52: Columna de ID primario: id
+2025-05-22 18:48:52: Cliente no encontrado por ID, intentando con DNI
+2025-05-22 18:48:52: Cliente encontrado por DNI - ID: 242, DNI: 22289639
+2025-05-22 18:48:52: Ingresos encontrados para eliminar: 3
+2025-05-22 18:48:52: Ingresos eliminados por cliente_lote_id: 0
+2025-05-22 18:48:52: Ingresos eliminados por cliente_dni: 3
+2025-05-22 18:48:52: Ingresos restantes después de eliminar: 0
+2025-05-22 18:48:52: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 3 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 3 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 3 | Ingresos restantes: 0
+2025-05-22 18:49:32: ID recibido: 22289639
+2025-05-22 18:49:32: Columna de ID primario: id
+2025-05-22 18:49:32: Cliente no encontrado por ID, intentando con DNI
+2025-05-22 18:49:32: Cliente encontrado por DNI - ID: 243, DNI: 22289639
+2025-05-22 18:49:32: Ingresos encontrados para eliminar: 0
+2025-05-22 18:49:32: Ingresos eliminados por cliente_lote_id: 0
+2025-05-22 18:49:32: Ingresos eliminados por cliente_dni: 0
+2025-05-22 18:49:32: Ingresos restantes después de eliminar: 0
+2025-05-22 18:49:32: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-22 18:49:38: ID recibido: 22289639
+2025-05-22 18:49:38: Columna de ID primario: id
+2025-05-22 18:49:38: Cliente no encontrado por ID, intentando con DNI
+2025-05-22 18:49:38: Cliente encontrado por DNI - ID: 244, DNI: 22289639
+2025-05-22 18:49:38: Ingresos encontrados para eliminar: 0
+2025-05-22 18:49:38: Ingresos eliminados por cliente_lote_id: 0
+2025-05-22 18:49:38: Ingresos eliminados por cliente_dni: 0
+2025-05-22 18:49:38: Ingresos restantes después de eliminar: 0
+2025-05-22 18:49:38: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 17:58:06: ID recibido: 23254577
+2025-05-25 17:58:06: Columna de ID primario: id
+2025-05-25 17:58:06: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 17:58:06: Cliente encontrado por DNI - ID: 252, DNI: 23254577
+2025-05-25 17:58:06: Ingresos encontrados para eliminar: 1
+2025-05-25 17:58:06: Ingresos eliminados por cliente_lote_id: 1
+2025-05-25 17:58:06: Ingresos eliminados por cliente_dni: 0
+2025-05-25 17:58:06: Ingresos restantes después de eliminar: 0
+2025-05-25 17:58:06: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 1 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 1 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 17:58:12: ID recibido: 51515151
+2025-05-25 17:58:12: Columna de ID primario: id
+2025-05-25 17:58:12: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 17:58:12: Cliente encontrado por DNI - ID: 260, DNI: 51515151
+2025-05-25 17:58:12: Ingresos encontrados para eliminar: 0
+2025-05-25 17:58:12: Ingresos eliminados por cliente_lote_id: 0
+2025-05-25 17:58:12: Ingresos eliminados por cliente_dni: 0
+2025-05-25 17:58:12: Ingresos restantes después de eliminar: 0
+2025-05-25 17:58:12: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:00:14: ID recibido: 60981370
+2025-05-25 18:00:14: Columna de ID primario: id
+2025-05-25 18:00:14: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:00:14: Cliente encontrado por DNI - ID: 261, DNI: 60981370
+2025-05-25 18:00:14: Ingresos encontrados para eliminar: 2
+2025-05-25 18:00:14: Ingresos eliminados por cliente_lote_id: 2
+2025-05-25 18:00:14: Ingresos eliminados por cliente_dni: 0
+2025-05-25 18:00:14: Ingresos restantes después de eliminar: 0
+2025-05-25 18:00:14: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 2 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 2 | Ingresos por lote eliminados: 2 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:00:41: ID recibido: 60981379
+2025-05-25 18:00:41: Columna de ID primario: id
+2025-05-25 18:00:41: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:00:41: Cliente encontrado por DNI - ID: 259, DNI: 60981379
+2025-05-25 18:00:41: Ingresos encontrados para eliminar: 1
+2025-05-25 18:00:41: Ingresos eliminados por cliente_lote_id: 1
+2025-05-25 18:00:41: Ingresos eliminados por cliente_dni: 0
+2025-05-25 18:00:41: Ingresos restantes después de eliminar: 0
+2025-05-25 18:00:41: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 1 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 1 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:00:46: ID recibido: 20068032
+2025-05-25 18:00:46: Columna de ID primario: id
+2025-05-25 18:00:46: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:00:46: Cliente encontrado por DNI - ID: 253, DNI: 20068032
+2025-05-25 18:00:46: Ingresos encontrados para eliminar: 7
+2025-05-25 18:00:46: Ingresos eliminados por cliente_lote_id: 1
+2025-05-25 18:00:46: Ingresos eliminados por cliente_dni: 6
+2025-05-25 18:00:46: Ingresos restantes después de eliminar: 0
+2025-05-25 18:00:46: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 7 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 7 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 6 | Ingresos restantes: 0
+2025-05-25 18:00:51: ID recibido: 20068032
+2025-05-25 18:00:51: Columna de ID primario: id
+2025-05-25 18:00:51: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:00:51: Cliente encontrado por DNI - ID: 254, DNI: 20068032
+2025-05-25 18:00:52: Ingresos encontrados para eliminar: 0
+2025-05-25 18:00:52: Ingresos eliminados por cliente_lote_id: 0
+2025-05-25 18:00:52: Ingresos eliminados por cliente_dni: 0
+2025-05-25 18:00:52: Ingresos restantes después de eliminar: 0
+2025-05-25 18:00:52: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:00:56: ID recibido: 20068032
+2025-05-25 18:00:56: Columna de ID primario: id
+2025-05-25 18:00:56: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:00:56: Cliente encontrado por DNI - ID: 255, DNI: 20068032
+2025-05-25 18:00:56: Ingresos encontrados para eliminar: 0
+2025-05-25 18:00:56: Ingresos eliminados por cliente_lote_id: 0
+2025-05-25 18:00:56: Ingresos eliminados por cliente_dni: 0
+2025-05-25 18:00:56: Ingresos restantes después de eliminar: 0
+2025-05-25 18:00:56: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:01:03: ID recibido: 20068032
+2025-05-25 18:01:03: Columna de ID primario: id
+2025-05-25 18:01:03: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:01:03: Cliente encontrado por DNI - ID: 256, DNI: 20068032
+2025-05-25 18:01:03: Ingresos encontrados para eliminar: 0
+2025-05-25 18:01:03: Ingresos eliminados por cliente_lote_id: 0
+2025-05-25 18:01:03: Ingresos eliminados por cliente_dni: 0
+2025-05-25 18:01:03: Ingresos restantes después de eliminar: 0
+2025-05-25 18:01:03: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:01:08: ID recibido: 20068032
+2025-05-25 18:01:08: Columna de ID primario: id
+2025-05-25 18:01:08: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:01:08: Cliente encontrado por DNI - ID: 257, DNI: 20068032
+2025-05-25 18:01:08: Ingresos encontrados para eliminar: 0
+2025-05-25 18:01:08: Ingresos eliminados por cliente_lote_id: 0
+2025-05-25 18:01:08: Ingresos eliminados por cliente_dni: 0
+2025-05-25 18:01:08: Ingresos restantes después de eliminar: 0
+2025-05-25 18:01:08: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:01:12: ID recibido: 20068032
+2025-05-25 18:01:12: Columna de ID primario: id
+2025-05-25 18:01:12: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:01:12: Cliente encontrado por DNI - ID: 258, DNI: 20068032
+2025-05-25 18:01:12: Ingresos encontrados para eliminar: 0
+2025-05-25 18:01:12: Ingresos eliminados por cliente_lote_id: 0
+2025-05-25 18:01:12: Ingresos eliminados por cliente_dni: 0
+2025-05-25 18:01:12: Ingresos restantes después de eliminar: 0
+2025-05-25 18:01:12: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-25 18:08:17: ID recibido: 60981370
+2025-05-25 18:08:17: Columna de ID primario: id
+2025-05-25 18:08:17: Cliente no encontrado por ID, intentando con DNI
+2025-05-25 18:08:17: Cliente encontrado por DNI - ID: 262, DNI: 60981370
+2025-05-25 18:08:17: Ingresos encontrados para eliminar: 2
+2025-05-25 18:08:17: Ingresos eliminados por cliente_lote_id: 0
+2025-05-25 18:08:17: Ingresos eliminados por cliente_dni: 2
+2025-05-25 18:08:17: Ingresos restantes después de eliminar: 0
+2025-05-25 18:08:17: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 2 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 2 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 2 | Ingresos restantes: 0
+2025-05-26 15:26:46: ID recibido: 23254577
+2025-05-26 15:26:46: Columna de ID primario: id
+2025-05-26 15:26:46: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 15:26:46: Cliente encontrado por DNI - ID: 252, DNI: 23254577
+2025-05-26 15:26:46: Ingresos encontrados para eliminar: 1
+2025-05-26 15:26:46: Ingresos eliminados por cliente_lote_id: 1
+2025-05-26 15:26:46: Ingresos eliminados por cliente_dni: 0
+2025-05-26 15:26:46: Ingresos restantes después de eliminar: 0
+2025-05-26 15:26:46: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 1 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 1 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-26 15:28:55: ID recibido: 20068032
+2025-05-26 15:28:55: Columna de ID primario: id
+2025-05-26 15:28:55: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 15:28:55: Cliente encontrado por DNI - ID: 253, DNI: 20068032
+2025-05-26 15:28:55: Ingresos encontrados para eliminar: 6
+2025-05-26 15:28:55: Ingresos eliminados por cliente_lote_id: 1
+2025-05-26 15:28:55: Ingresos eliminados por cliente_dni: 5
+2025-05-26 15:28:55: Ingresos restantes después de eliminar: 0
+2025-05-26 15:28:55: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 6 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 6 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 5 | Ingresos restantes: 0
+2025-05-26 15:29:47: ID recibido: 20068032
+2025-05-26 15:29:47: Columna de ID primario: id
+2025-05-26 15:29:47: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 15:29:47: Cliente encontrado por DNI - ID: 254, DNI: 20068032
+2025-05-26 15:29:47: Ingresos encontrados para eliminar: 0
+2025-05-26 15:29:47: Ingresos eliminados por cliente_lote_id: 0
+2025-05-26 15:29:47: Ingresos eliminados por cliente_dni: 0
+2025-05-26 15:29:47: Ingresos restantes después de eliminar: 0
+2025-05-26 15:29:47: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-26 15:29:53: ID recibido: 20068032
+2025-05-26 15:29:53: Columna de ID primario: id
+2025-05-26 15:29:53: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 15:29:53: Cliente encontrado por DNI - ID: 255, DNI: 20068032
+2025-05-26 15:29:53: Ingresos encontrados para eliminar: 0
+2025-05-26 15:29:53: Ingresos eliminados por cliente_lote_id: 0
+2025-05-26 15:29:53: Ingresos eliminados por cliente_dni: 0
+2025-05-26 15:29:53: Ingresos restantes después de eliminar: 0
+2025-05-26 15:29:53: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-26 15:29:58: ID recibido: 20068032
+2025-05-26 15:29:58: Columna de ID primario: id
+2025-05-26 15:29:58: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 15:29:58: Cliente encontrado por DNI - ID: 256, DNI: 20068032
+2025-05-26 15:29:58: Ingresos encontrados para eliminar: 0
+2025-05-26 15:29:58: Ingresos eliminados por cliente_lote_id: 0
+2025-05-26 15:29:58: Ingresos eliminados por cliente_dni: 0
+2025-05-26 15:29:58: Ingresos restantes después de eliminar: 0
+2025-05-26 15:29:58: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-26 15:30:02: ID recibido: 20068032
+2025-05-26 15:30:02: Columna de ID primario: id
+2025-05-26 15:30:02: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 15:30:02: Cliente encontrado por DNI - ID: 257, DNI: 20068032
+2025-05-26 15:30:02: Ingresos encontrados para eliminar: 0
+2025-05-26 15:30:02: Ingresos eliminados por cliente_lote_id: 0
+2025-05-26 15:30:02: Ingresos eliminados por cliente_dni: 0
+2025-05-26 15:30:02: Ingresos restantes después de eliminar: 0
+2025-05-26 15:30:02: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-26 15:30:07: ID recibido: 20068032
+2025-05-26 15:30:07: Columna de ID primario: id
+2025-05-26 15:30:07: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 15:30:07: Cliente encontrado por DNI - ID: 258, DNI: 20068032
+2025-05-26 15:30:07: Ingresos encontrados para eliminar: 0
+2025-05-26 15:30:07: Ingresos eliminados por cliente_lote_id: 0
+2025-05-26 15:30:07: Ingresos eliminados por cliente_dni: 0
+2025-05-26 15:30:07: Ingresos restantes después de eliminar: 0
+2025-05-26 15:30:07: Eliminación completada: Cliente eliminado correctamente - Detalles: Ingresos encontrados: 0 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-26 21:44:21: ID recibido: 70983407
+2025-05-26 21:44:21: Columna de ID primario: id
+2025-05-26 21:44:21: Cliente no encontrado por ID, intentando con DNI
+2025-05-26 21:44:21: Cliente encontrado por DNI - ID: 262, DNI: 70983407
+2025-05-26 21:44:21: Ingresos encontrados para eliminar: 1
+2025-05-26 21:44:21: Ingresos eliminados por cliente_lote_id: 1
+2025-05-26 21:44:21: Ingresos eliminados por cliente_dni: 0
+2025-05-26 21:44:21: Ingresos restantes después de eliminar: 0
+2025-05-26 21:44:21: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 1 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 1 | Ingresos por lote eliminados: 1 | Ingresos por DNI eliminados: 0 | Ingresos restantes: 0
+2025-05-27 19:22:41: ID recibido: 60981370
+2025-05-27 19:22:41: Columna de ID primario: id
+2025-05-27 19:22:41: Cliente encontrado por DNI - ID: 259, DNI: 60981370
+2025-05-27 19:22:41: Ingresos encontrados para eliminar: 1
+2025-05-27 19:22:41: Ingresos eliminados por cliente_lote_id: 1
+2025-05-27 19:22:41: Ingresos eliminados por cliente_dni: 0
+2025-05-27 19:22:41: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 19:22:41: Pagos eliminados por cliente_dni: 0
+2025-05-27 19:22:41: Ingresos restantes después de eliminar: 0
+2025-05-27 19:22:41: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`cronograma_pagos`, CONSTRAINT `cronograma_pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 19:23:59: ID recibido: 60981370
+2025-05-27 19:23:59: Columna de ID primario: id
+2025-05-27 19:23:59: Cliente encontrado por DNI - ID: 259, DNI: 60981370
+2025-05-27 19:23:59: Ingresos encontrados para eliminar: 1
+2025-05-27 19:23:59: Ingresos eliminados por cliente_lote_id: 1
+2025-05-27 19:23:59: Ingresos eliminados por cliente_dni: 0
+2025-05-27 19:23:59: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 19:23:59: Pagos eliminados por cliente_dni: 0
+2025-05-27 19:23:59: Ingresos restantes después de eliminar: 0
+2025-05-27 19:23:59: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`cronograma_pagos`, CONSTRAINT `cronograma_pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 19:27:55: ID recibido: 60981370
+2025-05-27 19:27:55: Columna de ID primario: id
+2025-05-27 19:27:55: Cliente encontrado por DNI - ID: 259, DNI: 60981370
+2025-05-27 19:27:55: Tabla cronograma_pagos encontrada, procediendo a eliminar registros...
+2025-05-27 19:27:55: Cronograma de pagos eliminados: 1
+2025-05-27 19:27:55: Cronograma adicionales eliminados por ID: 0
+2025-05-27 19:27:55: Ingresos encontrados para eliminar: 1
+2025-05-27 19:27:55: Ingresos eliminados por cliente_lote_id: 1
+2025-05-27 19:27:55: Ingresos eliminados por cliente_dni: 0
+2025-05-27 19:27:55: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 19:27:55: Pagos eliminados por cliente_dni: 0
+2025-05-27 19:27:55: Ingresos restantes después de eliminar: 0
+2025-05-27 19:27:55: Eliminación completada exitosamente: Cliente eliminado correctamente\n\nTambién se eliminaron:\n• 1 registro(s) de cronograma de pagos\n• 1 registro(s) de ingresos\n• 1 registro(s) de pagos - Detalles: Cronograma eliminado: 1 | Ingresos iniciales: 1 | Eliminados por lote: 1 | Eliminados por DNI: 0 | Pagos eliminados: 1 | Ingresos restantes: 0
+2025-05-27 19:29:49: ID recibido: 60981370
+2025-05-27 19:29:49: Columna de ID primario: id
+2025-05-27 19:29:49: Cliente encontrado por DNI - ID: 260, DNI: 60981370
+2025-05-27 19:29:49: Tabla cronograma_pagos encontrada, procediendo a eliminar registros...
+2025-05-27 19:29:49: Cronograma de pagos eliminados: 1
+2025-05-27 19:29:49: Cronograma adicionales eliminados por ID: 0
+2025-05-27 19:29:49: Ingresos encontrados para eliminar: 2
+2025-05-27 19:29:49: Ingresos eliminados por cliente_lote_id: 1
+2025-05-27 19:29:49: Ingresos eliminados por cliente_dni: 1
+2025-05-27 19:29:49: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 19:29:49: Pagos eliminados por cliente_dni: 1
+2025-05-27 19:29:49: Ingresos restantes después de eliminar: 0
+2025-05-27 19:29:49: Eliminación completada exitosamente: Cliente eliminado correctamente\n\nTambién se eliminaron:\n• 1 registro(s) de cronograma de pagos\n• 2 registro(s) de ingresos\n• 2 registro(s) de pagos - Detalles: Cronograma eliminado: 1 | Ingresos iniciales: 2 | Eliminados por lote: 1 | Eliminados por DNI: 1 | Pagos eliminados: 2 | Ingresos restantes: 0
+2025-05-27 19:36:13: ID recibido: 60981370
+2025-05-27 19:36:13: Columna de ID primario: id
+2025-05-27 19:36:13: Error durante la eliminación: No se encontró ningún cliente con el ID proporcionado: 60981370
+2025-05-27 19:36:23: ID recibido: 60981370
+2025-05-27 19:36:23: Columna de ID primario: id
+2025-05-27 19:36:23: Error durante la eliminación: No se encontró ningún cliente con el ID proporcionado: 60981370
+2025-05-27 19:48:44: ID recibido: 60981370
+2025-05-27 19:48:44: Columna de ID primario: id
+2025-05-27 19:48:44: Error durante la eliminación: No se encontró ningún cliente con el ID proporcionado: 60981370
+2025-05-27 19:50:05: ID recibido: 60981370
+2025-05-27 19:50:05: Columna de ID primario: id
+2025-05-27 19:50:05: Cliente encontrado por DNI - ID: 261, DNI: 60981370
+2025-05-27 19:50:05: Tabla cronograma_pagos encontrada, procediendo a eliminar registros...
+2025-05-27 19:50:05: Cronograma de pagos eliminados: 1
+2025-05-27 19:50:05: Cronograma adicionales eliminados por ID: 0
+2025-05-27 19:50:05: Ingresos encontrados para eliminar: 2
+2025-05-27 19:50:05: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 19:50:05: Ingresos eliminados por cliente_dni: 2
+2025-05-27 19:50:05: Pagos eliminados por cliente_lote_id: 0
+2025-05-27 19:50:05: Pagos eliminados por cliente_dni: 2
+2025-05-27 19:50:05: Ingresos restantes después de eliminar: 0
+2025-05-27 19:50:05: Eliminación completada exitosamente: Cliente eliminado correctamente\n\nTambién se eliminaron:\n• 1 registro(s) de cronograma de pagos\n• 2 registro(s) de ingresos\n• 2 registro(s) de pagos - Detalles: Cronograma eliminado: 1 | Ingresos iniciales: 2 | Eliminados por lote: 0 | Eliminados por DNI: 2 | Pagos eliminados: 2 | Ingresos restantes: 0
+2025-05-27 19:50:12: ID recibido: 60981370
+2025-05-27 19:50:12: Columna de ID primario: id
+2025-05-27 19:50:12: Cliente encontrado por DNI - ID: 262, DNI: 60981370
+2025-05-27 19:50:12: Tabla cronograma_pagos encontrada, procediendo a eliminar registros...
+2025-05-27 19:50:12: Cronograma de pagos eliminados: 0
+2025-05-27 19:50:12: Cronograma adicionales eliminados por ID: 0
+2025-05-27 19:50:12: Ingresos encontrados para eliminar: 0
+2025-05-27 19:50:12: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 19:50:12: Ingresos eliminados por cliente_dni: 0
+2025-05-27 19:50:12: Pagos eliminados por cliente_lote_id: 0
+2025-05-27 19:50:12: Pagos eliminados por cliente_dni: 0
+2025-05-27 19:50:12: Ingresos restantes después de eliminar: 0
+2025-05-27 19:50:12: Eliminación completada exitosamente: Cliente eliminado correctamente - Detalles: Cronograma eliminado: 0 | Ingresos iniciales: 0 | Eliminados por lote: 0 | Eliminados por DNI: 0 | Ingresos restantes: 0
+2025-05-27 20:22:21: ID recibido: 60981370
+2025-05-27 20:22:21: Columna de ID primario: id
+2025-05-27 20:22:21: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:39:53: ID recibido: 60981370
+2025-05-27 20:39:53: Columna de ID primario: id
+2025-05-27 20:39:53: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:40:47: ID recibido: 60981370
+2025-05-27 20:40:47: Columna de ID primario: id
+2025-05-27 20:40:47: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:43:56: ID recibido: 60981370
+2025-05-27 20:43:56: Columna de ID primario: id
+2025-05-27 20:43:56: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:50:13: ID recibido: 60981370
+2025-05-27 20:50:13: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:51:04: ID recibido: 60981370
+2025-05-27 20:51:04: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:51:24: ID recibido: 60981370
+2025-05-27 20:51:24: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:51:41: ID recibido: 60981370
+2025-05-27 20:51:41: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 20:54:38: ID recibido: 22289639
+2025-05-27 20:54:38: Columna de ID primario: id
+2025-05-27 20:54:38: Cliente no encontrado por ID, intentando con DNI
+2025-05-27 20:54:38: Cliente encontrado por DNI - ID: 270, DNI: 22289639
+2025-05-27 20:54:38: Ingresos encontrados para eliminar: 3
+2025-05-27 20:54:38: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 20:54:38: Ingresos eliminados por cliente_dni: 3
+2025-05-27 20:54:38: Ingresos restantes después de eliminar: 0
+2025-05-27 20:54:38: Eliminación completada: Cliente eliminado correctamente. También se eliminaron 3 registro(s) de ingresos asociados - Detalles: Ingresos encontrados: 3 | Ingresos por lote eliminados: 0 | Ingresos por DNI eliminados: 3 | Ingresos restantes: 0
+2025-05-27 21:01:20: ID recibido: 60981370
+2025-05-27 21:01:20: Error durante la eliminación: No se encontró ningún cliente/lote con el ID proporcionado: 60981370
+2025-05-27 21:09:07: ID recibido: 266
+2025-05-27 21:09:07: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:09:07: Total de lotes ANTES de eliminar para DNI 60981370: 4
+2025-05-27 21:09:07: Cronograma_pagos - tiene cliente_lote_id: NO, tiene cliente_dni: SI
+2025-05-27 21:09:07: Ingresos - tiene cliente_lote_id: SI, tiene cliente_dni: SI
+2025-05-27 21:09:07: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:09:07: Pagos - tiene cliente_lote_id: SI, tiene cliente_dni: SI, tiene lote: SI, tiene manzana: SI
+2025-05-27 21:09:07: Pagos eliminados por cliente_lote_id: 0
+2025-05-27 21:09:07: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`cronograma_pagos`, CONSTRAINT `cronograma_pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:18:35: ID recibido: 266
+2025-05-27 21:18:35: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:18:35: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado
+2025-05-27 21:18:35: ADVERTENCIA: No se pudo determinar cómo eliminar cronograma_pagos para este lote específico
+2025-05-27 21:18:35: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:18:35: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:18:35: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:18:35: Pagos eliminados por cliente_lote_id: 0
+2025-05-27 21:18:35: ❌ Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`cronograma_pagos`, CONSTRAINT `cronograma_pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:21:09: ID recibido: 263
+2025-05-27 21:21:09: Cliente/Lote encontrado - ID: 263, DNI: 60981370, Lote: 78, Manzana: S
+2025-05-27 21:21:09: Total de lotes para DNI 60981370: 4
+2025-05-27 21:21:09: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado
+2025-05-27 21:21:09: ❌ Error durante la eliminación: No es posible eliminar el cronograma de pagos de forma específica para este lote. El cliente tiene múltiples lotes pero la tabla cronograma_pagos no tiene campos para identificar lotes específicos.
+2025-05-27 21:21:23: ID recibido: 266
+2025-05-27 21:21:23: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:21:23: Total de lotes para DNI 60981370: 4
+2025-05-27 21:21:23: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado
+2025-05-27 21:21:23: ❌ Error durante la eliminación: No es posible eliminar el cronograma de pagos de forma específica para este lote. El cliente tiene múltiples lotes pero la tabla cronograma_pagos no tiene campos para identificar lotes específicos.
+2025-05-27 21:28:38: ID recibido: 265
+2025-05-27 21:28:38: Cliente/Lote encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-27 21:28:38: Total de lotes para DNI 60981370: 4
+2025-05-27 21:28:38: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado
+2025-05-27 21:28:38: ⚠️ ADVERTENCIA: No se eliminó cronograma_pagos - Cliente tiene múltiples lotes pero la tabla no permite identificación específica
+2025-05-27 21:28:38: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:28:38: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 21:28:38: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:28:38: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:28:38: ❌ Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`cronograma_pagos`, CONSTRAINT `cronograma_pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:28:46: ID recibido: 266
+2025-05-27 21:28:46: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:28:46: Total de lotes para DNI 60981370: 4
+2025-05-27 21:28:46: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado
+2025-05-27 21:28:46: ⚠️ ADVERTENCIA: No se eliminó cronograma_pagos - Cliente tiene múltiples lotes pero la tabla no permite identificación específica
+2025-05-27 21:28:46: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:28:46: Pagos eliminados por cliente_lote_id: 0
+2025-05-27 21:28:46: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:28:46: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:28:46: ❌ Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`cronograma_pagos`, CONSTRAINT `cronograma_pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:28:55: ID recibido: 266
+2025-05-27 21:28:55: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:28:55: Total de lotes para DNI 60981370: 4
+2025-05-27 21:28:55: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado
+2025-05-27 21:28:55: ⚠️ ADVERTENCIA: No se eliminó cronograma_pagos - Cliente tiene múltiples lotes pero la tabla no permite identificación específica
+2025-05-27 21:28:55: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:28:55: Pagos eliminados por cliente_lote_id: 0
+2025-05-27 21:28:55: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:28:55: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:28:55: ❌ Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`cronograma_pagos`, CONSTRAINT `cronograma_pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:32:48: ID recibido: 264
+2025-05-27 21:32:48: Cliente/Lote encontrado - ID: 264, DNI: 60981370, Lote: 3, Manzana: A
+2025-05-27 21:32:48: Total de lotes para DNI 60981370: 4
+2025-05-27 21:32:48: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado, lote, manzana, cliente_lote_id
+2025-05-27 21:32:48: Cronograma eliminado por cliente_lote_id: 0
+2025-05-27 21:32:48: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:32:48: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 21:32:48: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:32:48: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:32:48: ❌ Error durante la eliminación: No se puede eliminar este lote porque:
+- El cliente tiene otros lotes activos
+- Existen registros en las siguientes tablas que referencian al cliente: cronograma_pagos (1 registros)
+
+Para eliminar este lote, primero debe:
+1. Eliminar manualmente los registros específicos de este lote en las tablas relacionadas
+2. O actualizar la estructura de las tablas para permitir identificación por lote específico
+2025-05-27 21:32:53: ID recibido: 264
+2025-05-27 21:32:53: Cliente/Lote encontrado - ID: 264, DNI: 60981370, Lote: 3, Manzana: A
+2025-05-27 21:32:53: Total de lotes para DNI 60981370: 4
+2025-05-27 21:32:53: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado, lote, manzana, cliente_lote_id
+2025-05-27 21:32:53: Cronograma eliminado por cliente_lote_id: 0
+2025-05-27 21:32:53: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:32:53: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 21:32:53: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:32:53: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:32:53: ❌ Error durante la eliminación: No se puede eliminar este lote porque:
+- El cliente tiene otros lotes activos
+- Existen registros en las siguientes tablas que referencian al cliente: cronograma_pagos (1 registros)
+
+Para eliminar este lote, primero debe:
+1. Eliminar manualmente los registros específicos de este lote en las tablas relacionadas
+2. O actualizar la estructura de las tablas para permitir identificación por lote específico
+2025-05-27 21:32:56: ID recibido: 264
+2025-05-27 21:32:56: Cliente/Lote encontrado - ID: 264, DNI: 60981370, Lote: 3, Manzana: A
+2025-05-27 21:32:56: Total de lotes para DNI 60981370: 4
+2025-05-27 21:32:56: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado, lote, manzana, cliente_lote_id
+2025-05-27 21:32:56: Cronograma eliminado por cliente_lote_id: 0
+2025-05-27 21:32:56: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:32:56: Pagos eliminados por cliente_lote_id: 1
+2025-05-27 21:32:56: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:32:56: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:32:56: ❌ Error durante la eliminación: No se puede eliminar este lote porque:
+- El cliente tiene otros lotes activos
+- Existen registros en las siguientes tablas que referencian al cliente: cronograma_pagos (1 registros)
+
+Para eliminar este lote, primero debe:
+1. Eliminar manualmente los registros específicos de este lote en las tablas relacionadas
+2. O actualizar la estructura de las tablas para permitir identificación por lote específico
+2025-05-27 21:33:13: ID recibido: 266
+2025-05-27 21:33:13: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:33:13: Total de lotes para DNI 60981370: 4
+2025-05-27 21:33:13: Estructura cronograma_pagos: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado, lote, manzana, cliente_lote_id
+2025-05-27 21:33:13: Cronograma eliminado por cliente_lote_id: 0
+2025-05-27 21:33:13: Estructura pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:33:13: Pagos eliminados por cliente_lote_id: 0
+2025-05-27 21:33:13: Estructura ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:33:13: Ingresos eliminados por cliente_lote_id: 0
+2025-05-27 21:33:13: ❌ Error durante la eliminación: No se puede eliminar este lote porque:
+- El cliente tiene otros lotes activos
+- Existen registros en las siguientes tablas que referencian al cliente: cronograma_pagos (1 registros)
+
+Para eliminar este lote, primero debe:
+1. Eliminar manualmente los registros específicos de este lote en las tablas relacionadas
+2. O actualizar la estructura de las tablas para permitir identificación por lote específico
+2025-05-27 21:36:17: === INICIO PROCESO ELIMINACIÓN ===
+2025-05-27 21:36:17: ID recibido: 266
+2025-05-27 21:36:17: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:36:17: Total de lotes para DNI 60981370: 4
+2025-05-27 21:36:17: Procesando tabla: cronograma_pagos
+2025-05-27 21:36:17: Estructura: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado, lote, manzana, cliente_lote_id
+2025-05-27 21:36:17: cronograma_pagos: Eliminados 0 registros por cliente_lote_id
+2025-05-27 21:36:17: Procesando tabla: pagos
+2025-05-27 21:36:17: Estructura: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:36:17: pagos: Eliminados 0 registros por cliente_lote_id
+2025-05-27 21:36:17: Procesando tabla: ingresos
+2025-05-27 21:36:17: Estructura: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:36:17: ingresos: Eliminados 0 registros por cliente_lote_id
+2025-05-27 21:36:17: ❌ Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:36:17: === FIN PROCESO ELIMINACIÓN ===\n
+2025-05-27 21:37:40: === INICIO PROCESO ELIMINACIÓN ===
+2025-05-27 21:37:40: ID recibido: 266
+2025-05-27 21:37:40: Cliente/Lote encontrado - ID: 266, DNI: 60981370, Lote: Q, Manzana: Q
+2025-05-27 21:37:40: Total de lotes para DNI 60981370: 4
+2025-05-27 21:37:40: Procesando tabla: cronograma_pagos
+2025-05-27 21:37:40: Estructura: id, cliente_dni, cliente_id, fecha_vencimiento, numero_cuota, monto, estado, lote, manzana, cliente_lote_id
+2025-05-27 21:37:40: cronograma_pagos: Eliminados 0 registros por cliente_lote_id
+2025-05-27 21:37:40: Procesando tabla: pagos
+2025-05-27 21:37:40: Estructura: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-27 21:37:40: pagos: Eliminados 0 registros por cliente_lote_id
+2025-05-27 21:37:40: Procesando tabla: ingresos
+2025-05-27 21:37:40: Estructura: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-27 21:37:40: ingresos: Eliminados 0 registros por cliente_lote_id
+2025-05-27 21:37:40: ❌ Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:37:40: === FIN PROCESO ELIMINACIÓN ===\n
+2025-05-27 21:39:21: === INICIO PROCESO (diagnostico) ===
+2025-05-27 21:39:21: ID recibido: 266
+2025-05-27 21:39:21: === FIN PROCESO ===\n
+2025-05-27 21:41:17: === INICIO PROCESO (forzar) ===
+2025-05-27 21:41:17: ID recibido: 266
+2025-05-27 21:41:17: Iniciando eliminación forzada
+2025-05-27 21:41:17: ❌ Error: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:41:17: === FIN PROCESO ===\n
+2025-05-27 21:41:23: === INICIO PROCESO (diagnostico) ===
+2025-05-27 21:41:23: ID recibido: 266
+2025-05-27 21:41:23: === FIN PROCESO ===\n
+2025-05-27 21:41:25: === INICIO PROCESO (forzar) ===
+2025-05-27 21:41:25: ID recibido: 266
+2025-05-27 21:41:25: Iniciando eliminación forzada
+2025-05-27 21:41:25: ❌ Error: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-27 21:41:25: === FIN PROCESO ===\n
+2025-05-28 04:14:33: ID recibido: 266
+2025-05-28 04:14:33: Columna de ID primario: id
+2025-05-28 04:14:33: Cliente encontrado por ID - ID: 266, DNI: 60981370
+2025-05-28 04:14:33: Tabla cronograma_pagos encontrada, procediendo a eliminar registros...
+2025-05-28 04:14:33: Cronograma de pagos eliminados: 1
+2025-05-28 04:14:33: Cronograma adicionales eliminados por ID: 0
+2025-05-28 04:14:33: Ingresos encontrados para eliminar: 2
+2025-05-28 04:14:33: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:14:33: Ingresos eliminados por cliente_dni: 2
+2025-05-28 04:14:33: Pagos eliminados por cliente_lote_id: 0
+2025-05-28 04:14:33: Pagos eliminados por cliente_dni: 2
+2025-05-28 04:14:33: Ingresos restantes después de eliminar: 0
+2025-05-28 04:14:33: Eliminación completada exitosamente: Cliente eliminado correctamente\n\nTambién se eliminaron:\n• 1 registro(s) de cronograma de pagos\n• 2 registro(s) de ingresos\n• 2 registro(s) de pagos - Detalles: Cronograma eliminado: 1 | Ingresos iniciales: 2 | Eliminados por lote: 0 | Eliminados por DNI: 2 | Pagos eliminados: 2 | Ingresos restantes: 0
+2025-05-28 04:21:36: ID recibido: 263
+2025-05-28 04:21:36: Columna de ID primario: id
+2025-05-28 04:21:36: Cliente encontrado - ID: 263, DNI: 60981370, Lote: 78, Manzana: S
+2025-05-28 04:21:36: Tabla cronograma_pagos encontrada, procediendo a eliminar registros del lote específico...
+2025-05-28 04:21:36: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:21:36: Error durante la eliminación: Unknown column 'lote' in 'WHERE'
+2025-05-28 04:24:08: ID recibido: 263
+2025-05-28 04:24:08: Columna de ID primario: id
+2025-05-28 04:24:08: Cliente encontrado - ID: 263, DNI: 60981370, Lote: 78, Manzana: S
+2025-05-28 04:24:08: Tabla cronograma_pagos encontrada, procediendo a eliminar registros del lote específico...
+2025-05-28 04:24:08: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:24:08: Columnas disponibles en tabla ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-28 04:24:08: Usando cliente_lote_id para eliminar ingresos
+2025-05-28 04:24:08: Ingresos encontrados para eliminar: 0
+2025-05-28 04:24:08: Ingresos eliminados: 0
+2025-05-28 04:24:08: Columnas disponibles en tabla pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-28 04:24:08: Usando cliente_lote_id para eliminar pagos
+2025-05-28 04:24:08: Pagos eliminados: 0
+2025-05-28 04:24:08: Otros lotes del mismo cliente que permanecen: 2
+2025-05-28 04:24:08: Eliminación por lote completada exitosamente: Cliente eliminado correctamente (Lote: 78) - Detalles: Ingresos iniciales: 0 | Ingresos eliminados: 0 | Pagos eliminados: 0 | Otros lotes del cliente: 2
+2025-05-28 04:25:03: ID recibido: 265
+2025-05-28 04:25:03: Columna de ID primario: id
+2025-05-28 04:25:03: Cliente encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-28 04:25:03: Tabla cronograma_pagos encontrada, procediendo a eliminar registros del lote específico...
+2025-05-28 04:25:03: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:25:03: Columnas disponibles en tabla ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-28 04:25:03: Usando cliente_lote_id para eliminar ingresos
+2025-05-28 04:25:03: Ingresos encontrados para eliminar: 0
+2025-05-28 04:25:03: Ingresos eliminados: 0
+2025-05-28 04:25:03: Columnas disponibles en tabla pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-28 04:25:03: Usando cliente_lote_id para eliminar pagos
+2025-05-28 04:25:03: Pagos eliminados: 0
+2025-05-28 04:25:03: Otros lotes del mismo cliente que permanecen: 2
+2025-05-28 04:25:03: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-28 04:25:17: ID recibido: 265
+2025-05-28 04:25:17: Columna de ID primario: id
+2025-05-28 04:25:17: Cliente encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-28 04:25:17: Tabla cronograma_pagos encontrada, procediendo a eliminar registros del lote específico...
+2025-05-28 04:25:17: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:25:17: Columnas disponibles en tabla ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-28 04:25:17: Usando cliente_lote_id para eliminar ingresos
+2025-05-28 04:25:17: Ingresos encontrados para eliminar: 0
+2025-05-28 04:25:17: Ingresos eliminados: 0
+2025-05-28 04:25:17: Columnas disponibles en tabla pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-28 04:25:17: Usando cliente_lote_id para eliminar pagos
+2025-05-28 04:25:17: Pagos eliminados: 0
+2025-05-28 04:25:17: Otros lotes del mismo cliente que permanecen: 2
+2025-05-28 04:25:17: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-28 04:27:09: ID recibido: 265
+2025-05-28 04:27:09: Columna de ID primario: id
+2025-05-28 04:27:09: Cliente encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-28 04:27:09: Tabla cronograma_pagos encontrada, procediendo a eliminar registros del lote específico...
+2025-05-28 04:27:09: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:27:09: Columnas disponibles en tabla ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-28 04:27:09: Usando cliente_lote_id para eliminar ingresos
+2025-05-28 04:27:09: Ingresos encontrados para eliminar: 0
+2025-05-28 04:27:09: Ingresos eliminados: 0
+2025-05-28 04:27:09: Columnas disponibles en tabla pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-28 04:27:09: Usando cliente_lote_id para eliminar pagos
+2025-05-28 04:27:09: Pagos eliminados: 0
+2025-05-28 04:27:09: Otros lotes del mismo cliente que permanecen: 2
+2025-05-28 04:27:09: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-28 04:28:09: ID recibido: 265
+2025-05-28 04:28:09: Columna de ID primario: id
+2025-05-28 04:28:09: Cliente encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-28 04:28:09: Tabla cronograma_pagos encontrada, procediendo a eliminar registros del lote específico...
+2025-05-28 04:28:09: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:28:09: Columnas disponibles en tabla ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-28 04:28:09: Usando cliente_lote_id para eliminar ingresos
+2025-05-28 04:28:09: Ingresos encontrados para eliminar: 0
+2025-05-28 04:28:09: Ingresos eliminados: 0
+2025-05-28 04:28:09: Columnas disponibles en tabla pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-28 04:28:09: Usando cliente_lote_id para eliminar pagos
+2025-05-28 04:28:09: Pagos eliminados: 0
+2025-05-28 04:28:09: Otros lotes del mismo cliente que permanecen: 2
+2025-05-28 04:28:09: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-28 04:31:10: ID recibido: 265
+2025-05-28 04:31:10: Columna de ID primario: id
+2025-05-28 04:31:10: Cliente encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-28 04:31:10: Cliente tiene otros lotes: SÍ
+2025-05-28 04:31:10: Tabla cronograma_pagos encontrada, procediendo a eliminar registros del lote específico...
+2025-05-28 04:31:10: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:31:10: Columnas disponibles en tabla ingresos: id, cliente_dni, fecha_ingreso, concepto, monto, notas, pago_id, fecha_registro, cliente_lote_id
+2025-05-28 04:31:10: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:31:10: Columnas disponibles en tabla pagos: id, cliente_dni, cliente_id, fecha_pago, fecha_inicio, fecha_final, monto, estado, notas, fecha_registro, monto_mensual, es_pago_inicial, es_reserva, manzana, lote, cliente_lote_id
+2025-05-28 04:31:10: Pagos eliminados por cliente_lote_id: 0
+2025-05-28 04:31:10: Error durante la eliminación: Cannot delete or update a parent row: a foreign key constraint fails (`u188616411_prueba`.`pagos`, CONSTRAINT `pagos_ibfk_1` FOREIGN KEY (`cliente_dni`) REFERENCES `clientes` (`dni`))
+2025-05-28 04:34:26: ID recibido: 265
+2025-05-28 04:34:26: Columna de ID primario: id
+2025-05-28 04:34:26: Cliente encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-28 04:34:26: Cliente tiene otros lotes: SÍ
+2025-05-28 04:34:26: Otros lotes del cliente: Lote: 3 (ID: 264), Lote: 5 (ID: 267)
+2025-05-28 04:34:26: Eliminando cronograma_pagos...
+2025-05-28 04:34:26: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:34:26: Eliminando ingresos...
+2025-05-28 04:34:26: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:34:26: Eliminando pagos...
+2025-05-28 04:34:26: Pagos eliminados por cliente_lote_id: 0
+2025-05-28 04:34:26: Pagos restantes que referencian este DNI: 1
+2025-05-28 04:34:26: ❌ Error durante la eliminación: No se puede eliminar el cliente porque aún existen 1 pago(s) asociados al DNI 60981370. Esto podría deberse a pagos que no tienen información específica de lote. Otros lotes del cliente: Lote: 3 (ID: 264), Lote: 5 (ID: 267)
+2025-05-28 04:34:39: ID recibido: 267
+2025-05-28 04:34:39: Columna de ID primario: id
+2025-05-28 04:34:39: Cliente encontrado - ID: 267, DNI: 60981370, Lote: 5, Manzana: A
+2025-05-28 04:34:39: Cliente tiene otros lotes: SÍ
+2025-05-28 04:34:39: Otros lotes del cliente: Lote: 3 (ID: 264), Lote: 4 (ID: 265)
+2025-05-28 04:34:39: Eliminando cronograma_pagos...
+2025-05-28 04:34:39: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:34:39: Eliminando ingresos...
+2025-05-28 04:34:39: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:34:39: Eliminando pagos...
+2025-05-28 04:34:39: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:34:39: Pagos restantes que referencian este DNI: 0
+2025-05-28 04:34:39: Eliminando cliente...
+2025-05-28 04:34:39: ✅ Eliminación completada exitosamente: Cliente ID 267, Lote 5 eliminado
+2025-05-28 04:34:47: ID recibido: 264
+2025-05-28 04:34:47: Columna de ID primario: id
+2025-05-28 04:34:47: Cliente encontrado - ID: 264, DNI: 60981370, Lote: 3, Manzana: A
+2025-05-28 04:34:47: Cliente tiene otros lotes: SÍ
+2025-05-28 04:34:47: Otros lotes del cliente: Lote: 4 (ID: 265)
+2025-05-28 04:34:47: Eliminando cronograma_pagos...
+2025-05-28 04:34:47: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:34:47: Eliminando ingresos...
+2025-05-28 04:34:47: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:34:47: Eliminando pagos...
+2025-05-28 04:34:47: Pagos eliminados por cliente_lote_id: 0
+2025-05-28 04:34:47: Pagos restantes que referencian este DNI: 0
+2025-05-28 04:34:47: Eliminando cliente...
+2025-05-28 04:34:47: ✅ Eliminación completada exitosamente: Cliente ID 264, Lote 3 eliminado
+2025-05-28 04:35:12: ID recibido: 265
+2025-05-28 04:35:12: Columna de ID primario: id
+2025-05-28 04:35:12: Cliente encontrado - ID: 265, DNI: 60981370, Lote: 4, Manzana: A
+2025-05-28 04:35:12: Cliente tiene otros lotes: NO
+2025-05-28 04:35:12: Eliminando cronograma_pagos...
+2025-05-28 04:35:12: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:35:12: Eliminando ingresos...
+2025-05-28 04:35:12: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:35:12: Eliminando pagos...
+2025-05-28 04:35:12: Pagos eliminados por cliente_lote_id: 0
+2025-05-28 04:35:12: Pagos restantes que referencian este DNI: 0
+2025-05-28 04:35:12: Eliminando cliente...
+2025-05-28 04:35:12: ✅ Eliminación completada exitosamente: Cliente ID 265, Lote 4 eliminado
+2025-05-28 04:36:20: ID recibido: 268
+2025-05-28 04:36:20: Columna de ID primario: id
+2025-05-28 04:36:20: Cliente encontrado - ID: 268, DNI: 60981370, Lote: 6, Manzana: A
+2025-05-28 04:36:20: Cliente tiene otros lotes: SÍ
+2025-05-28 04:36:20: Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:36:20: Eliminando cronograma_pagos...
+2025-05-28 04:36:20: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:36:20: Eliminando ingresos...
+2025-05-28 04:36:20: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:36:20: Eliminando pagos...
+2025-05-28 04:36:20: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:36:20: Pagos restantes que referencian este DNI: 1
+2025-05-28 04:36:20: ❌ Error durante la eliminación: No se puede eliminar el cliente porque aún existen 1 pago(s) asociados al DNI 60981370. Esto podría deberse a pagos que no tienen información específica de lote. Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:36:27: ID recibido: 269
+2025-05-28 04:36:27: Columna de ID primario: id
+2025-05-28 04:36:27: Cliente encontrado - ID: 269, DNI: 60981370, Lote: 7, Manzana: A
+2025-05-28 04:36:27: Cliente tiene otros lotes: SÍ
+2025-05-28 04:36:27: Otros lotes del cliente: Lote: 6 (ID: 268)
+2025-05-28 04:36:27: Eliminando cronograma_pagos...
+2025-05-28 04:36:27: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:36:27: Eliminando ingresos...
+2025-05-28 04:36:27: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:36:27: Eliminando pagos...
+2025-05-28 04:36:27: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:36:27: Pagos restantes que referencian este DNI: 1
+2025-05-28 04:36:27: ❌ Error durante la eliminación: No se puede eliminar el cliente porque aún existen 1 pago(s) asociados al DNI 60981370. Esto podría deberse a pagos que no tienen información específica de lote. Otros lotes del cliente: Lote: 6 (ID: 268)
+2025-05-28 04:36:48: ID recibido: 268
+2025-05-28 04:36:48: Columna de ID primario: id
+2025-05-28 04:36:48: Cliente encontrado - ID: 268, DNI: 60981370, Lote: 6, Manzana: A
+2025-05-28 04:36:48: Cliente tiene otros lotes: SÍ
+2025-05-28 04:36:48: Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:36:48: Eliminando cronograma_pagos...
+2025-05-28 04:36:48: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:36:48: Eliminando ingresos...
+2025-05-28 04:36:48: Ingresos eliminados por cliente_lote_id: 0
+2025-05-28 04:36:48: Eliminando pagos...
+2025-05-28 04:36:48: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:36:48: Pagos restantes que referencian este DNI: 1
+2025-05-28 04:36:48: ❌ Error durante la eliminación: No se puede eliminar el cliente porque aún existen 1 pago(s) asociados al DNI 60981370. Esto podría deberse a pagos que no tienen información específica de lote. Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:37:17: ID recibido: 268
+2025-05-28 04:37:17: Columna de ID primario: id
+2025-05-28 04:37:17: Cliente encontrado - ID: 268, DNI: 60981370, Lote: 6, Manzana: A
+2025-05-28 04:37:17: Cliente tiene otros lotes: SÍ
+2025-05-28 04:37:17: Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:37:17: Eliminando cronograma_pagos...
+2025-05-28 04:37:17: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:37:17: Eliminando ingresos...
+2025-05-28 04:37:17: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:37:17: Eliminando pagos...
+2025-05-28 04:37:17: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:37:17: Pagos restantes que referencian este DNI: 1
+2025-05-28 04:37:17: ❌ Error durante la eliminación: No se puede eliminar el cliente porque aún existen 1 pago(s) asociados al DNI 60981370. Esto podría deberse a pagos que no tienen información específica de lote. Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:37:43: ID recibido: 268
+2025-05-28 04:37:43: Columna de ID primario: id
+2025-05-28 04:37:43: Cliente encontrado - ID: 268, DNI: 60981370, Lote: 6, Manzana: A
+2025-05-28 04:37:43: Cliente tiene otros lotes: SÍ
+2025-05-28 04:37:43: Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:37:43: Eliminando cronograma_pagos...
+2025-05-28 04:37:43: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:37:43: Eliminando ingresos...
+2025-05-28 04:37:43: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:37:43: Eliminando pagos...
+2025-05-28 04:37:43: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:37:43: Pagos restantes que referencian este DNI: 1
+2025-05-28 04:37:43: ❌ Error durante la eliminación: No se puede eliminar el cliente porque aún existen 1 pago(s) asociados al DNI 60981370. Esto podría deberse a pagos que no tienen información específica de lote. Otros lotes del cliente: Lote: 7 (ID: 269)
+2025-05-28 04:40:21: ID recibido: 269
+2025-05-28 04:40:21: Columna de ID primario: id
+2025-05-28 04:40:21: Cliente encontrado - ID: 269, DNI: 60981370, Lote: 7, Manzana: A
+2025-05-28 04:40:21: Cliente tiene otros lotes: SÍ
+2025-05-28 04:40:21: Otros lotes del cliente: Lote: 6 (ID: 268)
+2025-05-28 04:40:21: Eliminando cronograma_pagos...
+2025-05-28 04:40:21: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:40:21: Eliminando ingresos...
+2025-05-28 04:40:21: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:40:21: Eliminando pagos con estrategia mejorada...
+2025-05-28 04:40:21: Total pagos para DNI 60981370: 2 - Detalle: Sin lote específico
+2025-05-28 04:40:21: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:40:21: Pagos sin lote específico eliminados: 1
+2025-05-28 04:40:21: Pagos finales restantes: 0
+2025-05-28 04:40:21: Eliminando cliente...
+2025-05-28 04:40:21: ✅ Eliminación completada exitosamente: Cliente ID 269 eliminado
+2025-05-28 04:40:35: ID recibido: 268
+2025-05-28 04:40:35: Columna de ID primario: id
+2025-05-28 04:40:35: Cliente encontrado - ID: 268, DNI: 60981370, Lote: 6, Manzana: A
+2025-05-28 04:40:35: Cliente tiene otros lotes: NO
+2025-05-28 04:40:35: Eliminando cronograma_pagos...
+2025-05-28 04:40:35: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:40:35: Eliminando ingresos...
+2025-05-28 04:40:35: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:40:35: Eliminando pagos con estrategia mejorada...
+2025-05-28 04:40:35: Total pagos para DNI 60981370: 0 - Detalle: 
+2025-05-28 04:40:35: Pagos eliminados por cliente_lote_id: 0
+2025-05-28 04:40:35: Pagos finales restantes: 0
+2025-05-28 04:40:35: Eliminando cliente...
+2025-05-28 04:40:35: ✅ Eliminación completada exitosamente: Cliente ID 268 eliminado
+2025-05-28 04:42:02: ID recibido: 271
+2025-05-28 04:42:02: Columna de ID primario: id
+2025-05-28 04:42:02: Cliente encontrado - ID: 271, DNI: 202020, Lote: 3, Manzana: B
+2025-05-28 04:42:02: Cliente tiene otros lotes: NO
+2025-05-28 04:42:02: Eliminando cronograma_pagos...
+2025-05-28 04:42:02: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:42:02: Eliminando ingresos...
+2025-05-28 04:42:02: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:42:02: Eliminando pagos con estrategia mejorada...
+2025-05-28 04:42:02: Total pagos para DNI 202020: 1 - Detalle: Sin lote específico
+2025-05-28 04:42:02: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:42:02: Pagos finales restantes: 0
+2025-05-28 04:42:02: Eliminando cliente...
+2025-05-28 04:42:02: ✅ Eliminación completada exitosamente: Cliente ID 271 eliminado
+2025-05-28 04:42:52: ID recibido: 270
+2025-05-28 04:42:52: Columna de ID primario: id
+2025-05-28 04:42:52: Cliente encontrado - ID: 270, DNI: 60981370, Lote: 1, Manzana: B
+2025-05-28 04:42:52: Cliente tiene otros lotes: SÍ
+2025-05-28 04:42:52: Otros lotes del cliente: Lote: 14 (ID: 272)
+2025-05-28 04:42:52: Eliminando cronograma_pagos...
+2025-05-28 04:42:52: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:42:52: Eliminando ingresos...
+2025-05-28 04:42:52: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:42:52: Eliminando pagos con estrategia mejorada...
+2025-05-28 04:42:52: Total pagos para DNI 60981370: 2 - Detalle: Sin lote específico
+2025-05-28 04:42:52: Pagos eliminados por cliente_lote_id: 1
+2025-05-28 04:42:52: Pagos sin lote específico eliminados: 1
+2025-05-28 04:42:52: Pagos finales restantes: 0
+2025-05-28 04:42:52: Eliminando cliente...
+2025-05-28 04:42:52: ✅ Eliminación completada exitosamente: Cliente ID 270 eliminado
+2025-05-28 04:43:01: ID recibido: 272
+2025-05-28 04:43:01: Columna de ID primario: id
+2025-05-28 04:43:01: Cliente encontrado - ID: 272, DNI: 60981370, Lote: 14, Manzana: F
+2025-05-28 04:43:01: Cliente tiene otros lotes: NO
+2025-05-28 04:43:01: Eliminando cronograma_pagos...
+2025-05-28 04:43:01: Cronograma eliminado por cliente_lote_id: 0
+2025-05-28 04:43:01: Eliminando ingresos...
+2025-05-28 04:43:01: Ingresos eliminados por cliente_lote_id: 1
+2025-05-28 04:43:01: Eliminando pagos con estrategia mejorada...
+2025-05-28 04:43:01: Total pagos para DNI 60981370: 0 - Detalle: 
+2025-05-28 04:43:01: Pagos eliminados por cliente_lote_id: 0
+2025-05-28 04:43:01: Pagos finales restantes: 0
+2025-05-28 04:43:01: Eliminando cliente...
+2025-05-28 04:43:01: ✅ Eliminación completada exitosamente: Cliente ID 272 eliminado
+2025-05-29 03:02:43: ID recibido: 274
+2025-05-29 03:02:43: Columna de ID primario: id
+2025-05-29 03:02:43: Cliente encontrado - ID: 274, DNI: 60981370, Lote: 4, Manzana: B
+2025-05-29 03:02:43: Cliente tiene otros lotes: SÍ
+2025-05-29 03:02:43: Otros lotes del cliente: Lote: 2 (ID: 273), Lote: 5 (ID: 275)
+2025-05-29 03:02:43: Eliminando cronograma_pagos...
+2025-05-29 03:02:43: Cronograma eliminado por cliente_lote_id: 0
+2025-05-29 03:02:43: Eliminando ingresos...
+2025-05-29 03:02:43: Ingresos eliminados por cliente_lote_id: 0
+2025-05-29 03:02:43: Eliminando pagos con estrategia mejorada...
+2025-05-29 03:02:43: Total pagos para DNI 60981370: 2 - Detalle: Sin lote específico
+2025-05-29 03:02:43: Pagos eliminados por cliente_lote_id: 1
+2025-05-29 03:02:43: Pagos sin lote específico eliminados: 1
+2025-05-29 03:02:43: Pagos finales restantes: 0
+2025-05-29 03:02:43: Eliminando cliente...
+2025-05-29 03:02:43: ✅ Eliminación completada exitosamente: Cliente ID 274 eliminado
+2025-05-29 04:31:50: ID recibido: 284
+2025-05-29 04:31:50: Columna de ID primario: id
+2025-05-29 04:31:50: Cliente encontrado - ID: 284, DNI: 654654, Lote: 1, Manzana: C
+2025-05-29 04:31:50: Cliente tiene otros lotes: SÍ
+2025-05-29 04:31:50: Otros lotes del cliente: Lote: 12 (ID: 282), Lote: 13 (ID: 283), Lote: 1 (ID: 285)
+2025-05-29 04:31:50: Eliminando cronograma_pagos...
+2025-05-29 04:31:50: Cronograma eliminado por cliente_lote_id: 0
+2025-05-29 04:31:50: Eliminando ingresos...
+2025-05-29 04:31:50: Ingresos eliminados por cliente_lote_id: 0
+2025-05-29 04:31:50: Eliminando pagos con estrategia mejorada...
+2025-05-29 04:31:50: Total pagos para DNI 654654: 4 - Detalle: Sin lote específico
+2025-05-29 04:31:50: Pagos eliminados por cliente_lote_id: 1
+2025-05-29 04:31:50: Pagos sin lote específico eliminados: 3
+2025-05-29 04:31:50: Pagos finales restantes: 0
+2025-05-29 04:31:50: Eliminando cliente...
+2025-05-29 04:31:50: ✅ Eliminación completada exitosamente: Cliente ID 284 eliminado
+2025-05-29 20:35:55: ID recibido: 19861808
+2025-05-29 20:35:55: Columna de ID primario: id
+2025-05-29 20:35:55: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 19861808
+2025-05-30 20:40:45: ID recibido: 22289639
+2025-05-30 20:40:45: Columna de ID primario: id
+2025-05-30 20:40:45: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 22289639
+2025-05-30 20:40:59: ID recibido: 22289639
+2025-05-30 20:40:59: Columna de ID primario: id
+2025-05-30 20:40:59: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 22289639
+2025-05-30 20:41:11: ID recibido: 22289639
+2025-05-30 20:41:11: Columna de ID primario: id
+2025-05-30 20:41:11: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 22289639
+2025-05-30 20:41:26: ID recibido: 22289639
+2025-05-30 20:41:26: Columna de ID primario: id
+2025-05-30 20:41:26: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 22289639
+2025-05-30 21:33:44: ID recibido: 22289639
+2025-05-30 21:33:44: Columna de ID primario: id
+2025-05-30 21:33:44: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 22289639
+2025-05-31 03:27:25: ID recibido: 343
+2025-05-31 03:27:25: Columna de ID primario: id
+2025-05-31 03:27:25: Cliente encontrado - ID: 343, DNI: 4353453, Lote: 15, Manzana: A
+2025-05-31 03:27:25: Cliente tiene otros lotes: NO
+2025-05-31 03:27:25: Eliminando cronograma_pagos...
+2025-05-31 03:27:25: Cronograma eliminado por cliente_lote_id: 0
+2025-05-31 03:27:25: Eliminando ingresos...
+2025-05-31 03:27:25: Ingresos eliminados por cliente_lote_id: 0
+2025-05-31 03:27:25: Eliminando pagos con estrategia mejorada...
+2025-05-31 03:27:25: Total pagos para DNI 4353453: 0 - Detalle: 
+2025-05-31 03:27:25: Pagos eliminados por cliente_lote_id: 0
+2025-05-31 03:27:25: Pagos finales restantes: 0
+2025-05-31 03:27:25: Eliminando cliente...
+2025-05-31 03:27:25: ✅ Eliminación completada exitosamente: Cliente ID 343 eliminado
+2025-06-19 19:54:32: ID recibido: 44
+2025-06-19 19:54:32: Columna de ID primario: id
+2025-06-19 19:54:32: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 44
+2025-06-19 19:54:43: ID recibido: 4
+2025-06-19 19:54:43: Columna de ID primario: id
+2025-06-19 19:54:43: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 4
+2025-07-10 21:29:31: ID recibido: 48122985
+2025-07-10 21:29:31: Columna de ID primario: id
+2025-07-10 21:29:31: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 48122985
+2025-07-14 20:13:52: ID recibido: 60981370
+2025-07-14 20:13:52: Columna de ID primario: id
+2025-07-14 20:13:52: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 60981370
+2025-08-15 21:15:47: ID recibido: 60974533
+2025-08-15 21:15:47: Columna de ID primario: id
+2025-08-15 21:15:47: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 60974533
+2025-09-30 20:59:40: ID recibido: 42328975
+2025-09-30 20:59:40: Columna de ID primario: id
+2025-09-30 20:59:40: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 42328975
+2025-10-09 20:24:12: ID recibido: 20292827
+2025-10-09 20:24:12: Columna de ID primario: id
+2025-10-09 20:24:12: ❌ Error durante la eliminación: No se encontró ningún cliente con el ID: 20292827

@@ -1,0 +1,561 @@
+2025-04-28 06:45:49
+REQUEST_METHOD: GET
+POST: Array
+(
+)
+
+GET: Array
+(
+    [error] => No se encontró el documento con el ID proporcionado
+)
+
+REQUEST: Array
+(
+    [error] => No se encontró el documento con el ID proporcionado
+)
+
+------------------------------------------------
+2025-04-28 06:46:11
+REQUEST_METHOD: GET
+POST: Array
+(
+)
+
+GET: Array
+(
+    [error] => No se encontró el documento con el ID proporcionado
+)
+
+REQUEST: Array
+(
+    [error] => No se encontró el documento con el ID proporcionado
+)
+
+------------------------------------------------
+2025-04-28 06:46:47
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 2
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 2
+)
+
+------------------------------------------------
+2025-05-14 18:16:38
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 1
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 1
+)
+
+------------------------------------------------
+2025-05-14 18:16:54
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 2
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 2
+)
+
+------------------------------------------------
+2025-05-25 18:07:51
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 1
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 1
+)
+
+------------------------------------------------
+2025-05-25 18:08:06
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 2
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 2
+)
+
+------------------------------------------------
+2025-05-29 04:31:11
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 1
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 1
+)
+
+------------------------------------------------
+2025-06-17 15:40:25
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 2
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 2
+)
+
+------------------------------------------------
+2025-10-20 16:17:43
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 4
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 4
+)
+
+------------------------------------------------
+2025-10-20 16:37:46
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 15
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 15
+)
+
+------------------------------------------------
+2025-10-20 16:38:20
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 16
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 16
+)
+
+------------------------------------------------
+2025-10-20 21:14:46
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 27
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 27
+)
+
+------------------------------------------------
+2025-10-20 21:15:17
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 38
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 38
+)
+
+------------------------------------------------
+2025-10-20 21:16:57
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 28
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 28
+)
+
+------------------------------------------------
+2025-10-20 21:17:47
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 29
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 29
+)
+
+------------------------------------------------
+2025-10-20 21:18:41
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 30
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 30
+)
+
+------------------------------------------------
+2025-10-20 21:20:35
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 37
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 37
+)
+
+------------------------------------------------
+2025-10-20 21:22:13
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 36
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 36
+)
+
+------------------------------------------------
+2025-10-20 21:40:23
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 35
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 35
+)
+
+------------------------------------------------
+2025-10-20 21:41:26
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 34
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 34
+)
+
+------------------------------------------------
+2025-10-20 21:43:38
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 33
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 33
+)
+
+------------------------------------------------
+2025-10-20 21:44:42
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 31
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 31
+)
+
+------------------------------------------------
+2025-10-20 21:45:05
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 32
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 32
+)
+
+------------------------------------------------
+2025-10-23 14:52:20
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 48
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 48
+)
+
+------------------------------------------------
+2025-10-23 14:52:24
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 49
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 49
+)
+
+------------------------------------------------
+2025-10-23 14:53:04
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 49
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 49
+)
+
+------------------------------------------------
+2025-10-23 14:53:08
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 48
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 48
+)
+
+------------------------------------------------
+2025-10-23 14:53:56
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 49
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 49
+)
+
+------------------------------------------------
+2025-10-27 16:37:59
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 10
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 10
+)
+
+------------------------------------------------
+2025-10-27 16:38:27
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 12
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 12
+)
+
+------------------------------------------------
+2025-11-04 16:54:53
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 132
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 132
+)
+
+------------------------------------------------
+2025-11-06 18:21:09
+REQUEST_METHOD: POST
+POST: Array
+(
+    [id_documento] => 13
+)
+
+GET: Array
+(
+)
+
+REQUEST: Array
+(
+    [id_documento] => 13
+)
+
+------------------------------------------------

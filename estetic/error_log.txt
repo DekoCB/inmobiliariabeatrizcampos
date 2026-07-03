@@ -1,0 +1,4 @@
+[14-Oct-2025 16:14:17 America/Lima] PHP Fatal error:  Uncaught Error: Call to undefined function obtener_usuario_id() in /home/u188616411/domains/leongrupsistema.com/public_html/estetic/procesar_cita.php:68
+Stack trace:
+#0 {main}
+  thrown in /home/u188616411/domains/leongrupsistema.com/public_html/estetic/procesar_cita.php on line 68

@@ -1,0 +1,423 @@
+/*
+ * BEATRIZ CAMPOS — DESIGN SYSTEM v1
+ * Sistema de diseño compartido para todos los módulos
+ * Paleta: Pink #E91E8C · Purple #7B2D8B · Dark #4A1A57
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Variables del sistema ─────────────────────────────── */
+:root {
+  --bc-pink:      #E91E8C;
+  --bc-pink2:     #D91E6C;
+  --bc-purple:    #7B2D8B;
+  --bc-purple2:   #4A1A57;
+  --bc-purple3:   #6B2F6B;
+  --bc-amber:     #fbbf24;
+  --bc-green:     #10b981;
+  --bc-red:       #ef4444;
+  --bc-teal:      #0891b2;
+  --bc-border:    rgba(123,45,139,0.18);
+  --bc-border-lg: rgba(123,45,139,0.28);
+  --bc-bg:        rgba(123,45,139,0.06);
+  --bc-shadow:    0 2px 12px rgba(0,0,0,0.09);
+  --bc-shadow-md: 0 6px 24px rgba(0,0,0,0.13);
+  --bc-radius:    12px;
+  --bc-radius-sm: 8px;
+}
+
+/* ── Tipografía global ────────────────────────────────── */
+body,
+.container, .container-fluid,
+h1, h2, h3, h4, h5, h6, p, span, div, a, td, th, label, input, select, textarea, button {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* ── Fondo de página ──────────────────────────────────── */
+body {
+  background: linear-gradient(135deg, #FFF5FB 0%, #FFF0F8 50%, #f8f4ff 100%) !important;
+  color: #1e293b !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   HEADERS DE PÁGINA
+════════════════════════════════════════════════════════ */
+.page-header,
+.bc-header {
+  background: linear-gradient(135deg, #7B2D8B 0%, #4A1A57 55%, #D91E6C 100%) !important;
+  border-radius: var(--bc-radius) !important;
+  box-shadow: 0 8px 32px rgba(123,45,139,0.30) !important;
+  border: none !important;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before, .bc-header::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Cajageneral / pedidoscajachica usan .header */
+.header:not(.modal-header):not(.modern-header):not(.ranking-header):not(.card-header) {
+  background: linear-gradient(135deg, #7B2D8B 0%, #4A1A57 55%, #D91E6C 100%) !important;
+}
+.header h1 {
+  background: linear-gradient(45deg, #ffffff, #fbbf24) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECCIONES / CARDS CONTENEDORAS
+════════════════════════════════════════════════════════ */
+.card-section,
+.card-section-top,
+.section-card,
+.bc-section {
+  background: #ffffff !important;
+  border: 1px solid var(--bc-border) !important;
+  border-radius: var(--bc-radius) !important;
+  box-shadow: var(--bc-shadow) !important;
+}
+
+/* Bootstrap cards */
+.card {
+  border: 1px solid var(--bc-border) !important;
+  border-radius: var(--bc-radius) !important;
+  box-shadow: var(--bc-shadow) !important;
+  overflow: hidden;
+}
+.card-header {
+  background: linear-gradient(135deg, #7B2D8B, #4A1A57) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  border-bottom: none !important;
+  padding: 0.7rem 1rem !important;
+  font-size: 0.9rem !important;
+}
+.card-header * { color: #fff !important; }
+.card-body { padding: 1rem !important; }
+
+/* ══════════════════════════════════════════════════════
+   STAT CARDS (clientestotales, leadsleon…)
+════════════════════════════════════════════════════════ */
+.stat-card {
+  border-radius: var(--bc-radius) !important;
+  box-shadow: var(--bc-shadow) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.stat-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--bc-shadow-md) !important;
+}
+.stat-value {
+  font-weight: 800 !important;
+  /* NO forzamos font-size para que cada página use el suyo */
+}
+.stat-label {
+  font-weight: 600 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.6px !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   TABS DE NAVEGACIÓN
+════════════════════════════════════════════════════════ */
+.nav-tabs-custom {
+  border-bottom: 3px solid var(--bc-pink) !important;
+}
+.nav-tabs-custom .nav-link.active {
+  background: linear-gradient(135deg, var(--bc-purple), var(--bc-pink)) !important;
+  color: #fff !important;
+  border: none !important;
+}
+.nav-tabs-custom .nav-link:hover:not(.active) {
+  background: rgba(233,30,140,0.08) !important;
+  color: var(--bc-pink) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   TABLAS
+════════════════════════════════════════════════════════ */
+.table-custom thead,
+table.table thead,
+.ranking-table thead {
+  background: linear-gradient(135deg, #7B2D8B, #D91E6C) !important;
+}
+.table-custom thead th,
+table.table thead th,
+.ranking-table thead th {
+  color: #fff !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  border: none !important;
+  font-size: 0.82rem !important;
+  text-transform: uppercase !important;
+}
+.table-custom tbody tr:hover,
+table.table tbody tr:hover {
+  background: rgba(233,30,140,0.04) !important;
+}
+.table-custom, table.table {
+  border-radius: var(--bc-radius-sm) !important;
+  overflow: hidden !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   BOTONES
+════════════════════════════════════════════════════════ */
+.btn-pink, .btn-primary {
+  background: linear-gradient(135deg, #E91E8C, #D91E6C) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  border-radius: var(--bc-radius-sm) !important;
+  box-shadow: 0 4px 14px rgba(233,30,140,0.30) !important;
+  color: #fff !important;
+  transition: all 0.25s ease !important;
+}
+.btn-pink:hover, .btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 22px rgba(233,30,140,0.40) !important;
+  color: #fff !important;
+}
+.btn-purple {
+  background: linear-gradient(135deg, #7B2D8B, #4A1A57) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  border-radius: var(--bc-radius-sm) !important;
+  box-shadow: 0 4px 14px rgba(123,45,139,0.30) !important;
+  color: #fff !important;
+}
+.btn-purple:hover {
+  transform: translateY(-2px) !important;
+  color: #fff !important;
+}
+.btn-teal {
+  background: linear-gradient(135deg, #0891b2, #0e7490) !important;
+  border: none !important;
+  font-weight: 700 !important;
+  border-radius: var(--bc-radius-sm) !important;
+  color: #fff !important;
+}
+.btn-outline-primary {
+  border-color: var(--bc-pink) !important;
+  color: var(--bc-pink) !important;
+  border-radius: var(--bc-radius-sm) !important;
+  font-weight: 600 !important;
+}
+.btn-outline-primary:hover {
+  background: var(--bc-pink) !important;
+  color: #fff !important;
+}
+.btn-success {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: none !important;
+  border-radius: var(--bc-radius-sm) !important;
+  font-weight: 700 !important;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  border: none !important;
+  border-radius: var(--bc-radius-sm) !important;
+  font-weight: 700 !important;
+}
+.btn-light {
+  border: 1px solid var(--bc-border) !important;
+  border-radius: var(--bc-radius-sm) !important;
+  font-weight: 600 !important;
+}
+.btn-secondary {
+  border-radius: var(--bc-radius-sm) !important;
+  font-weight: 600 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   MODALES
+════════════════════════════════════════════════════════ */
+.modal-header {
+  background: linear-gradient(135deg, #7B2D8B, #D91E6C) !important;
+  color: #fff !important;
+  border-bottom: none !important;
+}
+.modal-header * { color: #fff !important; }
+.modal-header .btn-close { filter: brightness(0) invert(1) !important; }
+.modal-content {
+  border-radius: var(--bc-radius) !important;
+  border: 1px solid var(--bc-border) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.20) !important;
+  overflow: hidden;
+}
+.modal-footer {
+  border-top: 1px solid var(--bc-border) !important;
+  background: #fafafa !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   FORMULARIOS
+════════════════════════════════════════════════════════ */
+.form-select, .form-control, input[type="text"], input[type="number"],
+input[type="date"], input[type="month"], textarea, select {
+  border: 1px solid var(--bc-border) !important;
+  border-radius: var(--bc-radius-sm) !important;
+  font-family: 'Inter', sans-serif !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+.form-select:focus, .form-control:focus,
+input[type="text"]:focus, input[type="number"]:focus,
+input[type="date"]:focus, input[type="month"]:focus {
+  border-color: var(--bc-purple) !important;
+  box-shadow: 0 0 0 3px rgba(123,45,139,0.12) !important;
+  outline: none !important;
+}
+.form-label, label {
+  font-weight: 600 !important;
+  color: #1e293b !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   ALERTAS
+════════════════════════════════════════════════════════ */
+.alert {
+  border-radius: 12px !important;
+  border: none !important;
+  font-weight: 500 !important;
+}
+.alert-success {
+  background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(5,150,105,0.08)) !important;
+  color: #065f46 !important;
+  border-left: 4px solid #10b981 !important;
+}
+.alert-danger, .alert-error {
+  background: linear-gradient(135deg, rgba(239,68,68,0.10), rgba(220,38,38,0.06)) !important;
+  color: #7f1d1d !important;
+  border-left: 4px solid #ef4444 !important;
+}
+.alert-warning {
+  background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(245,158,11,0.08)) !important;
+  color: #78350f !important;
+  border-left: 4px solid #fbbf24 !important;
+}
+.alert-info {
+  background: linear-gradient(135deg, rgba(8,145,178,0.10), rgba(14,116,144,0.06)) !important;
+  color: #164e63 !important;
+  border-left: 4px solid #0891b2 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   FILTROS
+════════════════════════════════════════════════════════ */
+.filters-section {
+  background: rgba(248,245,255,0.85) !important;
+  border-radius: var(--bc-radius-sm) !important;
+  border: 1px solid var(--bc-border) !important;
+}
+.month-filter-section {
+  background: #fff8fc !important;
+  border: 1px solid rgba(233,30,140,0.16) !important;
+  border-radius: var(--bc-radius-sm) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   BADGES (Bootstrap)
+════════════════════════════════════════════════════════ */
+.badge.bg-primary { background: var(--bc-pink) !important; }
+.badge.bg-dark     { background: #1e293b !important; }
+.badge.bg-success  { background: #10b981 !important; }
+.badge.bg-warning  { background: #fbbf24 !important; color: #1a1a1a !important; }
+.badge.bg-danger   { background: #ef4444 !important; }
+
+/* ══════════════════════════════════════════════════════
+   DROPDOWN MENUS
+════════════════════════════════════════════════════════ */
+.dropdown-menu {
+  border: 1px solid var(--bc-border) !important;
+  border-radius: var(--bc-radius-sm) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14) !important;
+}
+.dropdown-item:hover {
+  background: rgba(233,30,140,0.06) !important;
+  color: var(--bc-pink) !important;
+}
+.dropdown-header {
+  color: var(--bc-purple) !important;
+  font-weight: 700 !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   PAGINACIÓN
+════════════════════════════════════════════════════════ */
+.page-link {
+  color: var(--bc-pink) !important;
+  border-radius: 8px !important;
+  margin: 0 2px !important;
+  border: 1px solid var(--bc-border) !important;
+  font-weight: 600 !important;
+}
+.page-link:hover,
+.page-item.active .page-link {
+  background: var(--bc-pink) !important;
+  border-color: var(--bc-pink) !important;
+  color: #fff !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   BACK LINK / BOTONES DE RETORNO
+════════════════════════════════════════════════════════ */
+.back-link {
+  background: rgba(255,255,255,0.18) !important;
+  border: 1px solid rgba(255,255,255,0.35) !important;
+  border-radius: 24px !important;
+  color: #fff !important;
+  backdrop-filter: blur(8px) !important;
+}
+.back-link:hover {
+  background: rgba(255,255,255,0.30) !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   CONTENEDOR PRINCIPAL (cajageneral, pedidos…)
+════════════════════════════════════════════════════════ */
+.content {
+  background: #ffffff !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   TABLA DE MOVIMIENTOS (cajageneral)
+════════════════════════════════════════════════════════ */
+.saldo-card {
+  background: linear-gradient(135deg, #7B2D8B, #4A1A57) !important;
+  border-radius: var(--bc-radius) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 32px rgba(123,45,139,0.35) !important;
+}
+.saldo-card * { color: #fff !important; }
+
+/* ══════════════════════════════════════════════════════
+   KPI / SUMMARY CARDS (varios módulos)
+════════════════════════════════════════════════════════ */
+.kpi-card, .summary-card, .metric-card {
+  background: #fff !important;
+  border: 1px solid var(--bc-border) !important;
+  border-radius: var(--bc-radius) !important;
+  box-shadow: var(--bc-shadow) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.kpi-card:hover, .summary-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--bc-shadow-md) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVO
+════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  body { padding: 10px !important; }
+}

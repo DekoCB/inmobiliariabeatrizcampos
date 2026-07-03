@@ -1,0 +1,7 @@
+2025-05-11 18:18:05 - Recibido: Array
+(
+    [id] => 123456
+)
+2025-05-11 18:18:05 - ID a eliminar: 123456
+2025-05-11 18:18:05 - Usando ID numérico: 123456
+2025-05-11 18:18:05 - Error al obtener info: No se encontró el cliente con ID: 123456
